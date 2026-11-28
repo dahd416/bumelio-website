@@ -82,7 +82,7 @@ export const howItWorks: ContentPage = {
   eyebrow: "Cómo funciona",
   h1: [{ text: "Así se usa Bumelio," }, { text: "paso a paso", tone: violet }],
   lead:
-    "Bumelio es una app gratuita que te da cashback, descuentos, sellos y productos gratis en los negocios de tu colonia. Te registras con tu celular, muestras tu código al pagar y el beneficio se aplica en ese momento.",
+    "Bumelio es una app gratuita que te da cashback, descuentos, sellos y productos gratis en los negocios cerca de ti. Te registras con tu celular, muestras tu código al pagar y el beneficio se aplica en ese momento.",
   sections: [
     {
       h2: "Los cuatro pasos",
@@ -160,9 +160,9 @@ export const benefitTypes: BenefitType[] = linkBenefits([
     page: {
       title: "Cashback en negocios locales · Bumelio",
       description:
-        "Con Bumelio, una parte de lo que pagas en cafés, taquerías y más negocios de tu colonia regresa a tu saldo. Gratis, solo con tu celular.",
+        "Con Bumelio, una parte de lo que pagas en cafés, taquerías y más negocios cerca de ti regresa a tu saldo. Gratis, solo con tu celular.",
       eyebrow: "Beneficio · Cashback",
-      h1: [{ text: "Cashback en los negocios" }, { text: "de tu colonia", tone: violet }],
+      h1: [{ text: "Cashback en los negocios" }, { text: "cerca de ti", tone: violet }],
       lead:
         "El cashback de Bumelio devuelve un porcentaje de cada cuenta a tu saldo en ese negocio. Lo usas la próxima vez que vas, como dinero para pagar.",
       sections: [
@@ -199,7 +199,7 @@ export const benefitTypes: BenefitType[] = linkBenefits([
     page: {
       title: "Descuentos en negocios cerca de ti · Bumelio",
       description:
-        "Descuentos directos al pagar en barberías, restaurantes, spas y más negocios de tu colonia. Sin cupones: solo muestras tu código de Bumelio.",
+        "Descuentos directos al pagar en barberías, restaurantes, spas y más negocios cerca de ti. Sin cupones: solo muestras tu código de Bumelio.",
       eyebrow: "Beneficio · Descuento directo",
       h1: [{ text: "Descuentos que se aplican" }, { text: "al pagar", tone: violet }],
       lead:
@@ -234,7 +234,7 @@ export const benefitTypes: BenefitType[] = linkBenefits([
     page: {
       title: "Beneficios por tu primera visita · Bumelio",
       description:
-        "Conoce lugares nuevos con un beneficio de bienvenida: descuentos y regalos en tu primera visita a negocios de tu colonia con Bumelio.",
+        "Conoce lugares nuevos con un beneficio de bienvenida: descuentos y regalos en tu primera visita a negocios cerca de ti con Bumelio.",
       eyebrow: "Beneficio · Primera visita",
       h1: [{ text: "Un regalo por" }, { text: "conocer un lugar nuevo", tone: violet }],
       lead:
@@ -296,9 +296,9 @@ export const benefitTypes: BenefitType[] = linkBenefits([
     name: "Productos gratis",
     short: "Una bebida, un postre o algo de la casa.",
     page: {
-      title: "Productos gratis en negocios de tu colonia · Bumelio",
+      title: "Productos gratis en negocios cerca de ti · Bumelio",
       description:
-        "Una bebida, un postre o un 2x1 en los negocios de tu colonia, solo por ir como siempre. Productos gratis con tu código de Bumelio.",
+        "Una bebida, un postre o un 2x1 en los negocios cerca de ti, solo por ir como siempre. Productos gratis con tu código de Bumelio.",
       eyebrow: "Beneficio · Productos gratis",
       h1: [{ text: "Algo de la casa," }, { text: "solo por ir", tone: violet }],
       lead:
@@ -320,7 +320,7 @@ export const benefitsIndex: ContentPage = {
   audience: "people",
   title: "Tipos de beneficio: cashback, descuentos, sellos y más · Bumelio",
   description:
-    "Cashback, descuento directo, primera visita, sellos y productos gratis: los cinco beneficios que te dan los negocios de tu colonia con Bumelio.",
+    "Cashback, descuento directo, primera visita, sellos y productos gratis: los cinco beneficios que te dan los negocios cerca de ti con Bumelio.",
   crumbs: [{ label: "Beneficios", href: "/beneficios/" }],
   eyebrow: "Beneficios",
   h1: [{ text: "Cinco formas de" }, { text: "salir ganando", tone: violet }],
@@ -547,7 +547,7 @@ export const giros: Giro[] = withRelated([
       eyebrow: "Para ferreterías y tiendas",
       h1: [{ text: "Que no se vayan" }, { text: "a la cadena", tone: violet }],
       lead:
-        "Bumelio es un programa de lealtad para ferreterías, papelerías y tiendas de barrio: tus clientes acumulan cashback y sellos contigo, como en las cadenas, pero en el negocio de su colonia.",
+        "Bumelio es un programa de lealtad para ferreterías, papelerías y tiendas de barrio: tus clientes acumulan cashback y sellos contigo, como en las cadenas, pero en un negocio cerca de su casa.",
       sections: [
         {
           h2: "La promoción que mejor funciona",
@@ -584,7 +584,7 @@ export const faqPeople: ContentPage = {
   lead: "Respuestas cortas sobre cómo funciona Bumelio para personas. Si tienes un negocio, las dudas de dueños están en la página para negocios.",
   sections: [],
   faq: [
-    { q: "¿Qué es Bumelio?", a: "Una app gratuita que te da cashback, descuentos, sellos y productos gratis en los negocios de tu colonia. Muestras tu código al pagar y el beneficio se aplica al momento." },
+    { q: "¿Qué es Bumelio?", a: "Una app gratuita que te da cashback, descuentos, sellos y productos gratis en los negocios cerca de ti. Muestras tu código al pagar y el beneficio se aplica al momento." },
     { q: "¿Cuánto cuesta?", a: "La cuenta es gratis para siempre. Pro cuesta $99 MXN al mes y te da el triple de beneficios, hasta 12% de cashback y más de 15 promociones exclusivas." },
     { q: "¿Qué datos me piden?", a: "Solo tu número de celular para crear la cuenta. Tus datos viajan cifrados y tú decides qué compartes." },
     { q: "¿Cómo uso un beneficio?", a: "Al pagar en un negocio afiliado, muestra tu código de Bumelio. El cajero lo escanea y el beneficio se aplica en ese momento." },
@@ -612,7 +612,7 @@ export const about: ContentPage = {
   eyebrow: "Acerca de",
   h1: [{ text: "Una red que" }, { text: "premia salir", tone: violet }],
   lead:
-    "Bumelio es una red de beneficios en México que conecta a las personas con los negocios de su colonia. Las personas reciben cashback, descuentos, sellos y productos gratis; los negocios ganan clientes que regresan y saben quiénes son.",
+    "Bumelio es una red de beneficios en México que conecta a las personas con los negocios que tienen cerca. Las personas reciben cashback, descuentos, sellos y productos gratis; los negocios ganan clientes que regresan y saben quiénes son.",
   sections: [
     {
       h2: "Datos clave",

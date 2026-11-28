@@ -312,7 +312,7 @@ export const footer = {
 /* La pantalla de alta del usuario (/registro). Es el mismo recorrido del
    prototipo: celular, código, acceso, plan, pago (solo Pro) y listo. */
 export const signup = {
-  description: "Crea tu cuenta de Bumelio gratis en menos de 1 minuto, solo con tu número de celular, y recibe beneficios en negocios de tu colonia.",
+  description: "Crea tu cuenta de Bumelio gratis en menos de 1 minuto, solo con tu número de celular, y recibe beneficios en negocios cerca de ti.",
   side: {
     title: "Estás a un minuto de tu primer beneficio",
     text: "Crea tu cuenta, muestra tu código en tu lugar favorito y empieza a recibir beneficios desde hoy.",

@@ -21,7 +21,7 @@ export function organization(base: string): Thing {
     image: `${base}/og-default.jpg`,
     slogan: "Salir tiene sus beneficios",
     description:
-      "Red de beneficios en México que conecta a las personas con los negocios de su colonia: cashback, descuentos, sellos y productos gratis.",
+      "Red de beneficios en México que conecta a las personas con los negocios que tienen cerca: cashback, descuentos, sellos y productos gratis.",
     areaServed: { "@type": "Country", name: "México" },
     // ponytail: sin `sameAs` hasta que existan las cuentas de redes; agrégalas aquí.
   };
