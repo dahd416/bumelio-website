@@ -2,9 +2,10 @@
 import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 
-// Public URL, used for the sitemap, canonical links, robots.txt and llms.txt.
-// Placeholder until the domain is decided: build production with SITE_URL set.
-const SITE = process.env.SITE_URL || "https://bumelio.workers.dev";
+// Public URL, used for the share image, sitemap, canonical links, robots.txt
+// and llms.txt. Defaults to the current Easypanel host; when the final domain
+// exists, change it here (or pass SITE_URL as a build argument).
+const SITE = process.env.SITE_URL || "https://extras-bumelio-website.lmlejc.easypanel.host";
 
 import { contentPages } from "./src/data/content.ts";
 
