@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { breadcrumbs } from "../lib/schema";
 import BizSide from "../components/BizSide.astro";
 import BrandMoment from "../components/BrandMoment.astro";
 import TalkDialog from "../components/TalkDialog.astro";
@@ -9,11 +10,12 @@ import "../styles/sections/registro.css";
 import "../styles/sections/afiliar.css";
 
 const j = bizAuth.join;
+const base = Astro.site!.toString().replace(/\/$/, "");
 const eye = `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/></svg>`;
 const arrow = `<span class="button_badge"><img src="/art/icon-arrow.svg" alt="" aria-hidden="true" /></span>`;
 ---
 
-<BaseLayout title={`${j.title} · Bumelio`} description={j.description}>
+<BaseLayout title={`${j.title} · Bumelio`} description={j.description} schema={[breadcrumbs(base, [{ label: "Negocios", href: "/negocios/" }, { label: "Afiliar", href: "/afiliar/" }])]}>
   <main class="reg reg--biz" data-join data-price={j.price} data-templates={JSON.stringify(j.templates)} data-giros={JSON.stringify(j.giros)}>
     <BizSide variant="join" />
 
@@ -51,7 +53,7 @@ const arrow = `<span class="button_badge"><img src="/art/icon-arrow.svg" alt="" 
             <span class="reg_meter_bar"><i></i><i></i><i></i><i></i></span>
             <small data-meter-text>Mínimo 8 caracteres, con letras y un número</small>
           </div>
-          <label class="reg_check"><input type="checkbox" id="o-terms" checked /> Acepto los Términos y el Aviso de privacidad</label>
+          <label class="reg_check"><input type="checkbox" id="o-terms" checked /> Acepto los <a href="/terminos/" target="_blank">Términos</a> y el <a href="/privacidad/" target="_blank">Aviso de privacidad</a></label>
           <p class="reg_error" role="alert" hidden></p>
           <button class="button reg_btn" type="button" data-next set:html={`${arrow}<span class="button_label">Continuar</span>`} />
         </div>
@@ -112,10 +114,10 @@ const arrow = `<span class="button_badge"><img src="/art/icon-arrow.svg" alt="" 
           <p class="reg_promo_ok" data-promo-ok hidden>Listo, guardamos tu código. Lo aplicamos al activar.</p>
           <p class="reg_note">Pasarela de demostración. No se cobra nada hoy.</p>
           <label class="reg_label" for="p-card">Tarjeta</label>
-          <input class="reg_input" id="p-card" inputmode="numeric" value="4242 4242 4242 4242" />
+          <input class="reg_input" id="p-card" autocomplete="cc-number" inputmode="numeric" value="4242 4242 4242 4242" />
           <div class="reg_pair">
-            <div><label class="reg_label" for="p-exp">Vence</label><input class="reg_input" id="p-exp" value="12/29" /></div>
-            <div><label class="reg_label" for="p-cvv">CVV</label><input class="reg_input" id="p-cvv" value="123" /></div>
+            <div><label class="reg_label" for="p-exp">Vence</label><input class="reg_input" id="p-exp" autocomplete="cc-exp" value="12/29" /></div>
+            <div><label class="reg_label" for="p-cvv">CVV</label><input class="reg_input" id="p-cvv" autocomplete="cc-csc" value="123" /></div>
           </div>
           <button class="button reg_btn" type="button" data-next set:html={`${arrow}<span class="button_label">Activar mi mes gratis</span>`} />
           <p class="reg_fine">Desde el 2.º mes se factura con CFDI.</p>
@@ -144,7 +146,7 @@ const arrow = `<span class="button_badge"><img src="/art/icon-arrow.svg" alt="" 
             <a class="button reg_btn" href={biz.links.login}><span class="button_badge"><img src="/art/icon-arrow.svg" alt="" aria-hidden="true" /></span><span class="button_label">Entrar al administrador</span></a>
             <button class="reg_ghost" type="button" data-talk>{biz.talk.label}</button>
           </div>
-          <a class="reg_link reg_home" href="/negocios">Volver a negocios</a>
+          <a class="reg_link reg_home" href="/negocios/">Volver a negocios</a>
         </div>
       </form>
 

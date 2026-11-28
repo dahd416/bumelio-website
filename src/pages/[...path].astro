@@ -1,0 +1,14 @@
+---
+/* Todas las páginas de contenido salen de src/data/content.ts. Las rutas fijas
+   (/, /negocios/, /registro/, …) tienen prioridad sobre esta. */
+import ContentPage from "../layouts/ContentPage.astro";
+import { contentPages } from "../data/content";
+
+export function getStaticPaths() {
+  return contentPages.map((page) => ({ params: { path: page.path.replace(/^\/|\/$/g, "") }, props: { page } }));
+}
+
+const { page } = Astro.props;
+---
+
+<ContentPage page={page} />

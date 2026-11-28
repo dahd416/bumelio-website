@@ -1,0 +1,466 @@
+/* ==========================================================================
+   Páginas de contenido (src/layouts/ContentPage.astro)
+
+   Páginas para leer: una columna de texto a medida cómoda, sin entradas
+   animadas. El ancho de la columna está en `rem` porque es una medida de
+   lectura (caracteres por línea), no de maqueta.
+   ========================================================================== */
+
+/* ---- Barra -------------------------------------------------------------- */
+
+.cp_bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding: 0.9rem var(--pad-x);
+  background-color: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--c-hairline);
+}
+
+.cp_logo img {
+  width: 8.5rem;
+  height: auto;
+}
+
+.cp_links {
+  display: flex;
+  gap: 1.75rem;
+  margin-left: auto;
+  font-size: var(--fs-ui);
+}
+
+.cp_links a {
+  color: var(--c-ink-soft);
+  transition: color 0.2s;
+}
+
+.cp_links a:hover,
+.cp_links a[aria-current="page"] {
+  color: var(--c-violet);
+}
+
+/* El botón de la casa, en lima: sobre blanco el pill blanco no se ve. */
+.cp_cta.button {
+  background-color: var(--c-lime);
+}
+
+.cp_cta .button_label {
+  font-weight: 600;
+  color: var(--c-forest);
+}
+
+.cp_bar .cp_cta {
+  font-size: 0.9rem;
+}
+
+/* ---- Cuerpo -------------------------------------------------------------- */
+
+.cp {
+  --measure: 46rem;
+  padding: 0 var(--pad-x) 6rem;
+}
+
+.cp_crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 1.5rem 0 0 0.5rem;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-eyebrow);
+  color: var(--c-ink-soft);
+}
+
+.cp_crumbs li + li::before {
+  content: "›";
+  margin-right: 0.4rem;
+}
+
+.cp_crumbs a:hover {
+  color: var(--c-violet);
+}
+
+.cp_hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.4rem;
+  margin-top: 1.5rem;
+  padding: clamp(3rem, 6vw, 6rem) clamp(1.25rem, 6vw, 7rem) clamp(4.5rem, 8vw, 8rem);
+  border-radius: var(--r-panel);
+  background: var(--t-lilac);
+  text-align: center;
+}
+
+.cp_hero--biz {
+  background: var(--t-lime);
+}
+
+/* Sobre el panel lima, el botón va en blanco. */
+.cp_hero--biz .cp_cta.button {
+  background-color: var(--c-white);
+}
+
+.cp_hero--biz::after {
+  border-color: var(--c-white);
+  opacity: 0.9;
+}
+
+/* El arco de la marca, saliendo por abajo. */
+.cp_hero::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  z-index: -1;
+  width: max(110%, 60rem);
+  aspect-ratio: 1;
+  translate: -50% calc(100% - clamp(2.5rem, 5vw, 4.5rem));
+  border: clamp(10px, 1.2vw, 18px) solid var(--c-violet);
+  border-radius: 50%;
+  opacity: 0.16;
+}
+
+.cp_eyebrow {
+  color: var(--c-violet);
+}
+
+.cp_title {
+  max-width: 18em;
+}
+
+.cp_lead {
+  max-width: 40rem;
+  font-size: clamp(1.125rem, 1.5vw, 1.375rem);
+  line-height: 1.45;
+  color: var(--c-ink-soft);
+}
+
+.cp_date {
+  font-size: var(--fs-eyebrow);
+  color: var(--c-ink-soft);
+}
+
+.cp_hero_cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.cp_note {
+  font-size: var(--fs-eyebrow);
+  color: var(--c-ink-soft);
+}
+
+/* ---- Secciones ------------------------------------------------------------ */
+
+.cp_section {
+  max-width: var(--measure);
+  margin: clamp(3rem, 5vw, 4.5rem) auto 0;
+}
+
+.cp_section--wide {
+  max-width: 72rem;
+}
+
+.cp_h2 {
+  margin-bottom: 1rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 2.4vw, 2.25rem);
+  line-height: 1.1;
+  letter-spacing: var(--tracking-tight);
+  text-wrap: balance;
+}
+
+.cp_p {
+  margin-top: 0.9rem;
+  line-height: 1.6;
+  color: rgba(19, 19, 19, 0.82);
+}
+
+.cp_list {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+.cp_list li {
+  position: relative;
+  padding-left: 1.75rem;
+  line-height: 1.5;
+}
+
+.cp_list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.4em;
+  width: 0.8em;
+  height: 0.8em;
+  border-radius: 50%;
+  background: var(--c-lime);
+  box-shadow: inset 0 0 0 2px var(--c-forest);
+}
+
+/* Pasos */
+.cp_steps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+.cp_step {
+  display: grid;
+  gap: 0.5rem;
+  align-content: start;
+  padding: 1.5rem;
+  border-radius: 1.25rem;
+  background: var(--t-lilac);
+}
+
+.cp_step_n {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: var(--c-violet);
+  color: var(--c-white);
+  font-family: var(--font-display);
+}
+
+.cp_step h3 {
+  margin-top: 0.4rem;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.cp_step p {
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--c-ink-soft);
+}
+
+/* Hoja de datos */
+.cp_facts {
+  display: grid;
+  margin: 1rem 0 0;
+  border-top: 1px solid var(--c-hairline);
+}
+
+.cp_facts div {
+  display: grid;
+  grid-template-columns: 11rem 1fr;
+  gap: 1rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--c-hairline);
+}
+
+.cp_facts dt {
+  font-weight: 600;
+}
+
+.cp_facts dd {
+  margin: 0;
+  color: rgba(19, 19, 19, 0.82);
+}
+
+/* Ejemplo con cifras */
+.cp_example {
+  margin: 1.5rem 0 0;
+  padding: 1.5rem 1.75rem;
+  border-radius: 1.25rem;
+  background: var(--t-lime);
+}
+
+.cp_example figcaption {
+  margin-bottom: 0.75rem;
+  font-size: var(--fs-eyebrow);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--c-forest);
+}
+
+.cp_example table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.cp_example th,
+.cp_example td {
+  padding: 0.6rem 0;
+  border-top: 1px solid rgba(11, 42, 34, 0.12);
+  text-align: left;
+  vertical-align: top;
+}
+
+.cp_example th {
+  font-weight: 400;
+  color: rgba(19, 19, 19, 0.75);
+}
+
+.cp_example td {
+  padding-left: 1rem;
+  font-weight: 600;
+  text-align: right;
+}
+
+.cp_example tr:last-child td {
+  color: var(--c-violet);
+}
+
+.cp_example_note {
+  margin-top: 0.75rem;
+  font-size: var(--fs-eyebrow);
+  color: rgba(19, 19, 19, 0.6);
+}
+
+/* Preguntas */
+.cp_faq {
+  border-top: 1px solid var(--c-hairline);
+}
+
+.cp_faq details {
+  border-bottom: 1px solid var(--c-hairline);
+}
+
+.cp_faq summary {
+  position: relative;
+  padding: 1.1rem 2.5rem 1.1rem 0;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.cp_faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.cp_faq summary::after {
+  content: "+";
+  position: absolute;
+  right: 0.25rem;
+  top: 50%;
+  translate: 0 -50%;
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: var(--c-violet);
+  transition: rotate 0.2s;
+}
+
+.cp_faq details[open] summary::after {
+  rotate: 45deg;
+}
+
+.cp_faq details p {
+  padding-bottom: 1.2rem;
+  line-height: 1.6;
+  color: rgba(19, 19, 19, 0.82);
+}
+
+/* Enlaces relacionados */
+.cp_related {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1rem;
+  margin: 0;
+}
+
+.cp_card {
+  position: relative;
+  display: grid;
+  gap: 0.4rem;
+  height: 100%;
+  padding: 1.5rem 4.5rem 1.5rem 1.5rem;
+  border-radius: 1.25rem;
+  background: var(--c-white);
+  box-shadow: 0 0 0 1px var(--c-hairline);
+  transition: box-shadow 0.2s, translate 0.2s;
+}
+
+.cp_card:hover {
+  box-shadow: 0 0 0 2px var(--c-violet);
+  translate: 0 -2px;
+}
+
+.cp_card_title {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  line-height: 1.15;
+  letter-spacing: var(--tracking-tight);
+}
+
+.cp_card_text {
+  font-size: 0.95rem;
+  line-height: 1.45;
+  color: var(--c-ink-soft);
+}
+
+.cp_card_badge {
+  position: absolute;
+  right: 1.25rem;
+  top: 1.25rem;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: var(--c-violet);
+}
+
+.cp_card_badge img {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+/* ---- Teléfono ------------------------------------------------------------- */
+
+@media (max-width: 900px) {
+  .cp_links {
+    display: none;
+  }
+
+  .cp_bar .cp_cta {
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .cp_bar {
+    gap: 1rem;
+    padding-inline: 1rem;
+  }
+
+  .cp_logo img {
+    width: 7rem;
+  }
+
+  .cp {
+    padding-inline: 1rem;
+  }
+
+  .cp_hero {
+    border-radius: 1.5rem;
+  }
+
+  .cp_steps {
+    grid-template-columns: 1fr;
+  }
+
+  .cp_facts div {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+}

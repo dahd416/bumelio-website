@@ -3,12 +3,17 @@ import "@fontsource-variable/inter";
 import "@fontsource/momo-trust-display/400.css";
 import "../styles/global.css";
 import { site } from "../data/landing";
+import { organization, website } from "../lib/schema";
+// La fuente de los titulares se pide antes que el CSS: es la del texto más grande (LCP).
+import momoUrl from "@fontsource/momo-trust-display/files/momo-trust-display-latin-400-normal.woff2?url";
 
 interface Props {
   title?: string;
   description?: string;
   ogImage?: string;
   noindex?: boolean;
+  /** JSON-LD propio de la página; Organization y WebSite van siempre. */
+  schema?: Record<string, unknown>[];
 }
 
 const {
@@ -16,19 +21,26 @@ const {
   description = site.description,
   ogImage = "/og-default.jpg",
   noindex = false,
+  schema = [],
 } = Astro.props;
 
 const siteUrl = Astro.site?.toString().replace(/\/$/, "") ?? "";
 const canonical = `${siteUrl}${Astro.url.pathname}`;
 const ogImageUrl = ogImage.startsWith("http") ? ogImage : `${siteUrl}${ogImage}`;
+const jsonLd = JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": [organization(siteUrl), website(siteUrl), ...schema],
+});
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang="es-MX">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content="#6d28e0" />
+    <link rel="preload" href={momoUrl} as="font" type="font/woff2" crossorigin />
 
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -43,6 +55,8 @@ const ogImageUrl = ogImage.startsWith("http") ? ogImage : `${siteUrl}${ogImage}`
     <meta property="og:image" content={ogImageUrl} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Bumelio: Salir tiene sus beneficios" />
+    <meta property="og:locale" content="es_MX" />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
@@ -53,6 +67,9 @@ const ogImageUrl = ogImage.startsWith("http") ? ogImage : `${siteUrl}${ogImage}`
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="Resumen para modelos de lenguaje" />
+
+    <script is:inline type="application/ld+json" set:html={jsonLd} />
 
     <script is:inline>
       // Set before the first paint so nothing shows before its entrance.

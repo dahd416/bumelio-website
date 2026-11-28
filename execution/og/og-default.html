@@ -1,0 +1,36 @@
+<!doctype html>
+<!-- Imagen para compartir (Open Graph) del sitio. 1200 × 630.
+     Se renderiza con execution/render-og.py; no editar el JPG a mano. -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face { font-family: "Momo"; src: url("../../node_modules/@fontsource/momo-trust-display/files/momo-trust-display-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; src: url("../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; }
+* { margin: 0; box-sizing: border-box; }
+html, body { width: 1200px; height: 630px; overflow: hidden; }
+body {
+  position: relative; display: flex; flex-direction: column; align-items: center;
+  padding-top: 64px; text-align: center; color: #fff;
+  background: radial-gradient(120% 90% at 50% 0%, #7d3df2 0%, #6d28e0 45%, #4b17b8 100%);
+  font-family: "Inter", sans-serif;
+}
+/* Arco lima, como el cierre del sitio: el borde de un círculo grande. */
+body::after {
+  content: ""; position: absolute; left: 50%; bottom: 0; width: 1700px; aspect-ratio: 1;
+  translate: -50% calc(100% - 150px); border-radius: 50%; border: 30px solid #d4f500;
+}
+.logo { height: 132px; width: auto; filter: drop-shadow(0 18px 30px rgba(31, 6, 84, .35)); }
+h1 {
+  margin-top: 36px; font: 400 92px/1 "Momo", sans-serif; letter-spacing: -0.04em;
+}
+h1 em { font-style: normal; color: #d4f500; }
+p { margin-top: 22px; font-size: 27px; font-weight: 500; letter-spacing: -0.02em; color: rgba(255,255,255,.88); }
+</style>
+</head>
+<body>
+  <img class="logo" src="../../public/art/logo/logo-completo-lima.svg" alt="">
+  <h1>Salir tiene sus <em>beneficios</em></h1>
+  <p>Cashback, descuentos y productos gratis en los negocios de tu colonia</p>
+</body>
+</html>

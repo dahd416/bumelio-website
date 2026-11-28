@@ -1,0 +1,149 @@
+---
+/**
+ * La plantilla de las páginas de contenido (src/data/content.ts): barra,
+ * migas, titular, secciones, preguntas, enlaces relacionados y el pie de la
+ * audiencia a la que habla. Sin animaciones de entrada: son páginas para leer.
+ */
+import BaseLayout from "./BaseLayout.astro";
+import Button from "../components/Button.astro";
+import DisplayHeading from "../components/DisplayHeading.astro";
+import Eyebrow from "../components/Eyebrow.astro";
+import Footer from "../components/Footer.astro";
+import { biz } from "../data/landing";
+import type { ContentPage } from "../data/content";
+import { article, breadcrumbs, faqPage } from "../lib/schema";
+import "../styles/atoms.css";
+import "../styles/sections/content.css";
+
+interface Props {
+  page: ContentPage;
+}
+
+const { page } = Astro.props;
+const base = Astro.site!.toString().replace(/\/$/, "");
+const isBiz = page.audience === "biz";
+const cta = isBiz
+  ? { label: "Afíliate gratis", href: "/afiliar/", note: "Primer mes gratis · Después $99 MXN + IVA por sucursal" }
+  : { label: "Crea tu cuenta gratis", href: "/registro/", note: "Gratis · Solo con tu celular · Menos de 1 minuto" };
+
+const links = [
+  { label: "Cómo funciona", href: "/como-funciona/" },
+  { label: "Beneficios", href: "/beneficios/" },
+  { label: "Negocios", href: "/negocios/" },
+  { label: "Guías", href: "/guias/" },
+];
+
+const schema: Record<string, unknown>[] = [breadcrumbs(base, page.crumbs)];
+if (page.faq?.length) schema.push(faqPage(page.faq));
+if (page.published) schema.push(article(base, { path: page.path, title: page.title, description: page.description, published: page.published }));
+
+const date = page.published
+  ? new Date(page.published).toLocaleDateString("es-MX", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })
+  : "";
+---
+
+<BaseLayout title={page.title} description={page.description} noindex={page.noindex} schema={schema}>
+  <header class:list={["cp_bar", isBiz && "cp_bar--biz"]}>
+    <a class="cp_logo" href={isBiz ? "/negocios/" : "/"}>
+      <img src="/art/logo/logo-completo-lima.svg" alt="Bumelio" width="2168" height="876" />
+    </a>
+    <nav class="cp_links" aria-label="Principal">
+      {links.map((l) => <a href={l.href} aria-current={Astro.url.pathname.startsWith(l.href) ? "page" : undefined}>{l.label}</a>)}
+    </nav>
+    <Button class="cp_cta" label={cta.label} href={cta.href} />
+  </header>
+
+  <main class="cp">
+    <nav class="cp_crumbs" aria-label="Migas de pan">
+      <ol>
+        <li><a href="/">Inicio</a></li>
+        {page.crumbs.map((c, i) => (
+          <li>{i === page.crumbs.length - 1 ? <span aria-current="page">{c.label}</span> : <a href={c.href}>{c.label}</a>}</li>
+        ))}
+      </ol>
+    </nav>
+
+    <section class:list={["cp_hero", isBiz && "cp_hero--biz"]}>
+      <Eyebrow class="cp_eyebrow">{page.eyebrow}</Eyebrow>
+      <DisplayHeading text={page.h1} size="hero" align="center" as="h1" class="cp_title" />
+      <p class="cp_lead">{page.lead}</p>
+      {date && <p class="cp_date">Publicado el <time datetime={page.published}>{date}</time></p>}
+      {!page.noindex && page.eyebrow !== "Legal" && (
+        <div class="cp_hero_cta">
+          <Button class="cp_cta" label={cta.label} href={cta.href} />
+          <p class="cp_note">{cta.note}</p>
+        </div>
+      )}
+    </section>
+
+    {page.sections.map((s) => (
+      <section class="cp_section">
+        <h2 class="cp_h2">{s.h2}</h2>
+        {s.body?.map((b) => <p class="cp_p">{b}</p>)}
+        {s.list && <ul class="cp_list">{s.list.map((l) => <li>{l}</li>)}</ul>}
+        {s.steps && (
+          <ol class="cp_steps">
+            {s.steps.map((st, i) => (
+              <li class="cp_step">
+                <span class="cp_step_n">{i + 1}</span>
+                <h3>{st.title}</h3>
+                <p>{st.text}</p>
+              </li>
+            ))}
+          </ol>
+        )}
+        {s.facts && (
+          <dl class="cp_facts">
+            {s.facts.map(([k, v]) => (
+              <div><dt>{k}</dt><dd>{v}</dd></div>
+            ))}
+          </dl>
+        )}
+        {s.example && (
+          <figure class="cp_example">
+            <figcaption>{s.example.label}</figcaption>
+            <table>
+              <tbody>
+                {s.example.rows.map(([k, v]) => <tr><th scope="row">{k}</th><td>{v}</td></tr>)}
+              </tbody>
+            </table>
+            {s.example.note && <p class="cp_example_note">{s.example.note}</p>}
+          </figure>
+        )}
+      </section>
+    ))}
+
+    {page.faq?.length && (
+      <section class="cp_section">
+        <h2 class="cp_h2">Preguntas frecuentes</h2>
+        <div class="cp_faq">
+          {page.faq.map(({ q, a }) => (
+            <details>
+              <summary>{q}</summary>
+              <p>{a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+    )}
+
+    {page.related?.length && (
+      <section class="cp_section cp_section--wide">
+        <h2 class="cp_h2">{page.sections.length || page.faq ? "Sigue leyendo" : "Explora"}</h2>
+        <ul class="cp_related">
+          {page.related.map((r) => (
+            <li>
+              <a class="cp_card" href={r.href}>
+                <span class="cp_card_title">{r.label}</span>
+                {r.text && <span class="cp_card_text">{r.text}</span>}
+                <span class="cp_card_badge" aria-hidden="true"><img src="/art/icon-arrow.svg" alt="" width="20" height="20" /></span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+  </main>
+
+  {isBiz ? <Footer content={biz.footer as never} tone="forest" cta={false} home="/negocios/" /> : <Footer />}
+</BaseLayout>

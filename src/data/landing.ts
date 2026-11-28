@@ -17,9 +17,9 @@ export interface Segment {
 
 export const site = {
   name: "Bumelio",
-  title: "Bumelio — Salir tiene sus beneficios",
+  title: "Bumelio · Cashback y descuentos en negocios de tu colonia",
   description:
-    "Hay miles de negocios esperando darte beneficios: cashback, descuentos, productos gratis y más. Regístrate gratis con tu celular en menos de 1 minuto.",
+    "Gratis y solo con tu celular: cashback, descuentos, sellos y productos gratis en cafés, taquerías, barberías y más negocios de tu colonia.",
 };
 
 export const nav = {
@@ -31,7 +31,7 @@ export const nav = {
     { label: "Beneficios", href: "#benefits" },
     { label: "Cómo funciona", href: "#demo" },
     { label: "Precios", href: "#pricing" },
-    { label: "Afilia tu negocio", href: "/negocios" },
+    { label: "Afilia tu negocio", href: "/negocios/" },
   ],
 };
 
@@ -42,7 +42,7 @@ export const hero = {
     { text: "beneficios", tone: "violet" as Tone },
   ] satisfies Segment[],
   lead: "Seguro ya vas muy seguido a varios de ellos. Y a los que no, es un buen momento para conocerlos.",
-  cta: { label: "Crea tu cuenta gratis", href: "/registro" },
+  cta: { label: "Crea tu cuenta gratis", href: "/registro/" },
   note: "Solo con tu número de celular",
   /* Real kinds of business with real kinds of benefit: the point of the hero
      is that there are many of each. `pos` is the card's place in the frame as
@@ -65,7 +65,7 @@ export const demo = {
     { text: "Usar un beneficio toma" },
     { text: "unos segundos", tone: "lime" as Tone },
   ] satisfies Segment[],
-  cta: { label: "Crea tu cuenta gratis", href: "/registro" },
+  cta: { label: "Crea tu cuenta gratis", href: "/registro/" },
   steps: [
     {
       key: "home",
@@ -109,7 +109,7 @@ export const benefits = {
   ] satisfies Segment[],
   lead: "Cafés, barberías, taquerías, spas, ferreterías… cada negocio elige cómo darte más por visitarlo. Tú solo disfruta y aplica tus beneficios cada vez que sales.",
   pro: { badge: "Pro", text: "Imagina salir igual y recibir el triple", note: "Con Pro, cada salida te da el triple de beneficios. $99\u00a0MXN al mes.", href: "#pricing" },
-  cta: { label: "Crea tu cuenta gratis", href: "/registro" },
+  cta: { label: "Crea tu cuenta gratis", href: "/registro/" },
   /* Five kinds of benefit, back to front. The last one is the card in front,
      so it is the only one seen whole. `stamps` draws the stamp row instead of
      a big figure. */
@@ -178,11 +178,11 @@ export const signs = {
   ] satisfies Segment[],
   lead: "En la vitrina, junto a la caja o en el mostrador: cuando veas el letrero de Bumelio, ahí tienes beneficios. Escanea tu código y listo.",
   places: ["En la vitrina", "Junto a la caja", "En el mostrador"],
-  cta: { label: "Crea tu cuenta gratis", href: "/registro" },
+  cta: { label: "Crea tu cuenta gratis", href: "/registro/" },
   biz: {
     title: "¿Tienes un negocio?",
     text: "Afíliate y recibe tus letreros para que tus clientes sepan que aquí hay beneficios.",
-    cta: { label: "Afilia tu negocio", href: "/negocios" },
+    cta: { label: "Afilia tu negocio", href: "/negocios/" },
   },
   headline: ["Aquí tienes", "beneficios"],
   caption: "Descarga la app y empieza a disfrutar",
@@ -200,7 +200,7 @@ export const pricing = {
     { text: "Pro", tone: "violet" as Tone },
     { text: "cuando quieras" },
   ] satisfies Segment[],
-  cta: { label: "Crea tu cuenta gratis", href: "/registro" },
+  cta: { label: "Crea tu cuenta gratis", href: "/registro/" },
   plans: [
     {
       key: "free",
@@ -215,7 +215,7 @@ export const pricing = {
         "Propón tus lugares favoritos",
       ],
       button: "Crear cuenta gratis",
-      href: "/registro?plan=free",
+      href: "/registro/?plan=free",
     },
     {
       key: "pro",
@@ -231,10 +231,10 @@ export const pricing = {
         "+15 promociones exclusivas",
       ],
       button: "Quiero Pro",
-      href: "/registro?plan=pro",
+      href: "/registro/?plan=pro",
     },
   ],
-  biz: { text: "¿Tienes un negocio?", link: { label: "Conoce el plan para negocios", href: "/negocios" } },
+  biz: { text: "¿Tienes un negocio?", link: { label: "Conoce el plan para negocios", href: "/negocios/" } },
 };
 
 export const testimonials = {
@@ -286,15 +286,15 @@ export const closing = {
 export const footer = {
   title: [{ text: "Tu próxima salida" }, { text: "ya tiene beneficios", tone: "violet" as Tone }] satisfies Segment[],
   lead: "Crea tu cuenta gratis en menos de 1 minuto, solo con tu número de celular.",
-  button: { label: "Crea tu cuenta gratis", href: "/registro" },
+  button: { label: "Crea tu cuenta gratis", href: "/registro/" },
   tagline: "Salir tiene sus\u00a0beneficios.",
   columns: [
     { heading: "Explora", links: nav.links.filter((l) => !l.href.startsWith("/")) },
     {
       heading: "Negocios",
       links: [
-        { label: "Afilia tu negocio", href: "/negocios" },
-        { label: "Plan para negocios", href: "/negocios" },
+        { label: "Afilia tu negocio", href: "/negocios/" },
+        { label: "Plan para negocios", href: "/negocios/" },
       ],
     },
   ],
@@ -312,7 +312,7 @@ export const footer = {
 /* La pantalla de alta del usuario (/registro). Es el mismo recorrido del
    prototipo: celular, código, acceso, plan, pago (solo Pro) y listo. */
 export const signup = {
-  description: "Crea tu cuenta de Bumelio gratis en menos de 1 minuto, solo con tu número de celular.",
+  description: "Crea tu cuenta de Bumelio gratis en menos de 1 minuto, solo con tu número de celular, y recibe beneficios en negocios de tu colonia.",
   side: {
     title: "Estás a un minuto de tu primer beneficio",
     text: "Crea tu cuenta, muestra tu código en tu lugar favorito y empieza a recibir beneficios desde hoy.",
@@ -326,9 +326,9 @@ export const signup = {
    Las cifras y nombres de las ilustraciones son de ejemplo.
    ========================================================================== */
 export const biz = {
-  title: "Afilia tu negocio · Bumelio",
+  title: "Programa de lealtad para tu negocio · Bumelio",
   description:
-    "Tu próximo cliente ya está en Bumelio. Afilia tu negocio en menos de 3 minutos, da beneficios para que regresen y conoce a tus clientes. $99 MXN + IVA por sucursal.",
+    "Trae clientes de regreso con cashback, sellos y descuentos sin cambiar tu caja. Primer mes gratis; después, $99 MXN + IVA por sucursal.",
   nav: {
     links: [
       { label: "La red", href: "#red" },
@@ -338,11 +338,11 @@ export const biz = {
       { label: "Precio", href: "#precio" },
     ],
     client: { label: "Soy cliente", href: "/" },
-    login: { label: "Iniciar sesión", href: "/negocios/login" },
-    cta: { label: "Afíliate gratis", href: "/afiliar" },
+    login: { label: "Iniciar sesión", href: "/negocios/login/" },
+    cta: { label: "Afíliate gratis", href: "/afiliar/" },
   },
   /* Where the owner goes to sign up, sign in or ask for help. */
-  links: { join: "/afiliar", login: "/negocios/login" },
+  links: { join: "/afiliar/", login: "/negocios/login/" },
   talk: {
     label: "Hablar con alguien",
     /* Fill one of these in when there is a real line: with a WhatsApp number
@@ -366,7 +366,7 @@ export const biz = {
     eyebrow: "Para negocios",
     title: [[{ text: "Entra a la red que trae" }], [{ text: "nuevos clientes a tu negocio.", tone: "violet" as Tone }]] satisfies Segment[][],
     text: "Fidelízalos, dales beneficios y haz que vuelvan a tu sucursal una y otra vez.",
-    cta: { label: "Afíliate gratis", href: "/afiliar" },
+    cta: { label: "Afíliate gratis", href: "/afiliar/" },
     form: {
       brand: "Nombre de tu negocio",
       city: "Tu ciudad",
@@ -452,7 +452,7 @@ export const biz = {
     eyebrow: "Fidelízalos",
     title: [{ text: "Dales una razón para" }, { text: "volver.", tone: "violet" as Tone }] satisfies Segment[],
     lead: "Tú eliges cómo enamorar a tus clientes. Cada tarjeta muestra lo que ve el cliente y por qué regresa. Y las puedes combinar.",
-    cta: { label: "Afíliate gratis", href: "/afiliar" },
+    cta: { label: "Afíliate gratis", href: "/afiliar/" },
     cards: [
       { key: "cashback", tint: "mint", title: "Cashback", body: "Su saldo solo sirve en tu negocio. Para usarlo, regresa.", biz: "Tu negocio", value: "5%", note: "de regreso en su saldo" },
       { key: "directo", tint: "peach", title: "Descuento directo", body: "Viene justo en tus horas bajas, cuando más lo necesitas.", biz: "Tu negocio", value: "-20%", note: "en tus horas bajas" },
@@ -555,7 +555,7 @@ export const biz = {
         "Corte de beneficios",
         "Cancelas cuando quieras, sin costo",
       ],
-      button: { label: "Afíliate gratis", href: "/afiliar" },
+      button: { label: "Afíliate gratis", href: "/afiliar/" },
     },
     promo: {
       label: "¿Tienes un código de promoción?",
@@ -576,7 +576,7 @@ export const biz = {
       { n: "3", title: "Elige tu primera campaña", text: "Parte de una plantilla: cashback, descuento, primera visita… y ajústala a tu gusto." },
       { n: "4", title: "Recibe tu código de caja", text: "Te identifica cuando escaneas. Instala la app de tu caja y ya puedes dar beneficios." },
     ],
-    cta: { label: "Afíliate gratis", href: "/afiliar" },
+    cta: { label: "Afíliate gratis", href: "/afiliar/" },
     micro: "Menos de 3 minutos · Primer mes gratis",
   },
   /* Textos de ejemplo: sustituir por testimonios reales de dueños cuando los haya. */
@@ -621,7 +621,7 @@ export const biz = {
   close: {
     title: [{ text: "Ana ya está en Bumelio." }, { text: "Falta tu negocio.", tone: "violet" as Tone }] satisfies Segment[],
     text: "Ana ya busca dónde usar sus beneficios. Que sea en tu sucursal.",
-    cta: { label: "Afíliate gratis", href: "/afiliar" },
+    cta: { label: "Afíliate gratis", href: "/afiliar/" },
     micro: "Menos de 3 minutos · Primer mes gratis · Cancela cuando quieras",
   },
   footer: {
@@ -643,7 +643,7 @@ export const biz = {
         heading: "Para clientes",
         links: [
           { label: "Soy cliente", href: "/" },
-          { label: "Crear mi cuenta", href: "/registro" },
+          { label: "Crear mi cuenta", href: "/registro/" },
         ],
       },
     ],
@@ -681,8 +681,8 @@ export const bizAuth = {
     },
   },
   join: {
-    title: "Afíliate gratis",
-    description: "Afilia tu negocio a Bumelio en menos de 3 minutos.",
+    title: "Afilia tu negocio en 3 minutos",
+    description: "Afilia tu negocio a Bumelio en menos de 3 minutos: elige tu promoción y empieza a dar beneficios hoy. Primer mes gratis.",
     side: {
       title: [{ text: "En 3 minutos" }, { text: "ya estás dentro.", tone: "violet" as Tone }] satisfies Segment[],
       text: biz.flow.lead,

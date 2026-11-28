@@ -1,14 +1,16 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { breadcrumbs } from "../lib/schema";
 import Qr from "../components/Qr.astro";
 import { signup } from "../data/landing";
 import "../styles/atoms.css";
 import "../styles/sections/registro.css";
 
+const base = Astro.site!.toString().replace(/\/$/, "");
 const dots = [1, 1, 1, 0, 0, 0];
 ---
 
-<BaseLayout title="Crea tu cuenta · Bumelio" description={signup.description}>
+<BaseLayout title="Crea tu cuenta gratis · Bumelio" description={signup.description} schema={[breadcrumbs(base, [{ label: "Crear cuenta", href: "/registro/" }])]}>
   <main class="reg" data-signup>
     <aside class="reg_side">
       <div class="reg_arcs" aria-hidden="true"></div>
@@ -103,7 +105,7 @@ const dots = [1, 1, 1, 0, 0, 0];
             <span class="reg_meter_bar"><i></i><i></i><i></i><i></i></span>
             <small data-meter-text>Mínimo 8 caracteres, con letras y un número</small>
           </div>
-          <label class="reg_check"><input type="checkbox" id="r-terms" checked /> Acepto los Términos y el Aviso de privacidad</label>
+          <label class="reg_check"><input type="checkbox" id="r-terms" checked /> Acepto los <a href="/terminos/" target="_blank">Términos</a> y el <a href="/privacidad/" target="_blank">Aviso de privacidad</a></label>
           <p class="reg_error" role="alert" hidden></p>
           <button class="button reg_btn" type="button" data-next>
             <span class="button_badge"><img src="/art/icon-arrow.svg" alt="" aria-hidden="true" /></span>
@@ -139,10 +141,10 @@ const dots = [1, 1, 1, 0, 0, 0];
           <p class="reg_lead">$99.00 MXN al mes. Cancela cuando quieras desde tu perfil.</p>
           <p class="reg_note">Pasarela de demostración. No se cobra nada.</p>
           <label class="reg_label" for="r-card">Tarjeta</label>
-          <input class="reg_input" id="r-card" inputmode="numeric" value="4242 4242 4242 4242" />
+          <input class="reg_input" id="r-card" autocomplete="cc-number" inputmode="numeric" value="4242 4242 4242 4242" />
           <div class="reg_pair">
-            <div><label class="reg_label" for="r-exp">Vence</label><input class="reg_input" id="r-exp" value="12/29" /></div>
-            <div><label class="reg_label" for="r-cvv">CVV</label><input class="reg_input" id="r-cvv" value="123" /></div>
+            <div><label class="reg_label" for="r-exp">Vence</label><input class="reg_input" id="r-exp" autocomplete="cc-exp" value="12/29" /></div>
+            <div><label class="reg_label" for="r-cvv">CVV</label><input class="reg_input" id="r-cvv" autocomplete="cc-csc" value="123" /></div>
           </div>
           <button class="button reg_btn" type="button" data-next>
             <span class="button_badge"><img src="/art/icon-arrow.svg" alt="" aria-hidden="true" /></span>

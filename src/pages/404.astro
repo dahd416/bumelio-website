@@ -1,0 +1,24 @@
+---
+import ContentPage from "../layouts/ContentPage.astro";
+import type { ContentPage as Page } from "../data/content";
+
+const page: Page = {
+  path: "/404/",
+  audience: "people",
+  title: "Página no encontrada · Bumelio",
+  description: "Esta página no existe o cambió de lugar.",
+  crumbs: [{ label: "Página no encontrada", href: "/404/" }],
+  eyebrow: "Error 404",
+  h1: [{ text: "Esta página" }, { text: "se fue a pasear", tone: "violet" }],
+  lead: "No encontramos lo que buscabas. Quizá cambió de lugar; estos son buenos puntos para seguir.",
+  noindex: true,
+  sections: [],
+  related: [
+    { label: "Inicio", href: "/", text: "Beneficios en los negocios de tu colonia." },
+    { label: "Cómo funciona", href: "/como-funciona/", text: "Bumelio en cuatro pasos." },
+    { label: "Para negocios", href: "/negocios/", text: "Trae clientes de regreso." },
+  ],
+};
+---
+
+<ContentPage page={page} />

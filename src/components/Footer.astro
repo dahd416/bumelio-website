@@ -2,6 +2,7 @@
 import Button from "./Button.astro";
 import DisplayHeading from "./DisplayHeading.astro";
 import { footer as userFooter } from "../data/landing";
+import { footerLearn, footerLegal } from "../data/content";
 import "../styles/atoms.css";
 import "../styles/sections/footer.css";
 
@@ -11,9 +12,15 @@ interface Props {
   content?: typeof userFooter;
   tone?: "violet" | "forest";
   cta?: boolean;
+  /** The page the footer's "#section" links belong to. */
+  home?: string;
 }
 
-const { content: footer = userFooter, tone = "violet", cta = true } = Astro.props;
+const { content: footer = userFooter, tone = "violet", cta = true, home = "/" } = Astro.props;
+
+/* Off its own page, a "#section" link has to name the page it lives on. */
+const href = (h: string) => (h.startsWith("#") && Astro.url.pathname !== home ? `${home}${h}` : h);
+const columns = [...footer.columns, { heading: "Aprende", links: footerLearn }];
 ---
 
 <footer class:list={["footer", `footer--${tone}`]}>
@@ -34,11 +41,11 @@ const { content: footer = userFooter, tone = "violet", cta = true } = Astro.prop
       </div>
 
       {
-        footer.columns.map((column) => (
+        columns.map((column) => (
           <nav class="footer_column" aria-label={column.heading}>
             <p class="footer_heading">{column.heading}</p>
             {column.links.map((link) => (
-              <a class="footer_link" href={link.href}>
+              <a class="footer_link" href={href(link.href)}>
                 {link.label}
               </a>
             ))}
@@ -50,6 +57,9 @@ const { content: footer = userFooter, tone = "violet", cta = true } = Astro.prop
     <div class="footer_base">
       <p class="footer_locale">{footer.locale}</p>
       <p class="footer_copyright">{footer.copyright}</p>
+      <nav class="footer_legal" aria-label="Legal">
+        {footerLegal.map((link) => <a class="footer_link" href={link.href}>{link.label}</a>)}
+      </nav>
       <ul class="footer_social">
         {
           footer.social.map((item) => (

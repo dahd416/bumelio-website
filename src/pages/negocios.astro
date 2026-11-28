@@ -8,22 +8,29 @@ import Eyebrow from "../components/Eyebrow.astro";
 import Footer from "../components/Footer.astro";
 import TalkDialog from "../components/TalkDialog.astro";
 import { biz } from "../data/landing";
+import { bizService, breadcrumbs, faqPage } from "../lib/schema";
 import "../styles/atoms.css";
 import "../styles/sections/negocios.css";
 
 const { hero, network, promos, know, ai, till, flow, wall, faq, price, close, talk } = biz;
+const base = Astro.site!.toString().replace(/\/$/, "");
+const schema = [
+  bizService(base),
+  faqPage(faq.items),
+  breadcrumbs(base, [{ label: "Negocios", href: "/negocios/" }]),
+];
 const wordmark = "/art/logo/logo-completo-lima.svg";
 const isotipo = "/art/logo/isotipo-lima.svg";
 
 ---
 
-<BaseLayout title={biz.title} description={biz.description}>
+<BaseLayout title={biz.title} description={biz.description} schema={schema}>
   <main class="bz">
     <!-- ============ Hero ============ -->
     <section class="bz_hero">
 
       <nav class="bz_nav" aria-label="Principal">
-        <a class="bz_nav_logo" href="/negocios" aria-label="Bumelio para negocios">
+        <a class="bz_nav_logo" href="/negocios/" aria-label="Bumelio para negocios">
           <img src={wordmark} alt="Bumelio" width="2168" height="876" />
         </a>
         <ul class="bz_nav_links">
@@ -43,18 +50,18 @@ const isotipo = "/art/logo/isotipo-lima.svg";
         <form class="hx_form" data-quick data-err-brand={hero.form.errBrand} data-err-phone={hero.form.errPhone} data-err-city={hero.form.errCity} novalidate>
           <label class="hx_field">
             <span class="sr-only">{hero.form.brand}</span>
-            <input name="negocio" placeholder={hero.form.brand} autocomplete="organization" maxlength="60" />
+            <input name="negocio" aria-label={hero.form.brand} placeholder={hero.form.brand} autocomplete="organization" maxlength="60" />
           </label>
           <label class="hx_field">
             <span class="sr-only">{hero.form.city}</span>
-            <input name="ciudad" list="hx-cities" placeholder={hero.form.city} autocomplete="address-level2" maxlength="40" />
+            <input name="ciudad" list="hx-cities" aria-label={hero.form.city} placeholder={hero.form.city} autocomplete="address-level2" maxlength="40" />
             <datalist id="hx-cities">
               {hero.form.cities.map((c) => <option value={c} />)}
             </datalist>
           </label>
           <label class="hx_field">
             <span class="sr-only">{hero.form.phone}</span>
-            <input name="celular" inputmode="tel" placeholder={hero.form.phone} autocomplete="tel-national" maxlength="12" />
+            <input name="celular" inputmode="tel" aria-label={hero.form.phone} placeholder={hero.form.phone} autocomplete="tel-national" maxlength="12" />
           </label>
           <button class="hx_go" type="submit">
             <span>{hero.form.button}</span>
@@ -587,7 +594,7 @@ const isotipo = "/art/logo/isotipo-lima.svg";
         try {
           sessionStorage.setItem("bumelio.afiliar", JSON.stringify({ brand, city, phone: digits }));
         } catch {}
-        location.href = "/afiliar";
+        location.href = "/afiliar/";
       });
     }
 

@@ -203,7 +203,7 @@ export function startJoin(root: HTMLElement) {
   /* ---- Wiring ---- */
 
   root.querySelectorAll("[data-next]").forEach((b) => b.addEventListener("click", next));
-  $(".reg_back").addEventListener("click", () => (state.step === 1 ? void (location.href = "/negocios") : go(state.step - 1)));
+  $(".reg_back").addEventListener("click", () => (state.step === 1 ? void (location.href = "/negocios/") : go(state.step - 1)));
   const form = $<HTMLFormElement>("form");
   form.addEventListener("submit", (e) => e.preventDefault());
   form.addEventListener("keydown", (e) => {
