@@ -19,7 +19,7 @@ export const site = {
   name: "Bumelio",
   title: "Bumelio · Cashback y descuentos en negocios de tu colonia",
   description:
-    "Gratis y solo con tu correo: cashback, descuentos, sellos y productos gratis en cafés, taquerías, barberías y más negocios de tu colonia.",
+    "Gratis y solo con tu celular: cashback, descuentos, sellos y productos gratis en cientos de negocios cerca de ti.",
 };
 
 export const nav = {
@@ -43,7 +43,7 @@ export const hero = {
   ] satisfies Segment[],
   lead: "Seguro ya vas muy seguido a varios de ellos. Y a los que no, es un buen momento para conocerlos.",
   cta: { label: "Crea tu cuenta gratis", href: "/registro/" },
-  note: "Solo con tu correo",
+  note: "Solo con tu número de celular",
   /* Real kinds of business with real kinds of benefit: the point of the hero
      is that there are many of each. `pos` is the card's place in the frame as
      a share of it, `drift` how far it floats while the page scrolls past. */
@@ -208,7 +208,7 @@ export const pricing = {
       name: "Gratis",
       price: "$0",
       period: "para siempre",
-      body: "Tu cuenta en menos de 1 minuto, solo con tu correo.",
+      body: "Tu cuenta en menos de 1 minuto, solo con tu celular.",
       features: [
         "Beneficios en miles de negocios",
         "Un solo código para todos",
@@ -285,7 +285,7 @@ export const closing = {
 
 export const footer = {
   title: [{ text: "Tu próxima salida" }, { text: "ya tiene beneficios", tone: "violet" as Tone }] satisfies Segment[],
-  lead: "Crea tu cuenta gratis en menos de 1 minuto, solo con tu correo.",
+  lead: "Crea tu cuenta gratis en menos de 1 minuto, solo con tu número de celular.",
   button: { label: "Crea tu cuenta gratis", href: "/registro/" },
   tagline: "Salir tiene sus\u00a0beneficios.",
   columns: [
@@ -310,9 +310,9 @@ export const footer = {
 };
 
 /* La pantalla de alta del usuario (/registro). Es el mismo recorrido del
-   prototipo: correo, código, acceso, plan, pago (solo Pro) y listo. */
+   prototipo: celular, código, acceso, plan, pago (solo Pro) y listo. */
 export const signup = {
-  description: "Crea tu cuenta de Bumelio gratis en menos de 1 minuto, solo con tu correo, y recibe beneficios en negocios de tu colonia.",
+  description: "Crea tu cuenta de Bumelio gratis en menos de 1 minuto, solo con tu número de celular, y recibe beneficios en negocios de tu colonia.",
   side: {
     title: "Estás a un minuto de tu primer beneficio",
     text: "Crea tu cuenta, muestra tu código en tu lugar favorito y empieza a recibir beneficios desde hoy.",
@@ -370,10 +370,10 @@ export const biz = {
     form: {
       brand: "Nombre de tu negocio",
       city: "Tu ciudad",
-      email: "Tu correo",
+      phone: "Tu celular",
       button: "Afíliate gratis",
       errBrand: "Escribe el nombre de tu negocio.",
-      errEmail: "Revisa tu correo.",
+      errPhone: "Escribe tu celular a 10 dígitos.",
       errCity: "Escribe tu ciudad.",
       cities: ["Ciudad de México", "Guadalajara", "Monterrey", "Puebla", "Querétaro", "León", "Mérida", "Tijuana", "Cancún", "Toluca", "San Luis Potosí", "Aguascalientes"],
     },
