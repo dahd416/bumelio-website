@@ -1,0 +1,63 @@
+---
+import Blob from "./Blob.astro";
+import Button from "./Button.astro";
+import DisplayHeading from "./DisplayHeading.astro";
+import Eyebrow from "./Eyebrow.astro";
+import { pricing } from "../data/landing";
+import "../styles/atoms.css";
+import "../styles/sections/pricing.css";
+---
+
+<section id="pricing" class="section section_pricing">
+  <div class="pricing_eyebrow reveal-lines">
+    <Eyebrow>{pricing.eyebrow}</Eyebrow>
+  </div>
+
+  <p class="pricing_lead reveal-rise">
+    {
+      pricing.lead.map((seg, i) => (
+        <Fragment>
+          {i > 0 ? " " : ""}
+          <span class:list={[seg.mark && "pricing_mark"]}>{seg.text}</span>
+        </Fragment>
+      ))
+    }
+  </p>
+
+  <div class="pricing_title reveal-lines">
+    <DisplayHeading text={pricing.title} size="heading" />
+  </div>
+
+  <div class="pricing_action reveal-rise">
+    <Button label={pricing.cta.label} href={pricing.cta.href} />
+  </div>
+
+  <div class="pricing_plans">
+    {
+      pricing.plans.map((plan) => (
+        <article class:list={["pricing_plan", "reveal-rise", "reveal-draw", `tint--${plan.tint}`]} data-plan={plan.key}>
+          <Blob class="pricing_blob" />
+          <div class="pricing_top">
+            <p class="pricing_name">{plan.name}</p>
+            {plan.badge && <span class="pricing_badge">{plan.badge}</span>}
+          </div>
+          <div class="pricing_terms">
+            <p class="pricing_price">
+              <span class="pricing_amount">{plan.price}</span>
+              <span class="pricing_period">{plan.period}</span>
+            </p>
+            <p class="pricing_note">{plan.body}</p>
+            <ul class="pricing_list">
+              {plan.features.map((f) => <li>{f}</li>)}
+            </ul>
+          </div>
+          <Button class="pricing_go" label={plan.button} href={plan.href} />
+        </article>
+      ))
+    }
+  </div>
+
+  <p class="pricing_biz reveal-rise">
+    {pricing.biz.text} <a href={pricing.biz.link.href}>{pricing.biz.link.label} ↗</a>
+  </p>
+</section>

@@ -1,0 +1,609 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Benefits from "../components/Benefits.astro";
+import BrandMoment from "../components/BrandMoment.astro";
+import Button from "../components/Button.astro";
+import DisplayHeading from "../components/DisplayHeading.astro";
+import Eyebrow from "../components/Eyebrow.astro";
+import Footer from "../components/Footer.astro";
+import TalkDialog from "../components/TalkDialog.astro";
+import { biz } from "../data/landing";
+import "../styles/atoms.css";
+import "../styles/sections/negocios.css";
+
+const { hero, network, promos, know, ai, till, flow, wall, faq, price, close, talk } = biz;
+const wordmark = "/art/logo/logo-completo-lima.svg";
+const isotipo = "/art/logo/isotipo-lima.svg";
+
+---
+
+<BaseLayout title={biz.title} description={biz.description}>
+  <main class="bz">
+    <!-- ============ Hero ============ -->
+    <section class="bz_hero">
+
+      <nav class="bz_nav" aria-label="Principal">
+        <a class="bz_nav_logo" href="/negocios" aria-label="Bumelio para negocios">
+          <img src={wordmark} alt="Bumelio" width="2168" height="876" />
+        </a>
+        <ul class="bz_nav_links">
+          {biz.nav.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+        </ul>
+        <div class="bz_nav_end">
+          <a class="bz_nav_client" href={biz.nav.client.href}>{biz.nav.client.label}</a>
+          <a class="bz_pill bz_pill--ghost" href={biz.nav.login.href}>{biz.nav.login.label}</a>
+          <a class="bz_pill" href={biz.nav.cta.href}>{biz.nav.cta.label}</a>
+        </div>
+      </nav>
+
+      <div class="hx_copy">
+        <p class="bz_hero_eyebrow">{hero.eyebrow}</p>
+        <DisplayHeading text={hero.title} size="hero" class="bz_hero_title" as="h1" align="center" />
+        <p class="bz_hero_text">{hero.text}</p>
+        <form class="hx_form" data-quick data-err-brand={hero.form.errBrand} data-err-phone={hero.form.errPhone} data-err-city={hero.form.errCity} novalidate>
+          <label class="hx_field">
+            <span class="sr-only">{hero.form.brand}</span>
+            <input name="negocio" placeholder={hero.form.brand} autocomplete="organization" maxlength="60" />
+          </label>
+          <label class="hx_field">
+            <span class="sr-only">{hero.form.city}</span>
+            <input name="ciudad" list="hx-cities" placeholder={hero.form.city} autocomplete="address-level2" maxlength="40" />
+            <datalist id="hx-cities">
+              {hero.form.cities.map((c) => <option value={c} />)}
+            </datalist>
+          </label>
+          <label class="hx_field">
+            <span class="sr-only">{hero.form.phone}</span>
+            <input name="celular" inputmode="tel" placeholder={hero.form.phone} autocomplete="tel-national" maxlength="12" />
+          </label>
+          <button class="hx_go" type="submit">
+            <span>{hero.form.button}</span>
+            <i aria-hidden="true">↗</i>
+          </button>
+          <p class="hx_err" role="alert" hidden></p>
+        </form>
+        <p class="hx_offer"><b>{hero.offer.strong}</b> <span>{hero.offer.rest}</span></p>
+      </div>
+
+      <div class="hn_stage" data-hn aria-hidden="true">
+        <div class="hn_rings"></div>
+        <svg class="hn_lines" viewBox="0 0 1000 450" role="presentation">
+          <defs>
+            {hero.scene.travelers.map((t, k) => <clipPath id={`hn-c${k}`}><circle r="17" /></clipPath>)}
+          </defs>
+          {hero.scene.cols.map((c, i) => <path class:list={["hn_line", c.yours && "hn_line--yours"]} d={`M${100 + i * 200} 162 L${100 + i * 200} 308`} />)}
+          <path class="hn_arc" d="M100 306 Q200 222 300 306" />
+          <path class="hn_arc" d="M700 306 Q800 222 900 306" />
+          <path class="hn_arc hn_arc--yours" d="M300 306 Q400 212 500 306" />
+          <path class="hn_arc hn_arc--yours" d="M700 306 Q600 212 500 306" />
+          {
+            [
+              ["M300 306 Q400 212 500 306", "6s", "0s"],
+              ["M700 306 Q600 212 500 306", "6s", "-2.2s"],
+              ["M100 306 Q200 222 300 306", "7s", "-1s"],
+            ].map(([d, dur, begin], k) => (
+              <g class="hn_trav" data-in>
+                <circle r="20" fill="#fff" />
+                <image href={`/art/people/${hero.scene.travelers[k]}.jpg`} x="-17" y="-17" width="34" height="34" clip-path={`url(#hn-c${k})`} />
+                <animateMotion path={d} dur={dur} begin={begin} repeatCount="indefinite" />
+              </g>
+            ))
+          }
+        </svg>
+
+        <div class="hn_cols">
+          {
+            hero.scene.cols.map((c) => (
+              <div class:list={["hn_col", c.yours && "hn_col--yours"]}>
+                <div class="hn_person" data-in>
+                  <img class="hn_face" src={`/art/people/${c.img}.jpg`} alt="" width="320" height="320" />
+                  <span class="hn_pill"><b>{c.spent}</b><small>{c.name} · {c.perk}</small></span>
+                </div>
+                <div class="hn_biz" data-in>
+                  {c.biz.photo ? <img src={`/art/biz/${c.biz.photo}.jpg`} alt="" /> : <span class="hn_plus">+</span>}
+                  <b>{c.biz.name}</b>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+
+      <p class="hx_points_title reveal-rise">{hero.pointsTitle}</p>
+      <ol class="hx_points">
+        {
+          hero.points.map((pt, i) => (
+            <li class="hx_point reveal-rise">
+              <div class={`hx_vis hx_vis--${pt.kind}`} aria-hidden="true">
+                {pt.kind === "new" && (
+                  <>
+                    <span class="hx_faces">
+                      <img src="/art/people/p4.jpg" alt="" width="320" height="320" loading="lazy" />
+                      <img src="/art/people/p6.jpg" alt="" width="320" height="320" loading="lazy" />
+                      <img src="/art/people/p3.jpg" alt="" width="320" height="320" loading="lazy" />
+                    </span>
+                    <span class="hx_badge">+ {pt.badge}</span>
+                  </>
+                )}
+                {pt.kind === "till" && (
+                  <>
+                    <span class="hx_bubble hx_bubble--ask">{pt.ask}</span>
+                    <span class="hx_bubble hx_bubble--ans">{pt.answer}</span>
+                  </>
+                )}
+                {pt.kind === "trend" && (
+                  <>
+                    <span class="hx_bars">
+                      {(pt.bars ?? []).map((r) => (
+                        <span class="hx_bar"><small>{r.name}</small><i style={`--w:${r.pct}%`}></i></span>
+                      ))}
+                    </span>
+                    <span class="hx_tag">{pt.label}</span>
+                  </>
+                )}
+              </div>
+              <span class="hx_point_n">{i + 1}</span>
+              <b>{pt.title}</b>
+              <small>{pt.text}</small>
+            </li>
+          ))
+        }
+      </ol>
+
+      <p class="bz_marquee_lead reveal-rise">{hero.girosLead}</p>
+      <div class="bz_marquee" aria-hidden="true">
+        <ul class="bz_marquee_track">
+          {[0, 1].map(() => hero.giros.map((g) => <li>{g}</li>))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ La red ============ -->
+    <div class="bz_nettrack" data-net-track>
+      <section id="red" class="bz_net">
+        <div class="bz_net_body">
+          <div class="bz_net_copy">
+            <div class="bz_head bz_head--left reveal-lines">
+              <Eyebrow>{network.eyebrow}</Eyebrow>
+              <DisplayHeading text={[{ text: network.title }]} size="hero" />
+              <p class="bz_lead">{network.lead}</p>
+            </div>
+            <ol class="bz_net_steps">
+              {
+                network.steps.map((st, i) => (
+                  <li>
+                    <button type="button" class="bz_net_step" data-net-step={i + 1} aria-pressed="false">
+                      <span class="bz_net_n">{st.n}</span>
+                      <span class="bz_net_tx"><b>{st.title}</b><small>{st.text}</small></span>
+                    </button>
+                  </li>
+                ))
+              }
+            </ol>
+          </div>
+
+          <div class="bz_venn" data-net data-step="3" role="img" aria-label={network.lead}>
+            {
+              network.bizs.map((b) => (
+                <i class={`bz_vc bz_vc--${b.key}`} data-from={b.key === "a" ? 1 : b.key === "b" ? 2 : 3} aria-hidden="true" />
+              ))
+            }
+            {
+              network.bizs.map((b) => (
+                <span class={`bz_vl bz_vl--${b.key}`} data-from={b.key === "a" ? 1 : b.key === "b" ? 2 : 3}>
+                  {b.photo ? <img src={`/art/biz/${b.photo}.jpg`} alt="" loading="lazy" /> : <em aria-hidden="true">+</em>}
+                  <b>{b.name}</b>
+                </span>
+              ))
+            }
+            {
+              [
+                ["p1", "a1", 1], ["p7", "a2", 1],
+                ["p8", "b1", 2], ["p2", "b2", 2], ["p4", "ab", 2],
+                ["p5", "c1", 3], ["p6", "ac", 3], ["p3", "bc", 3],
+              ].map(([img, pos, from]) => (
+                <img class:list={["bz_vp", `bz_vp--${pos}`, { "bz_vp--new": pos === "ac" || pos === "bc" }]} data-from={from} src={`/art/people/${img}.jpg`} alt="" width="320" height="320" loading="lazy" />
+              ))
+            }
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ Promociones: las cinco tarjetas de la página de usuarios, con el copy del negocio ============ -->
+    <div class="bz_brand bz_brand--band">
+      <BrandMoment kind="iso-morado" pose="wave" class="bm--l" />
+      <BrandMoment kind="capsula-morada" pose="nod" say="Salir tiene sus beneficios." class="bm--c" />
+      <BrandMoment kind="iso-lima" pose="hop" class="bm--r" />
+    </div>
+
+    <Benefits data={promos} id="promos" />
+
+    <!-- ============ Conócelos + Bummy: un solo panel ============ -->
+    <section id="clientes" class="bz_know">
+      <BrandMoment kind="iso-lima" pose="peek" say="¡Yo te ayudo!" class="bm--know" />
+      <div class="bz_head reveal-lines">
+        <Eyebrow>{know.eyebrow}</Eyebrow>
+        <DisplayHeading text={[{ text: know.title }]} size="hero" align="center" />
+        <p class="bz_lead">{know.lead}</p>
+      </div>
+
+      <div class="bz_know_grid">
+        <div class="bz_know_col">
+          <article class="bz_card bz_card--roi reveal-rise" data-seen>
+            <h3 class="bz_card_title">{know.camp.title}</h3>
+            <p class="bz_card_text">{know.camp.text}</p>
+            <ul class="bz_rows" aria-hidden="true">
+              {
+                know.camp.rows.map((r) => (
+                  <li class="bz_row bz_row--roi">
+                    <span class="bz_row_tx">
+                      <b>{r.name}</b>
+                      <small>{r.applied} {know.camp.unit}</small>
+                      <span class="bz_bar"><i style={`width:${r.width}%`}></i></span>
+                    </span>
+                    <span class="bz_camp_val"><b>{r.income}</b><small>{know.camp.earned}</small></span>
+                  </li>
+                ))
+              }
+            </ul>
+          </article>
+
+          <article class="bz_card bz_card--freq reveal-rise" data-seen>
+            <h3 class="bz_card_title">{know.freq.title}</h3>
+            <p class="bz_card_text">{know.freq.text}</p>
+            <ul class="bz_faces" aria-hidden="true">
+              {
+                know.freq.rows.map((r) => (
+                  <li class:list={["bz_face", r.days > 30 && "is-late"]}>
+                    <img src={`/art/people/${r.img}.jpg`} alt="" width="160" height="160" loading="lazy" />
+                    <b>{r.who}</b>
+                    <span class:list={["bz_chip", r.days > 30 ? "bz_chip--red" : "bz_chip--mint"]}>Hace {r.days} días</span>
+                  </li>
+                ))
+              }
+            </ul>
+          </article>
+        </div>
+
+        <div id="bummy" class="bz_know_bummy">
+          <div class="bz_know_bummy_head reveal-rise">
+            <h3 class="bz_card_title">{know.bummy.title}</h3>
+            <p class="bz_card_text">{know.bummy.text}</p>
+          </div>
+
+          <div class="bz_chat_wrap" data-seen aria-hidden="true">
+            <div class="bz_chat">
+              <div class="bz_chat_top">
+                <span class="bz_bummy bz_bummy--lg"><img src={isotipo} alt="" /></span>
+                <span><b>Bummy</b><small>Tu agente de IA</small></span>
+              </div>
+              {ai.chat.map((m) => <p class="bz_msg reveal-rise">{m}</p>)}
+              <p class="bz_msg bz_msg--ask reveal-rise">{ai.ask}</p>
+              <div class="bz_chat_actions reveal-rise">
+                <span class="bz_act bz_act--yes">{ai.yes}</span>
+                <span class="bz_act">{ai.no}</span>
+              </div>
+            </div>
+            <div class="bz_gain">
+              <small>{ai.gain.label}</small>
+              <b>{ai.gain.big}</b>
+              <small>{ai.gain.note}</small>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="bz_note">{know.note}</p>
+    </section>
+
+    <!-- ============ Tu caja ============ -->
+    <section id="caja" class="bz_sec bz_till">
+      <div class="bz_head reveal-lines">
+        <Eyebrow>{till.eyebrow}</Eyebrow>
+        <DisplayHeading text={[{ text: till.title }]} size="hero" align="center" />
+        <p class="bz_lead">{till.lead}</p>
+      </div>
+
+      <ol class="bz_steps">
+        {
+          till.steps.map((s) => (
+            <li class="bz_step reveal-rise" data-step={s.n}>
+              <span class="bz_step_n">{s.n}</span>
+              <div class="bz_step_art" aria-hidden="true">
+                {s.n === 1 && (
+                  <div class="bz_scan"><span class="bz_scan_qr"><i></i><i></i><i></i><i></i></span><span class="bz_scan_line"></span></div>
+                )}
+                {s.n === 2 && (
+                  <div class="bz_ticket">
+                    <span class="bz_ticket_paper"><i></i><i></i><i></i><b>$245.00</b></span>
+                    <span class="bz_chip bz_chip--lime">Coincide con el ticket</span>
+                  </div>
+                )}
+                {s.n === 3 && (
+                  <div class="bz_done">
+                    <span class="bz_done_check">✓</span>
+                    <span class="bz_float_tx"><b>-20% aplicado</b><small>Ana M. ahorró $49.00</small></span>
+                  </div>
+                )}
+              </div>
+              <h3 class="bz_card_title">{s.title}</h3>
+              <p class="bz_card_text">{s.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+
+      <p class="bz_till_more reveal-rise">{till.more}</p>
+
+      <div class="bz_till_extra">
+        <article class="bz_card bz_card--cut reveal-rise">
+          <h3 class="bz_card_title">{till.cut.title}</h3>
+          <p class="bz_card_text">{till.cut.text}</p>
+          <ul class="bz_cut" aria-hidden="true">
+            {till.cut.rows.map((r) => <li><span>{r.label}</span><b>{r.value}</b></li>)}
+          </ul>
+        </article>
+        <article class="bz_card bz_card--pin reveal-rise">
+          <h3 class="bz_card_title">{till.pin.title}</h3>
+          <p class="bz_card_text">{till.pin.text}</p>
+          <ul class="bz_pins" aria-hidden="true">
+            {
+              till.pin.people.map((p) => (
+                <li>
+                  <span class="bz_avatar bz_avatar--soft">{p.name.slice(0, 1)}</span>
+                  <span class="bz_row_tx"><b>{p.name}</b><small>{p.box}</small></span>
+                  <span class="bz_pin_dots"><i></i><i></i><i></i><i></i></span>
+                </li>
+              ))
+            }
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <div class="bz_brand bz_brand--ribbon" data-ribbon>
+      <div class="bz_ribbon" data-ribbon-track>
+        <BrandMoment kind="logotipo" pose="still" />
+        <BrandMoment kind="iso-lima" pose="turn" />
+        <BrandMoment kind="capsula-verde" pose="still" />
+        <BrandMoment kind="iso-morado" pose="hop" />
+        <BrandMoment kind="capsula-morada" pose="still" />
+        <BrandMoment kind="iso-lima" pose="wave" />
+        <BrandMoment kind="logotipo" pose="still" />
+        <BrandMoment kind="iso-morado" pose="turn" />
+        <BrandMoment kind="logo" pose="still" />
+      </div>
+    </div>
+
+    <!-- ============ Cómo empezar (línea que se enciende) ============ -->
+    <section id="empezar" class="bz_sec bz_flow">
+      <div class="bz_flow_grid">
+        <div class="bz_flow_copy">
+          <div class="bz_head bz_head--left reveal-lines">
+            <Eyebrow>{flow.eyebrow}</Eyebrow>
+            <DisplayHeading text={[{ text: flow.title }]} size="hero" />
+            <p class="bz_lead">{flow.lead}</p>
+          </div>
+          <div class="bz_ctas reveal-rise">
+            <Button class="bz_flow_cta" label={flow.cta.label} href={flow.cta.href} />
+            <button class="bz_talk bz_talk--dark" type="button" data-talk>{talk.label}</button>
+          </div>
+          <small class="bz_flow_micro">{flow.micro}</small>
+        </div>
+
+        <ol class="bz_line" data-line>
+          {
+            flow.steps.map((s, i) => (
+              <li class="bz_line_step" data-line-step>
+                {i < flow.steps.length - 1 && <span class="bz_line_seg" aria-hidden="true"><i data-seg-fill></i></span>}
+                <span class="bz_line_dot" aria-hidden="true">{s.n}</span>
+                <div class="bz_line_body">
+                  <h3 class="bz_card_title">{s.title}</h3>
+                  <p class="bz_card_text">{s.text}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ Muro de dueños ============ -->
+    <section id="duenos" class="bz_sec bz_wall_wrap">
+      <div class="bz_head reveal-lines">
+        <Eyebrow>{wall.eyebrow}</Eyebrow>
+        <DisplayHeading text={[{ text: wall.title }]} size="hero" align="center" />
+        <span class="bz_sample">{wall.note}</span>
+      </div>
+      <div class="bz_wall" data-wall>
+        {
+          wall.columns.map((col, i) => (
+            <div class:list={["bz_wall_col", i === 0 && "bz_wall_col--side", i === 2 && "bz_wall_col--side2"]} data-wall-col data-dir={i === 1 ? "down" : "up"}>
+              <div class="bz_wall_track" data-wall-track>
+                <div class="bz_wall_set" data-wall-set>
+                  {
+                    col.map((q) => (
+                      <figure class:list={["bz_quote", `tint--${q.tint}`]}>
+                        <img class="bz_quote_mark" src="/art/icon-quote.svg" alt="" aria-hidden="true" />
+                        <blockquote>{q.quote}</blockquote>
+                        <figcaption>
+                          <span class="bz_avatar">{q.initials}</span>
+                          <span class="bz_row_tx"><b>{q.name}</b><small>{q.role}</small></span>
+                        </figcaption>
+                      </figure>
+                    ))
+                  }
+                </div>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- ============ Precio ============ -->
+    <section id="precio" class="bz_sec bz_price">
+      <div class="bz_price_copy">
+        <div class="bz_head bz_head--left reveal-lines">
+          <Eyebrow>{price.eyebrow}</Eyebrow>
+          <DisplayHeading text={[{ text: price.title }]} size="hero" />
+          <p class="bz_lead">{price.lead}</p>
+        </div>
+        <div class="bz_fast reveal-rise">
+          <b>{price.fast.big}</b>
+          <p>{price.fast.text}</p>
+        </div>
+      </div>
+
+      <article class="bz_plan reveal-rise">
+        <span class="bz_plan_sticker" aria-hidden="true">Listo en<br />menos de<br />3 min</span>
+        <div class="bz_plan_top">
+          <span class="bz_plan_name">{price.plan.name}</span>
+          <span class="bz_chip bz_chip--lime">{price.plan.chip}</span>
+        </div>
+        <div class="bz_plan_price"><b>{price.plan.first.big}</b><small>{price.plan.first.note}</small></div>
+        <p class="bz_plan_then">{price.plan.then}</p>
+        <ul class="bz_plan_list">
+          {price.plan.features.map((f) => <li>{f}</li>)}
+        </ul>
+        <div class="bz_ctas bz_ctas--plan">
+          <Button class="bz_plan_btn" label={price.plan.button.label} href={price.plan.button.href} />
+          <button class="bz_talk" type="button" data-talk>{talk.label}</button>
+        </div>
+        <form class="bz_promo_form" data-promo-form novalidate>
+          <label for="bz-code">{price.promo.label}</label>
+          <div class="bz_promo_field">
+            <input id="bz-code" name="codigo" autocomplete="off" placeholder={price.promo.placeholder} />
+            <button type="submit">{price.promo.apply}</button>
+          </div>
+          <p class="bz_promo_ok" role="status" hidden>{price.promo.ok}</p>
+        </form>
+      </article>
+    </section>
+
+    <!-- ============ Dudas ============ -->
+    <section id="dudas" class="bz_sec bz_faq">
+      <div class="bz_faq_grid">
+        <div class="bz_faq_copy">
+          <div class="bz_head bz_head--left reveal-lines">
+            <Eyebrow>{faq.eyebrow}</Eyebrow>
+            <DisplayHeading text={[{ text: faq.title }]} size="hero" />
+            <p class="bz_lead">{faq.lead}</p>
+          </div>
+          <div class="bz_faq_talk reveal-rise">
+            <span>{faq.talk.text}</span>
+            <button class="bz_talk bz_talk--dark" type="button" data-talk>{faq.talk.label}</button>
+          </div>
+          <BrandMoment kind="iso-morado" pose="nod" say="Aquí estamos." class="bm--faq" />
+        </div>
+        <div class="bz_acc" data-acc>
+          {
+            faq.items.map((it, i) => (
+              <div class="bz_acc_item reveal-rise" data-acc-item data-open={i === 0 ? "" : undefined}>
+                <h3>
+                  <button type="button" class="bz_acc_btn" id={`faq-q${i}`} aria-expanded={i === 0 ? "true" : "false"} aria-controls={`faq-a${i}`} data-acc-btn>
+                    <span>{it.q}</span>
+                    <i class="bz_acc_ico" aria-hidden="true"></i>
+                  </button>
+                </h3>
+                <div class="bz_acc_panel" id={`faq-a${i}`} role="region" aria-labelledby={`faq-q${i}`}>
+                  <div><p>{it.a}</p></div>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Cierre ============ -->
+    <section class="bz_sec bz_close_wrap">
+      <div class="bz_close">
+        <i class="bz_spark bz_spark--x1" aria-hidden="true"></i>
+        <i class="bz_spark bz_spark--x2" aria-hidden="true"></i>
+        <i class="bz_spark bz_spark--x3" aria-hidden="true"></i>
+        <i class="bz_spark bz_spark--x4" aria-hidden="true"></i>
+        <img class="bz_close_mark" src={isotipo} alt="" aria-hidden="true" />
+        <DisplayHeading text={close.title} size="hero" align="center" class="bz_close_title" />
+        <p class="bz_close_text">{close.text}</p>
+        <div class="bz_ctas bz_ctas--close">
+          <Button class="bz_close_btn" label={close.cta.label} href={close.cta.href} />
+          <button class="bz_talk" type="button" data-talk>{talk.label}</button>
+        </div>
+        <small class="bz_close_micro">{close.micro}</small>
+      </div>
+    </section>
+  </main>
+
+  <Footer content={biz.footer as never} tone="forest" cta={false} />
+  <a class="cta_fab" href={biz.nav.cta.href} data-fab aria-label={biz.nav.cta.label}>
+    <img src={isotipo} alt="" width="22" height="27" />
+    <span>{biz.nav.cta.label}</span>
+  </a>
+  <TalkDialog fab />
+
+  <script>
+    import { startNegociosHero } from "../lib/negocios-hero";
+    import { startNegociosSections } from "../lib/negocios-sections";
+
+    const seen = document.querySelectorAll<HTMLElement>("[data-seen]");
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver(
+        (entries) =>
+          entries.forEach((e) => {
+            if (!e.isIntersecting) return;
+            e.target.classList.add("is-seen");
+            io.unobserve(e.target);
+          }),
+        { threshold: 0.35 },
+      );
+      seen.forEach((el) => io.observe(el));
+    } else {
+      seen.forEach((el) => el.classList.add("is-seen"));
+    }
+
+    const stageEl = document.querySelector<HTMLElement>(".hn_stage");
+    if (stageEl) startNegociosHero(stageEl);
+    startNegociosSections();
+
+    // The quick start in the opening: it keeps what was typed in this browser
+    // only (nothing is sent) and hands it to the sign-up, which fills it in.
+    const quick = document.querySelector<HTMLFormElement>("[data-quick]");
+    if (quick) {
+      const err = quick.querySelector<HTMLElement>(".hx_err")!;
+      const phone = quick.elements.namedItem("celular") as HTMLInputElement;
+      phone.addEventListener("input", () => {
+        phone.value = phone.value.replace(/\D/g, "").slice(0, 10).replace(/(\d{2})(\d{0,4})(\d{0,4})/, (_, a, b, c) => [a, b, c].filter(Boolean).join(" "));
+      });
+      quick.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const brand = (quick.elements.namedItem("negocio") as HTMLInputElement).value.trim();
+        const city = (quick.elements.namedItem("ciudad") as HTMLInputElement).value.trim();
+        const digits = phone.value.replace(/\D/g, "");
+        const msg = brand.length < 2 ? quick.dataset.errBrand : city.length < 2 ? quick.dataset.errCity : digits.length < 10 ? quick.dataset.errPhone : "";
+        err.textContent = msg ?? "";
+        err.hidden = !msg;
+        if (msg) return;
+        try {
+          sessionStorage.setItem("bumelio.afiliar", JSON.stringify({ brand, city, phone: digits }));
+        } catch {}
+        location.href = "/afiliar";
+      });
+    }
+
+    const form = document.querySelector<HTMLFormElement>("[data-promo-form]");
+    if (form) {
+      const btn = document.querySelector<HTMLAnchorElement>(".bz_plan_btn");
+      const base = btn?.getAttribute("href") ?? "";
+      const ok = form.querySelector<HTMLElement>(".bz_promo_ok")!;
+      const input = form.querySelector<HTMLInputElement>("input")!;
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const code = input.value.trim();
+        ok.hidden = !code;
+        // The code travels with the affiliation: it is applied there, not here.
+        if (btn) btn.setAttribute("href", code ? `${base.split("?")[0]}?codigo=${encodeURIComponent(code)}` : base.split("?")[0]);
+      });
+    }
+  </script>
+</BaseLayout>

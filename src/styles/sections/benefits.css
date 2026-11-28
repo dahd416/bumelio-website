@@ -1,0 +1,374 @@
+/* ==========================================================================
+   Beneficios — a copy block on the left and five cards fanned out on the right,
+   one for each kind of benefit.
+
+   The section is a stage holding the proportion it was drawn at, so every
+   piece placed as a share of it keeps its place and grows with the window.
+   Each card is rotated about its own centre, so changing an angle never moves
+   it. Type is the exception and keeps the size the root gives it.
+
+   Each card is also a query container: the ticket inside it (the same shape as
+   the cards in the hero) sizes its type in `cqw` of the card.
+   ========================================================================== */
+
+.benefits_track {
+  --track: 400vh; /* five cards, one after another */
+}
+
+.section_benefits {
+  position: relative;
+  container-type: inline-size;
+  --stage-ratio: calc(1440 / 960);
+  width: 100%;
+  max-width: 1920px;
+  margin-inline: auto;
+  aspect-ratio: 1440 / 960;
+  overflow: hidden;
+
+  --s-5: 1.389cqw;
+  --r-card: 2.222cqw;
+}
+
+.benefits_intro {
+  position: absolute;
+  left: 3.611%;
+  top: 12%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s-5);
+  width: 38.5%;
+}
+
+.benefits_lead {
+  margin: 0;
+  max-width: 30em;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  letter-spacing: var(--tracking-body);
+  color: var(--c-ink-soft);
+}
+
+/* The Pro line: one sentence, set apart so it reads as the way up from free. */
+.benefits_pro {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-top: 0.4rem;
+  padding: 0.7rem 1.1rem 0.7rem 0.7rem;
+  border: 2px solid #e6e1f2;
+  align-self: stretch;
+  border-radius: 2.2rem;
+  background: var(--c-white);
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.benefits_pro:hover {
+  border-color: var(--c-violet);
+  transform: translateY(-2px);
+}
+
+.benefits_pro_go {
+  margin-left: auto;
+  flex: none;
+  font-size: 1.3rem;
+  color: var(--c-violet);
+}
+
+.benefits_pro_badge {
+  display: grid;
+  place-items: center;
+  min-width: 3rem;
+  height: 3rem;
+  padding-inline: 0.8rem;
+  border-radius: 5rem;
+  background: var(--c-violet);
+  color: var(--c-white);
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  letter-spacing: var(--tracking-tight);
+}
+
+.benefits_pro_tx {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.benefits_pro_tx b {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--c-forest);
+  letter-spacing: var(--tracking-ui);
+}
+
+.benefits_pro_tx small {
+  font-size: var(--fs-eyebrow);
+  color: var(--c-ink-soft);
+  letter-spacing: var(--tracking-ui);
+}
+
+.benefits_cta {
+  margin-top: 0.6rem;
+  font-size: 1.2rem;
+  background-color: var(--c-lime);
+}
+
+.benefits_cta .button_label {
+  font-weight: 600;
+  color: var(--c-forest);
+}
+
+/* ---- The fan ------------------------------------------------------------- */
+
+.benefits_fan {
+  position: absolute;
+  inset: 0;
+  /* The fan covers the whole section and sits over the copy, so it must not
+     take the clicks meant for the buttons under it. */
+  pointer-events: none;
+}
+
+/* Each card is its own stacking context, so nothing inside one can paint over
+   the card in front of it. They overlap in source order, the last on top. */
+.benefits_card {
+  position: absolute;
+  isolation: isolate;
+  container-type: inline-size;
+  width: 46%;
+  aspect-ratio: 656 / 300;
+  border-radius: var(--r-card);
+  overflow: hidden;
+  box-shadow: 0 0.6cqw 2cqw rgba(48, 14, 110, 0.08);
+}
+
+/* Each sits 14.5% of the frame below the last, which is the strip of it that
+   stays in view once the next one is laid on top. */
+.benefits_card:nth-child(1) { left: 52%;   top: 5%;    transform: rotate(-1.6deg); --arc: #c8ecca; }
+.benefits_card:nth-child(2) { left: 49%;   top: 19.5%; transform: rotate(1.4deg);  --arc: #ffd9c7; }
+.benefits_card:nth-child(3) { left: 51.5%; top: 34%;   transform: rotate(-1deg);   --arc: #e8d4ff; }
+.benefits_card:nth-child(4) { left: 48.5%; top: 48.5%; transform: rotate(2deg);    --arc: #cadffe; }
+.benefits_card:nth-child(5) { left: 50.5%; top: 63%;   transform: rotate(0deg);    --arc: #e3f56a; }
+
+/* ---- Arcs ---------------------------------------------------------------- */
+
+.benefits_arc {
+  color: var(--arc);
+  width: 101.585%;
+  height: 90%;
+  transform-origin: center;
+}
+
+.benefits_arc--a {
+  left: 14.166%;
+  top: 95%;
+  transform: translate(-50%, -50%) rotate(13.76deg);
+}
+
+.benefits_arc--b {
+  left: 100.398%;
+  top: 10%;
+  transform: translate(-50%, -50%) rotate(-150deg);
+}
+
+/* ---- Card contents ------------------------------------------------------- */
+
+.benefits_copy {
+  position: absolute;
+  left: 5%;
+  top: 8.5%;
+  display: flex;
+  flex-direction: column;
+  gap: 1cqw;
+  width: 43%;
+}
+
+.benefits_copy .display {
+  font-size: max(1.4rem, 4cqw);
+}
+
+.benefits_body {
+  margin: 0;
+  color: var(--c-ink-soft);
+  font-size: var(--fs-eyebrow);
+  line-height: 1.4;
+  letter-spacing: var(--tracking-body);
+}
+
+/* The ticket is the card from the hero, made bigger: a business, when, and the
+   benefit it gives. One row, so the next card in the fan never hides it. */
+.benefits_ticket {
+  position: absolute;
+  left: 50%;
+  top: 11%;
+  width: 46%;
+  display: grid;
+  grid-template-columns: 2.7em 1fr auto;
+  align-items: center;
+  gap: 0.8em;
+  padding: 0.9em 1.1em 0.9em 0.9em;
+  border: 2px solid #e6e1f2;
+  border-radius: 1.6em;
+  background: var(--c-white);
+  color: var(--c-forest);
+  font-size: max(11px, 2.05cqw);
+  box-shadow: 0 1.4cqw 2.6cqw rgba(48, 14, 110, 0.12);
+}
+
+.benefits_ticket_ph {
+  width: 2.7em;
+  height: 2.7em;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* The business of the owner who is reading: no photo yet, a dashed plus. */
+.benefits_ticket_ph--you {
+  display: grid;
+  place-items: center;
+  border: 2px dashed var(--c-violet);
+  color: var(--c-violet);
+  font-weight: 800;
+  font-size: 1.2em;
+  box-sizing: border-box;
+}
+
+.benefits_ticket_tx {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3em;
+  min-width: 0;
+}
+
+.benefits_ticket_tx b {
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: var(--tracking-ui);
+}
+
+.benefits_ticket_tx small {
+  font-size: 0.88em;
+  line-height: 1.2;
+  color: var(--c-ink-soft);
+  letter-spacing: var(--tracking-ui);
+}
+
+.benefits_value {
+  font-family: var(--font-display);
+  font-size: 2.1em;
+  font-weight: 400;
+  line-height: 1;
+  white-space: nowrap;
+  letter-spacing: var(--tracking-tight);
+  color: var(--c-violet);
+}
+
+.benefits_card[data-card="gratis"] .benefits_value {
+  font-size: 1.4em;
+  line-height: 1.05;
+}
+
+.benefits_stamps {
+  display: flex;
+  gap: 0.3em;
+}
+
+.benefits_stamps i {
+  width: 0.95em;
+  height: 0.95em;
+  border: 2px dashed #bcaee0;
+  border-radius: 50%;
+}
+
+.benefits_stamps i.is-on {
+  border: 0;
+  background: var(--c-violet);
+}
+
+/* ==========================================================================
+   Narrower than the page was drawn
+
+   Below 1024 the reading type has reached its floor while the frame keeps
+   shrinking, so the section stops holding its proportion and lays its pieces
+   out one under another instead. The fan is a way of showing five cards that
+   needs room either side; laid out, each is read on its own.
+   ========================================================================== */
+
+@media (max-width: 1023px) {
+  .section_benefits {
+    aspect-ratio: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    padding: 14vw 6vw;
+  }
+
+  /* Stacked, the intro centres over the cards. The Pro line keeps its own
+     reading order: badge, then the words beside it. */
+  .benefits_intro {
+    position: static;
+    width: 100%;
+    align-items: center;
+    text-align: center;
+  }
+
+  .benefits_pro {
+    text-align: left;
+  }
+
+  .benefits_fan {
+    position: static;
+    display: flex;
+    flex-direction: column;
+    gap: 3vw;
+  }
+
+  .benefits_card:nth-child(n) {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    transform: none;
+    --r-card: 4.293cqw;
+  }
+
+  .benefits_copy {
+    left: 2.5rem;
+    top: 2rem;
+  }
+}
+
+/* ==========================================================================
+   Phones — the copy takes the card and the ticket sits under it.
+   ========================================================================== */
+
+@media (max-width: 640px) {
+  .benefits_intro {
+    gap: 1rem;
+  }
+
+  .benefits_card:nth-child(n) {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    aspect-ratio: auto;
+    padding: 1.75rem;
+    --r-card: 1.75rem;
+  }
+
+  /* Positioned rather than merely moved into the flow: the arcs behind the
+     card are positioned, and anything that is not paints under them. */
+  .benefits_card .benefits_copy,
+  .benefits_card .benefits_ticket {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 100%;
+  }
+
+  .benefits_ticket {
+    font-size: 0.95rem;
+    border-radius: 1.4rem;
+  }
+}

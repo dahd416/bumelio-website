@@ -1,0 +1,114 @@
+/* ==========================================================================
+   Design tokens
+
+   Only values that repeat across the page live here. A value used once stays
+   local to its section stylesheet. The tint scale is the exception: it is one
+   palette shared by four sections, and it is what a buyer recolours first.
+   ========================================================================== */
+
+:root {
+  /* ---- Ink -------------------------------------------------------------- */
+  --c-ink: #131313;
+  --c-ink-soft: rgba(19, 19, 19, 0.7);
+  --c-white: #ffffff;
+
+  /* ---- Accent ----------------------------------------------------------- */
+  --c-violet: #6d28e0; /* Bumelio violet */
+  --c-lime: #d4f500; /* Bumelio lime */
+  --c-forest: #0b2a22; /* Bumelio dark green, the ink of the logo */
+  --c-blue: var(--c-violet); /* legacy name from the template: now the brand violet */
+  --c-grey: #e0e0e0; /* Contact us button */
+  --c-hairline: #e3e3e3;
+  --c-rule: rgba(255, 255, 255, 0.12); /* footer rules and social outlines */
+
+  /* ---- Card tints ------------------------------------------------------- */
+  --t-peach: #ffe9de;
+  --t-peach-deep: #feddcc;
+  --t-blue: #ebf3fe;
+  --t-blue-deep: #d9e8fd;
+  --t-lilac: #f8edfe;
+  --t-lemon: #fffcd0;
+  --t-mint: #e2f5e3;
+  --t-lime: #f1fbc2;
+
+  /* ---- Type ------------------------------------------------------------- */
+  --font-display: "Momo Trust Display", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  /* 1rem = 16px at 1440 wide. See global.css for the fluid root.
+
+     Two kinds of type, and they answer to different things. The big sizes are
+     part of the drawing: a title is placed in a block the design sized for it,
+     and if the block narrows while the letters do not, the line the design
+     chose stops fitting — from about 1280 down every title gained a row and
+     pushed what was under it out of place. So they are a share of the window
+     up to the width they were drawn at, and the drawn size from there up,
+     which keeps the growth the page already had.
+
+     They stop shrinking at a size that can still be read: on a phone the page
+     has been re-laid anyway, so a title there answers to the reader rather
+     than to a block it no longer sits in.
+
+     The small sizes are for reading and stay where the root puts them, between
+     14 and 18px. Text that shrinks with the window is text nobody can read. */
+  --fs-hero: clamp(1.75rem, 3.611vw, 3.25rem); /* 52px — hero and section titles */
+  --fs-title: clamp(1.625rem, 3.333vw, 3rem); /* 48px — closing title */
+  --fs-heading: clamp(1.5rem, 2.778vw, 2.5rem); /* 40px — Pricing title and prices */
+  --fs-card: clamp(1.375rem, 2.222vw, 2rem); /* 32px — Benefits card titles */
+  --fs-card-sm: clamp(1.25rem, 1.944vw, 1.75rem); /* 28px — Features card titles */
+  --fs-lead: clamp(1.125rem, 1.944vw, 1.75rem); /* 28px — pricing lead and quotes */
+  --fs-tagline: 1.5rem; /* 24px — footer tagline */
+  --fs-name: 1.25rem; /* 20px — /month and names */
+  --fs-body: 1.125rem; /* 18px */
+  --fs-ui: 1rem; /* 16px — buttons, footer column headings */
+  --fs-eyebrow: 0.875rem; /* 14px — eyebrows and footer links */
+
+  /* Tracking grows with the text it belongs to, so it stays in `em`. The
+     footer is the one place the design uses a fixed offset instead. */
+  --tracking-tight: -0.03em; /* display, eyebrows, quotes */
+  --tracking-body: -0.03em; /* paragraphs and names */
+  --tracking-ui: -0.02em; /* buttons */
+  --tracking-footer: -0.42px;
+
+  --lh-display: 1.05;
+  --lh-lead: 1.2;
+  --lh-body: 1.3333; /* 24px on 18px */
+  --lh-ui: 1.5; /* 24px on 16px */
+
+  /* ---- Radii --------------------------------------------------------------
+     Radii and spacing are a share of the window, like the frame, so a card
+     that grows keeps the corner it was drawn with. The comments give the size
+     each one has at 1440. Anything that must match a piece of type is sized in
+     `em` where it is used, because type stops growing. */
+  --r-panel: 2.778vw; /* 40 — hero and closing panels */
+  --r-card: 2.222vw; /* 32 — Benefits and Features cards */
+  --r-block: 1.667vw; /* 24 — plans, quotes, footer */
+
+  /* ---- Spacing ---------------------------------------------------------- */
+  --s-1: 0.278vw; /* 4 */
+  --s-2: 0.556vw; /* 8 */
+  --s-3: 0.833vw; /* 12 */
+  --s-4: 1.111vw; /* 16 */
+  --s-5: 1.389vw; /* 20 */
+  --s-6: 1.667vw; /* 24 */
+  --s-7: 2.222vw; /* 32 */
+  --s-8: 3.056vw; /* 44 */
+  --s-9: 4.444vw; /* 64 */
+
+  /* The frame and the gaps between blocks are a share of the window, not a
+     fixed size, so the layout keeps its proportions at any width. Drawn at
+     1440: 52px, 64px, 12px, 24px. */
+  --pad-x: 3.611vw;
+  --pad-y: 4.444vw;
+  --panel-inset: 0.833vw;
+  --gap-grid: 1.667vw;
+}
+
+/* The frame around the panels is a share of the window, which is 12 at the
+   width the page was drawn and three on a phone — thin enough to read as a
+   seam rather than as a border. On a phone it is a thickness instead. */
+@media (max-width: 640px) {
+  :root {
+    --panel-inset: 0.5rem;
+  }
+}

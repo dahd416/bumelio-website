@@ -1,0 +1,89 @@
+---
+import Button from "./Button.astro";
+import DisplayHeading from "./DisplayHeading.astro";
+import Eyebrow from "./Eyebrow.astro";
+import Qr from "./Qr.astro";
+import { signs } from "../data/landing";
+import "../styles/atoms.css";
+import "../styles/sections/signs.css";
+
+const [l1, l2] = signs.headline;
+const logo = "/art/logo/logo-completo-lima.svg";
+---
+
+<div class="signs_stage_wrap">
+  <section id="signs" class="signs_panel">
+    <div class="signs_head">
+      <div class="reveal-lines signs_titles">
+        <Eyebrow>{signs.eyebrow}</Eyebrow>
+        <DisplayHeading text={signs.title} size="heading" align="center" class="signs_title" />
+      </div>
+      <p class="signs_lead reveal-rise">{signs.lead}</p>
+      <div class="signs_cta reveal-rise">
+        <Button label={signs.cta.label} href={signs.cta.href} />
+      </div>
+    </div>
+
+    <div class="signs_row">
+      <!-- 1. The sticker on a restaurant window -->
+      <article class="signs_card signs_card--window reveal-rise">
+        <div class="signs_bg" aria-hidden="true">
+          <i class="signs_lamp signs_lamp--a"></i><i class="signs_lamp signs_lamp--b"></i><i class="signs_lamp signs_lamp--c"></i>
+          <i class="signs_glow signs_glow--a"></i><i class="signs_glow signs_glow--b"></i><i class="signs_glow signs_glow--c"></i>
+          <i class="signs_table signs_table--a"></i><i class="signs_table signs_table--b"></i>
+          <i class="signs_frame signs_frame--l"></i><i class="signs_frame signs_frame--r"></i>
+          <i class="signs_handle"></i>
+          <i class="signs_glass"></i>
+        </div>
+        <div class="signs_sticker_group" aria-hidden="true">
+          <img class="signs_logo signs_logo--outlined" src={logo} alt="" />
+          <p class="signs_word"><span>{l1}</span><span class="is-violet">{l2}</span></p>
+        </div>
+        <span class="signs_tag">{signs.places[0]}</span>
+      </article>
+
+      <!-- 2. A small totem by the till -->
+      <article class="signs_card signs_card--totem reveal-rise">
+        <div class="signs_bg" aria-hidden="true">
+          <i class="signs_orb signs_orb--a"></i><i class="signs_orb signs_orb--b"></i><i class="signs_orb signs_orb--c"></i><i class="signs_orb signs_orb--d"></i>
+          <i class="signs_terminal"></i>
+          <i class="signs_counter"></i>
+        </div>
+        <div class="signs_totem" aria-hidden="true">
+          <div class="signs_totem_body">
+            <img class="signs_logo" src={logo} alt="" />
+            <p class="signs_word"><span>{l1}</span><span class="is-violet">{l2}</span></p>
+            <div class="signs_qr"><Qr seed={5} /><i class="signs_scan"></i></div>
+            <p class="signs_caption">{signs.caption}</p>
+          </div>
+          <div class="signs_totem_base"></div>
+        </div>
+        <span class="signs_tag">{signs.places[1]}</span>
+      </article>
+
+      <!-- 3. A folded card standing on the counter -->
+      <article class="signs_card signs_card--tent reveal-rise">
+        <div class="signs_bg" aria-hidden="true">
+          <i class="signs_orb signs_orb--a"></i><i class="signs_orb signs_orb--b"></i><i class="signs_orb signs_orb--c"></i><i class="signs_orb signs_orb--d"></i>
+          <i class="signs_plant"></i>
+          <i class="signs_counter"></i>
+        </div>
+        <div class="signs_tent" aria-hidden="true">
+          <div class="signs_tent_front">
+            <img class="signs_logo" src={logo} alt="" />
+            <p class="signs_word"><span>{l1}</span><span class="is-violet">{l2}</span></p>
+            <div class="signs_qr"><Qr seed={23} /></div>
+            <p class="signs_caption">{signs.caption}</p>
+          </div>
+          <div class="signs_tent_back"></div>
+        </div>
+        <span class="signs_tag">{signs.places[2]}</span>
+      </article>
+    </div>
+
+    <div class="signs_biz reveal-rise">
+      <span class="signs_biz_tx"><b>{signs.biz.title}</b> {signs.biz.text}</span>
+      <a class="signs_biz_link" href={signs.biz.cta.href}>{signs.biz.cta.label} <i aria-hidden="true">↗</i></a>
+    </div>
+  </section>
+</div>

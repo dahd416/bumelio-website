@@ -1,0 +1,29 @@
+---
+import { readFileSync } from "node:fs";
+
+/**
+ * A piece of exported artwork placed inline rather than linked, so its stroke
+ * can be drawn. The file exported out of Figma stays the one description of
+ * the shape — it is read here, not copied.
+ *
+ * `round` takes the square ends off the stroke. A line that is drawn shows its
+ * head the whole way, and a butt cap on a band this thick reads as a cut.
+ */
+interface Props {
+  name: string;
+  class?: string;
+  round?: boolean;
+}
+
+const { name, class: className, round = false } = Astro.props;
+
+let svg = readFileSync(`public/art/${name}.svg`, "utf8").replace(
+  "<svg ",
+  `<svg class="${className}" aria-hidden="true" `,
+);
+if (round) {
+  svg = svg.replaceAll("<path ", '<path stroke-linecap="round" stroke-linejoin="round" ');
+}
+---
+
+<Fragment set:html={svg} />

@@ -1,0 +1,653 @@
+/* ==========================================================================
+   Features — a centred title over a four card grid: one tall card on the left
+   and a column of three on the right.
+
+   The grid is a share of the window, so it grows with it. Every card holds the
+   proportion it was drawn at, and everything inside a card is placed as a
+   share of that card, so the artwork grows with it too. Type is the exception
+   and keeps the size the root gives it.
+   ========================================================================== */
+
+.section_features {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 4.931vw var(--pad-x) 7.778vw; /* 71 … 112 at 1440 */
+}
+
+/* ---- Backdrop ------------------------------------------------------------ */
+
+/* A stage with the proportion it was drawn at, so everything placed inside as
+   a share of it keeps its place at any width. */
+.features_stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  aspect-ratio: 1440 / 654;
+}
+
+.features_backdrop {
+  position: absolute;
+  max-width: none;
+  transform: translate(-50%, -50%) rotate(180deg);
+  pointer-events: none;
+}
+
+.features_backdrop--outer {
+  left: 49.51%;
+  top: 47.34%;
+  width: 99.887%;
+  height: 109.966%;
+}
+
+.features_backdrop--inner {
+  left: 49.518%;
+  top: 42.77%;
+  width: 91.588%;
+  height: 100.831%;
+}
+
+/* ---- Intro --------------------------------------------------------------- */
+
+/* Positioned, so it paints above the backdrop rather than under it: the stage
+   behind is positioned, and static content goes below anything that is. */
+.features_intro {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s-5);
+  width: 62.425%; /* 834 of the 1336 grid */
+  /* Set so the grid starts where the frame puts it: the title box in Figma
+     declares no height, so its real text is 73px taller than the box. */
+  margin-bottom: 6.806vw;
+}
+
+/* ---- Grid ---------------------------------------------------------------- */
+
+.features_grid {
+  display: grid;
+  grid-template-columns: 429fr 883fr;
+  gap: var(--gap-grid);
+  width: 100%;
+}
+
+.features_column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-grid);
+}
+
+.features_row {
+  display: flex;
+  gap: var(--gap-grid);
+}
+
+.features_row > * {
+  flex: 1 0 0;
+  min-width: 0;
+}
+
+/* Each card is its own stacking context and clips its own artwork. */
+.features_card {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  border-radius: var(--r-card);
+  overflow: hidden;
+}
+
+.features_card[data-card="interface"] { aspect-ratio: 429 / 622; }
+.features_card[data-card="security"] { aspect-ratio: 883 / 299; }
+.features_card[data-card="automated"] { aspect-ratio: 430 / 299; }
+.features_card[data-card="transactions"] { aspect-ratio: 429 / 299; }
+
+/* ---- Decoration ---------------------------------------------------------- */
+
+.features_deco {
+  position: absolute;
+  max-width: none;
+  transform-origin: center;
+  transform: translate(-50%, -50%) rotate(var(--deco-turn));
+  pointer-events: none;
+}
+
+.features_card[data-card="interface"] .features_deco {
+  --deco-turn: -56.99deg;
+  left: 53.695%;
+  top: 47.375%;
+  width: 162.156%;
+  height: 64.892%;
+}
+
+.features_card[data-card="security"] .features_deco {
+  --deco-turn: -37.23deg;
+  left: 22.172%;
+  top: 49.14%;
+  width: 75.464%;
+  height: 111.438%;
+  color: #f0dbff;
+}
+
+.features_card[data-card="automated"] .features_deco {
+  --deco-turn: 71.1deg;
+  left: 70.716%;
+  top: 70.281%;
+  width: 67.081%;
+  height: 137.659%;
+}
+
+.features_card[data-card="transactions"] .features_deco {
+  --deco-turn: -96.35deg;
+  left: 81.301%;
+  top: 48.207%;
+  width: 79.608%;
+  height: 114.719%;
+}
+
+/* ---- Card contents ------------------------------------------------------- */
+
+.features_copy {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: 1.042vw; /* 15 */
+}
+
+.features_card[data-card="interface"] .features_copy {
+  left: 7.459%;
+  top: 5.145%;
+  width: 63.636%;
+}
+
+.features_card[data-card="security"] .features_copy {
+  left: 3.624%;
+  top: 10.702%;
+  width: 34.428%;
+}
+
+.features_card[data-card="automated"] .features_copy {
+  left: 7.442%;
+  top: 10.702%;
+  width: 63.488%;
+}
+
+.features_card[data-card="transactions"] .features_copy {
+  left: 7.459%;
+  top: 10.702%;
+  width: 86%;
+}
+
+/* Two of the four paragraphs are set narrower than the block they sit in. */
+.features_card[data-card="automated"] .features_body { width: 72.161%; }
+.features_card[data-card="transactions"] .features_body { width: 100%; }
+
+.features_body {
+  color: var(--c-ink-soft);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  letter-spacing: var(--tracking-body);
+}
+
+/* The phone runs past the bottom of its card by design; Figma exports it
+   already cut at that edge, so it keeps the cropped height. */
+.features_phone {
+  position: absolute;
+  left: 22.611%;
+  top: 42.605%;
+  width: 55.012%;
+  aspect-ratio: 967 / 1997;
+  max-width: none;
+  filter: drop-shadow(0 1.2cqw 1.6cqw rgba(48, 14, 110, 0.25));
+}
+
+.features_phone_frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.features_phone_screen {
+  position: absolute;
+  left: 3.944%;
+  top: 1.548%;
+  width: 92.08%;
+  height: 96.81%;
+  overflow: hidden;
+  background: var(--c-white);
+  -webkit-mask: url("/art/layer-screen-mask.svg") center / 100% 100% no-repeat;
+  mask: url("/art/layer-screen-mask.svg") center / 100% 100% no-repeat;
+}
+
+.features_phone_screen img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.features_badge {
+  position: absolute;
+  left: 72.49%;
+  top: 43.887%;
+  display: grid;
+  place-items: center;
+  width: 16.783%;
+  aspect-ratio: 1;
+  background-color: var(--c-lime);
+  border-radius: 50%;
+  box-shadow: 0 0.8cqw 1.6cqw rgba(48, 14, 110, 0.2);
+  transform: translate(-50%, -50%) rotate(19.56deg);
+}
+
+.features_badge img {
+  width: 52%;
+  height: 52%;
+  object-fit: contain;
+}
+
+.features_art {
+  position: absolute;
+  max-width: none;
+}
+
+.features_card[data-card="security"] .features_art {
+  left: 52%;
+  top: 14%;
+  width: 41%;
+  height: 90%; /* runs off the foot of the card, like the artwork it replaces */
+}
+
+/* The two mockups are exported with the shadow they cast, so the file is a
+   little larger than the layer and is centred on it. */
+.features_card[data-card="automated"] .features_art {
+  left: 7.442%;
+  bottom: 9%;
+  width: 63%;
+}
+
+.features_card[data-card="transactions"] .features_art {
+  left: 7.459%;
+  right: 7.459%;
+  bottom: 9%;
+}
+
+/* The shape behind the last card: a pale lime, softer than the brand lime. */
+.features_card[data-card="transactions"] .features_deco path {
+  stroke: #dff56a;
+}
+
+/* ---- The mock-ups inside the cards ---------------------------------------
+   Drawn here rather than exported: they are small pictures of the app, so
+   their type follows the card they sit in (`cqw`), not the root. */
+
+/* Businesses around the phone: each one gives its benefit through the same code. */
+.features_orbit {
+  position: absolute;
+  width: 16%;
+  aspect-ratio: 1;
+  border: 0.9cqw solid var(--c-white);
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0.8cqw 1.8cqw rgba(48, 14, 110, 0.18);
+}
+
+.features_orbit--a { left: 4%;  top: 52%; }
+.features_orbit--b { left: 80%; top: 62%; }
+.features_orbit--c { left: 1%;  top: 76%; }
+.features_orbit--d { left: 84%; top: 82%; }
+
+/* The wide card: a feed of businesses that joined today. */
+.features_feed {
+  display: flex;
+  flex-direction: column;
+  gap: 1cqw;
+  padding: 1.8cqw 1.8cqw 3cqw;
+  border-radius: 2cqw 2cqw 0 0;
+  background: var(--c-white);
+  box-shadow: 0 1.2cqw 2.6cqw rgba(48, 14, 110, 0.14);
+  font-size: max(11px, 1.45cqw);
+  color: var(--c-forest);
+}
+
+.features_feed > small {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  font-size: 0.9em;
+  font-weight: 600;
+  color: var(--c-ink-soft);
+  letter-spacing: var(--tracking-ui);
+}
+
+.features_feed > small i {
+  width: 0.7em;
+  height: 0.7em;
+  border-radius: 50%;
+  background: #2fc16b;
+  box-shadow: 0 0 0 0.3em rgba(47, 193, 107, 0.25);
+}
+
+.features_feed_row {
+  display: grid;
+  grid-template-columns: 2.6em 1fr auto;
+  align-items: center;
+  gap: 0.8em;
+  padding: 0.55em 0.7em;
+  border-radius: 1em;
+  background: #f6f2ff;
+}
+
+.features_feed_row img {
+  width: 2.6em;
+  height: 2.6em;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.features_feed_tx {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.features_feed_tx b {
+  font-weight: 600;
+  letter-spacing: var(--tracking-ui);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.features_feed_tx em {
+  font-style: normal;
+  font-size: 0.88em;
+  color: var(--c-ink-soft);
+}
+
+.features_feed_tag {
+  padding: 0.35em 0.8em;
+  border-radius: 5em;
+  background: var(--c-lime);
+  font-size: 0.9em;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* People already using it: overlapping initials. */
+.features_people {
+  display: flex;
+}
+
+.features_av {
+  display: grid;
+  place-items: center;
+  width: 11cqw;
+  aspect-ratio: 1;
+  margin-left: -2.6cqw;
+  border: 0.9cqw solid #d9e8fd;
+  border-radius: 50%;
+  background: var(--c-violet);
+  color: var(--c-white);
+  font-family: var(--font-display);
+  font-size: max(12px, 3.6cqw);
+}
+
+.features_av:first-child { margin-left: 0; }
+.features_av:nth-child(2) { background: #f06d8e; }
+.features_av:nth-child(3) { background: var(--c-lime); color: var(--c-forest); }
+.features_av:nth-child(4) { background: #ff9a62; }
+.features_av:nth-child(5) { background: #1b9a76; }
+.features_av--more { background: var(--c-white) !important; color: var(--c-violet) !important; }
+
+/* Proposing a business happens inside the app, so it is drawn as a sheet of
+   the app rising from the foot of the card, not as a form on the page. */
+.features_propose {
+  display: flex;
+  flex-direction: column;
+  gap: 2cqw;
+  padding: 2.4cqw 2.8cqw 4cqw;
+  border-radius: 3cqw 3cqw 0 0;
+  background: var(--c-white);
+  box-shadow: 0 -0.6cqw 2.4cqw rgba(48, 14, 110, 0.12);
+  font-size: max(11px, 2.7cqw);
+  color: var(--c-forest);
+}
+
+.features_sheet_head {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+}
+
+.features_sheet_head img {
+  width: 1.5em;
+  height: 1.5em;
+  object-fit: contain;
+}
+
+.features_sheet_head b {
+  padding: 0.15em 0.7em;
+  border-radius: 5em;
+  background: #ebe3ff;
+  color: var(--c-violet);
+  font-size: 0.85em;
+  font-weight: 600;
+}
+
+.features_sheet_head em {
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: var(--tracking-ui);
+}
+
+.features_sheet_row {
+  display: flex;
+  gap: 0.6em;
+}
+
+.features_input {
+  flex: 1;
+  padding: 0.8em 1.1em;
+  border-radius: 5em;
+  background: #f4f0fb;
+  color: var(--c-forest);
+  letter-spacing: var(--tracking-ui);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.features_send {
+  display: grid;
+  place-items: center;
+  width: 2.7em;
+  border-radius: 50%;
+  background: var(--c-violet);
+  color: var(--c-white);
+  font-weight: 600;
+}
+
+/* The punch of the section: three short lines, set large. */
+.features_intro .features_title {
+  font-size: clamp(2.4rem, 5.6vw, 5.1rem);
+}
+
+.features_lead {
+  margin: 0;
+  max-width: 28em;
+  text-align: center;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  letter-spacing: var(--tracking-body);
+  color: var(--c-ink-soft);
+}
+
+/* ==========================================================================
+   Narrower than the page was drawn
+
+   Below 1024 the reading type has reached its floor while the frame keeps
+   shrinking, so the words no longer fit the share of the frame they were
+   given. The section stops holding its proportion and lays its pieces out one
+   under another instead.
+   ========================================================================== */
+
+@media (max-width: 1023px) {
+  .section_features {
+    padding-inline: 6vw;
+  }
+
+  .features_intro {
+    width: 100%;
+  }
+}
+
+/* The grid was drawn as one tall card beside a column of three. Laid out it
+   reads as a 2x2 — the two containers step aside with `display: contents` so
+   all four cards become cells of the one grid. */
+@media (max-width: 1023px) {
+  .features_grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .features_column,
+  .features_row {
+    display: contents;
+  }
+
+  /* A card drawn wide is not a card that is read wide: each takes the height
+     its words and its artwork need, and the row levels the pair. Matched on
+     the attribute, because that is how each proportion is set and a plain
+     class would lose to it. */
+  .features_card[data-card] {
+    aspect-ratio: auto;
+    /* Measured: the phone is placed 42.605% down its card, so the card has to
+       be at least this tall for it to clear the words above it. Shorter and
+       the last line of the copy goes under the screen. */
+    min-height: 27rem;
+  }
+
+  /* Every placement inside the card was a share of a card of its own shape.
+     Four cards of one shape want one rule instead: the words in the top corner
+     and the artwork in the bottom one, both held off the edge by the same
+     2.5rem. The phone is the exception — it was drawn running off the foot of
+     its card and still does. */
+  .features_card[data-card] {
+    --card-pad: 2.5rem;
+  }
+
+  .features_card[data-card] .features_copy {
+    left: var(--card-pad);
+    top: var(--card-pad);
+    width: calc(100% - var(--card-pad) * 2);
+  }
+
+  .features_card[data-card] .features_body {
+    width: 100%;
+  }
+
+  .features_card[data-card="security"] .features_art,
+  .features_card[data-card="automated"] .features_art,
+  .features_card[data-card="transactions"] .features_art {
+    left: auto;
+    top: auto;
+    right: var(--card-pad);
+    bottom: var(--card-pad);
+  }
+
+  /* The two small cards keep their art along the foot, under the words. */
+  .features_card[data-card="automated"] .features_art,
+  .features_card[data-card="transactions"] .features_art {
+    left: var(--card-pad);
+    width: auto;
+  }
+
+  /* Set by eye against the four cards side by side, at 810. The shapes behind
+     are placed from their own centres, so the turn is the one they were drawn
+     with and only where they sit has moved. */
+  .features_card[data-card="security"] .features_art {
+    left: var(--card-pad);
+    bottom: 0;
+    width: auto;
+  }
+
+  .features_card[data-card="security"] .features_deco {
+    left: 54%;
+    top: 75%;
+    width: 151%;
+  }
+
+  .features_card[data-card="transactions"] .features_deco {
+    left: 67.5%;
+    top: 81%;
+    width: 100.5%;
+  }
+
+  /* Every piece of artwork was given a width off the card and a height off the
+     card as well. That pair only holds the picture's shape while the card
+     keeps the proportion it was drawn at — let the card find its own height
+     and the same two numbers stretch the picture. The width still comes from
+     the card; the height comes from the picture. */
+  .features_card[data-card] .features_phone,
+  .features_card[data-card] .features_art,
+  .features_card[data-card] .features_deco {
+    height: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  /* The block was given the frame's spacing, a share of the window: 20px at the
+     width the page was drawn and five here. A header answers to its own type. */
+  .features_intro {
+    gap: 1rem;
+  }
+
+  .features_grid,
+  .features_row {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* A card drawn wide is not a card that is read wide: each takes the height
+     its words and its artwork need. */
+  .features_card[data-card] {
+    min-height: min(80vw, 26rem);
+  }
+
+  /* The copy was given a column beside the artwork; stacked there is no
+     beside, so it takes the card. */
+  .features_card[data-card] {
+    --card-pad: 2rem;
+  }
+
+  .features_card[data-card] .features_copy {
+    width: calc(100% - var(--card-pad) * 2);
+  }
+
+  /* Closer to the corner than the words are: a drawing reads as sitting in the
+     card, not as another block set to the same margin. */
+  .features_card[data-card="security"] .features_art {
+    left: 1.25rem;
+    right: 1.25rem;
+  }
+
+  .features_card[data-card="automated"] .features_art,
+  .features_card[data-card="transactions"] .features_art {
+    left: var(--card-pad);
+    right: var(--card-pad);
+    bottom: 1.5rem;
+  }
+
+  /* Drawn 1440 by 654, the backdrop is a band across the top of a page twice
+     this wide. Here the title alone is taller than that band, so the arcs are
+     given the room to sweep behind the whole of it. */
+  .features_stage {
+    aspect-ratio: 1440 / 1100;
+  }
+}

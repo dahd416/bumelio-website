@@ -1,0 +1,24 @@
+---
+/**
+ * The thick half-ring that sits behind the artwork. One shape, recoloured by
+ * the `color` of whatever contains it.
+ */
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<svg
+  class:list={["arc", className]}
+  viewBox="0 0 666.399 333.199"
+  fill="none"
+  preserveAspectRatio="none"
+  aria-hidden="true"
+>
+  <path
+    d="M636.199 333.199C636.199 293.409 628.362 254.008 613.135 217.246C597.908 180.485 575.589 147.082 547.453 118.946C519.317 90.8098 485.914 68.491 449.152 53.2638C412.391 38.0367 372.99 30.1993 333.199 30.1993C293.409 30.1993 254.008 38.0367 217.246 53.2638C180.485 68.491 147.082 90.8098 118.946 118.946C90.8098 147.082 68.491 180.485 53.2638 217.246C38.0367 254.008 30.1993 293.409 30.1993 333.199"
+    stroke="currentColor"
+    stroke-width="60.3987"></path>
+</svg>

@@ -1,0 +1,147 @@
+/* ==========================================================================
+   Statement — the closing line, on the brand's darkest green.
+
+   Without motion it is a centred phrase with the isotipo under it. With
+   motion the section becomes a tall track and the stage pins to the screen
+   while `lib/statement.ts` writes the line, brakes the isotipo and opens the
+   violet bubble that the footer then rests on.
+   ========================================================================== */
+
+.statement {
+  position: relative;
+  overflow: clip;
+  background-color: var(--c-forest);
+  color: var(--c-white);
+  /* The line, the isotipo and the gap between them all answer to this size. */
+  --statement-size: clamp(3.6rem, 12vw, 7rem);
+}
+
+.statement_stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 70svh;
+  padding: 5rem 6vw;
+}
+
+.statement_line {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  font-size: var(--statement-size);
+}
+
+.statement_text {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: inherit;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.statement_chars {
+  display: inline;
+}
+
+.statement_char,
+.statement_word {
+  display: inline-block;
+}
+
+/* Between words: a flex row drops a plain space, so the gap is a width. */
+.statement_char[data-space] {
+  width: 0.24em;
+}
+
+.statement_word {
+  white-space: nowrap;
+}
+
+.statement_word.is-mark {
+  color: var(--c-lime);
+}
+
+.statement_dot {
+  display: block;
+  height: 0.9em;
+  width: auto;
+  aspect-ratio: 712 / 860;
+}
+
+.statement_fill {
+  display: none;
+}
+
+/* ---- With motion ----------------------------------------------------------- */
+
+/* The whole phrase and the isotipo have to fit the screen at once, so the type
+   is sized to the window, not to a fixed giant. */
+@media (min-width: 992px) {
+  .statement {
+    --statement-size: clamp(4.5rem, 6.6vw, 8rem);
+  }
+}
+
+.statement.is-scrub .statement_stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.statement.is-scrub .statement_line,
+.statement.is-scrub .statement_char,
+.statement.is-scrub .statement_dot,
+.statement.is-scrub .statement_text {
+  will-change: transform;
+}
+
+@media (min-width: 992px) {
+  .statement.is-scrub .statement_stage {
+    justify-content: flex-start;
+  }
+
+  .statement.is-scrub .statement_line {
+    flex: none;
+    flex-direction: row;
+    gap: 0.5em;
+  }
+
+  .statement.is-scrub .statement_text {
+    flex: none;
+    white-space: nowrap;
+    text-align: left;
+  }
+
+  .statement.is-scrub .statement_chars {
+    display: flex;
+    align-items: center;
+  }
+}
+
+/* The bubble: a circle of the colour the footer sits on, grown from the isotipo. */
+.statement.is-scrub .statement_fill {
+  position: absolute;
+  inset: 0;
+  display: block;
+  background-color: var(--c-violet);
+  clip-path: circle(var(--fill-r, 0px) at var(--fill-x, 50%) var(--fill-y, 50%));
+  pointer-events: none;
+}
+
+.statement.is-covered {
+  background-color: var(--c-violet);
+}
+
+@media (max-width: 991px) {
+  .statement {
+    --statement-size: clamp(3rem, 11.5vw, 5.5rem);
+  }
+}

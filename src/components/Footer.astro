@@ -1,0 +1,64 @@
+---
+import Button from "./Button.astro";
+import DisplayHeading from "./DisplayHeading.astro";
+import { footer as userFooter } from "../data/landing";
+import "../styles/atoms.css";
+import "../styles/sections/footer.css";
+
+/* The same footer closes both pages. The business page brings its own words,
+   rests on forest instead of violet, and has already made its invitation. */
+interface Props {
+  content?: typeof userFooter;
+  tone?: "violet" | "forest";
+  cta?: boolean;
+}
+
+const { content: footer = userFooter, tone = "violet", cta = true } = Astro.props;
+---
+
+<footer class:list={["footer", `footer--${tone}`]}>
+  <div class:list={["footer_card", !cta && "footer_card--plain"]}>
+    {cta && (
+    <div class="footer_cta">
+      <img class="footer_mark" src="/art/logo/isotipo-lima.svg" alt="" aria-hidden="true" width="72" height="87" />
+      <DisplayHeading text={footer.title} size="title" class="footer_title" />
+      <p class="footer_lead">{footer.lead}</p>
+      <Button class="footer_button" label={footer.button.label} href={footer.button.href} />
+    </div>
+    )}
+
+    <div class="footer_grid">
+      <div class="footer_brand">
+        <img class="footer_logo" src="/art/logo/logotipo.svg" alt="Bumelio" width="140" height="45" />
+        <p class="footer_tagline">{footer.tagline}</p>
+      </div>
+
+      {
+        footer.columns.map((column) => (
+          <nav class="footer_column" aria-label={column.heading}>
+            <p class="footer_heading">{column.heading}</p>
+            {column.links.map((link) => (
+              <a class="footer_link" href={link.href}>
+                {link.label}
+              </a>
+            ))}
+          </nav>
+        ))
+      }
+    </div>
+
+    <div class="footer_base">
+      <p class="footer_locale">{footer.locale}</p>
+      <p class="footer_copyright">{footer.copyright}</p>
+      <ul class="footer_social">
+        {
+          footer.social.map((item) => (
+            <li>
+              <span class={`footer_social_icon footer_social_icon--${item.icon}`} role="img" aria-label={item.label} />
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</footer>

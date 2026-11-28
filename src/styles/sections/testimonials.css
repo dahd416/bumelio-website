@@ -1,0 +1,292 @@
+/* ==========================================================================
+   Testimonials — three quote cards in a fan, the middle one facing the reader.
+
+   A stage holding the proportion it was drawn at. The tilted cards are placed
+   from their own centre, so the rotation does not move them.
+   ========================================================================== */
+
+/* The section stops at 1920 and centres. It becomes a query container so the
+   spacing inside follows the section rather than the window: past 1920 a `vw`
+   would keep growing while the section does not. */
+.section_testimonials {
+  position: relative;
+  container-type: inline-size;
+  /* Where the title sits and how far the quotes are from where they were
+     drawn: between them they are the whole of the section's spacing. */
+  --quotes-head: 11.3%;
+  --quotes-cards: -0.45%;
+
+  /* Of the 1053 drawn, 745 is the quotes and the title and the rest is air the
+     stage crops. That figure is measured, not derived: a card's height comes
+     from its text, which does not shrink with the frame, so how tall the
+     content is depends on how wide the section ends up — set it by eye and the
+     bottom card is cut. The lift is the air above the title, which is the head
+     measured against the width instead of the height, so it follows the head
+     rather than being written twice. */
+  --stage-ratio: calc(1440 / 745);
+  --stage-lift: calc(var(--quotes-head) * -0.73125);
+  --stage-pad: 2vh;
+  width: 100%;
+  max-width: 1920px;
+  margin-inline: auto;
+  aspect-ratio: 1440 / 1053;
+
+  --s-5: 1.389cqw;
+  --r-block: 1.667cqw;
+
+  /* This section is a stage that holds the proportion it was drawn at and
+     grows with the window, and a fan of quotes only reads if it grows whole.
+     Held at the size the root gives it, the type stops while the frame carries
+     on: past 1700 the cards shrink inside their own frame and the gap over
+     them opens — 300px of it at a tall window. So here the type answers to the
+     section rather than to the root, and falls back to the root's size once
+     the section is narrow enough that reading matters more than proportion. */
+  --fs-hero: max(1.75rem, 3.611cqw); /* 52 of 1440 */
+  --fs-lead: max(1.125rem, 1.944cqw); /* 28 */
+}
+
+.testimonials_intro {
+  position: absolute;
+  left: 50%;
+  top: var(--quotes-head);
+  translate: -50% 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s-5);
+  width: 57.917%; /* 834 */
+}
+
+/* Padding and gap in `%` would resolve against the section, not the card, so
+   these stay a share of the window. The height is whatever the quote needs. */
+.testimonials_card {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3.056cqw; /* 44 */
+  width: 29.861%; /* 430 */
+  margin: 0;
+  padding: 4.444cqw 2.222cqw 2.222cqw; /* 64 32 32 */
+  border-radius: var(--r-block);
+  filter: drop-shadow(0 0 1.042cqw rgba(0, 0, 0, 0.02));
+}
+
+.testimonials_card[data-quote="right"] {
+  left: 61.917%;
+  top: calc(59.616% + var(--quotes-cards));
+  transform: translate(-50%, -50%) rotate(7.5deg);
+}
+
+.testimonials_card[data-quote="left"] {
+  left: 34.972%;
+  top: calc(59.615% + var(--quotes-cards));
+  transform: translate(-50%, -50%) rotate(-7.5deg);
+}
+
+.testimonials_card[data-quote="center"] {
+  left: 50%;
+  top: calc(55.271% + var(--quotes-cards));
+  transform: translate(-50%, -50%);
+}
+
+.testimonials_mark {
+  position: absolute;
+  left: 50%;
+  top: -7.934%;
+  width: 24.419%; /* 105 */
+  aspect-ratio: 1;
+  translate: -50% 0;
+}
+
+.testimonials_quote {
+  margin: 0;
+  font-size: var(--fs-lead);
+  font-weight: 600;
+  line-height: var(--lh-lead);
+  letter-spacing: var(--tracking-tight);
+  text-align: center;
+}
+
+.testimonials_person {
+  display: flex;
+  align-items: center;
+  gap: var(--s-5);
+}
+
+/* No photos of people yet: initials on the brand colours. */
+.testimonials_avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 3.415cqw; /* 49.18 */
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--c-violet);
+  color: var(--c-white);
+  font-family: var(--font-display);
+  font-size: max(0.8rem, 1.2cqw);
+  letter-spacing: 0;
+}
+
+.testimonials_card[data-quote="center"] .testimonials_avatar {
+  background: var(--c-lime);
+  color: var(--c-forest);
+}
+
+.testimonials_details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.417cqw; /* 6 */
+  white-space: nowrap;
+}
+
+.testimonials_name {
+  font-size: var(--fs-name);
+  font-weight: 600;
+  line-height: 1.4;
+  text-transform: capitalize;
+}
+
+.testimonials_role {
+  color: rgba(17, 17, 17, 0.8);
+  font-size: var(--fs-body);
+  line-height: 1.4;
+}
+
+
+/* ---- Dots -----------------------------------------------------------------
+   Which quote is facing the reader, and a way to bring any of them forward.
+   Sized against the type around them; the button is larger than the dot it
+   draws so it is easy to hit. Hidden while the fan is still opening, when the
+   scroll owns the cards. */
+.testimonials_dots {
+  position: absolute;
+  left: 50%;
+  top: 78.5%; /* just under the fan, inside the 745 the stage keeps */
+  z-index: 5;
+  display: flex;
+  translate: -50% 0;
+  font-size: var(--fs-body);
+  transition: opacity 0.4s ease, visibility 0.4s;
+}
+
+.is-held .testimonials_dots {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.testimonials_dot {
+  display: grid;
+  place-items: center;
+  height: 2em;
+  padding: 0 0.3em;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.testimonials_dot::before {
+  content: "";
+  width: 0.625em;
+  height: 0.625em;
+  border-radius: 1em;
+  background: var(--c-violet);
+  opacity: 0.25;
+  transition: width 0.4s ease, opacity 0.4s ease;
+}
+
+.testimonials_dot[aria-current="true"]::before {
+  width: 1.75em;
+  opacity: 1;
+}
+
+.testimonials_dot:hover::before {
+  opacity: 0.6;
+}
+
+.testimonials_dot[aria-current="true"]:hover::before {
+  opacity: 1;
+}
+
+.testimonials_dot:focus-visible {
+  outline: 2px solid var(--c-violet);
+  outline-offset: 2px;
+  border-radius: 1em;
+}
+
+/* ==========================================================================
+   Narrower than the page was drawn
+
+   Below 1024 the reading type has reached its floor while the frame keeps
+   shrinking, so the words no longer fit the share of the frame they were
+   given. The section stops holding its proportion and lays its pieces out one
+   under another instead.
+   ========================================================================== */
+
+@media (max-width: 1023px) {
+  /* One quote at a time: all three share one cell, the tallest sets its
+     height, and the one in the front seat is the one shown. */
+  .section_testimonials {
+    aspect-ratio: auto;
+    display: grid;
+    justify-items: center;
+    gap: 2rem;
+    padding: 14vw 6vw;
+  }
+
+  .testimonials_dots {
+    position: static;
+    grid-row: 3;
+    translate: none;
+  }
+
+  .testimonials_intro {
+    position: static;
+    width: 100%;
+    translate: none;
+  }
+
+  /* Matched on the attribute, because that is how each seat is placed and a
+     plain class would lose to it. */
+  .testimonials_card[data-quote] {
+    position: relative;
+    inset: auto;
+    grid-area: 2 / 1;
+    width: 100%;
+    max-width: 30rem;
+    padding: 2.5rem;
+    transform: none;
+    transition: opacity 0.5s ease, visibility 0.5s;
+  }
+
+  .testimonials_card[data-quote]:not([data-quote="center"]) {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  /* The mark hangs off the top edge of a card in a fan, where it reads as the
+     deck's one flourish. One under another it is three of them, each the size
+     of the quote it opens. */
+  .testimonials_mark {
+    display: none;
+  }
+
+  /* The avatar is a share of the section, which stacked is the whole page. */
+  .testimonials_avatar {
+    width: 3rem;
+    font-size: 0.9rem;
+  }
+
+  .testimonials_intro {
+    grid-row: 1;
+  }
+}
+
+@media (max-width: 640px) {
+  /* The block was given the frame's spacing, a share of the window: 20px at the
+     width the page was drawn and five here. A header answers to its own type. */
+  .testimonials_intro {
+    gap: 1rem;
+  }
+}

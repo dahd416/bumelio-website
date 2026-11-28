@@ -1,0 +1,302 @@
+/* ==========================================================================
+   Atoms shared by every section
+   ========================================================================== */
+
+/* ---- Eyebrow ------------------------------------------------------------- */
+
+.eyebrow {
+  padding-inline: 0.286em;
+  font-size: var(--fs-eyebrow);
+  line-height: normal;
+  letter-spacing: var(--tracking-tight);
+  text-transform: uppercase;
+}
+
+/* ---- Display heading ------------------------------------------------------
+   Segments are inline, so a flat heading wraps on its own and a lined one
+   breaks where the design breaks it. */
+
+.display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--fs-hero);
+  line-height: var(--lh-display);
+  letter-spacing: var(--tracking-tight);
+  text-transform: none;
+  text-wrap: balance;
+}
+
+.display--title {
+  font-size: var(--fs-title);
+}
+
+.display--heading {
+  font-size: var(--fs-heading);
+}
+
+.display--card {
+  font-size: var(--fs-card);
+}
+
+.display--card-sm {
+  font-size: var(--fs-card-sm);
+}
+
+.display--center {
+  text-align: center;
+}
+
+/* An authored break: each line is its own row, and stays one row.
+
+   It can stay one row at any width because the display sizes are a share of
+   the window, so a title keeps the same relation to the block it sits in all
+   the way down. And it has to: cutting a title into letters to animate it
+   widens it by a pixel or two, and the opening title clears its block by four,
+   so without this it gains a line while it is being animated and everything
+   under it drops and snaps back. */
+.display--lined .display_line {
+  display: block;
+  white-space: nowrap;
+}
+
+.display--lined .display_line + .display_line {
+  margin-top: var(--s-3);
+}
+
+/* ---- Tones --------------------------------------------------------------- */
+
+.tone--lime {
+  color: var(--c-lime);
+}
+
+.tone--violet {
+  color: var(--c-violet);
+}
+
+.tone--blue {
+  color: var(--c-blue);
+}
+
+/* ---- Card tints ----------------------------------------------------------
+   Six surfaces shared by Benefits, Features, Pricing and Testimonials. */
+
+.tint--peach { background-color: var(--t-peach); }
+.tint--peach-deep { background-color: var(--t-peach-deep); }
+.tint--blue { background-color: var(--t-blue); }
+.tint--blue-deep { background-color: var(--t-blue-deep); }
+.tint--lilac { background-color: var(--t-lilac); }
+.tint--lemon { background-color: var(--t-lemon); }
+.tint--mint { background-color: var(--t-mint); }
+.tint--lime { background-color: var(--t-lime); }
+
+/* ---- Arc ----------------------------------------------------------------- */
+
+.arc {
+  position: absolute;
+  pointer-events: none;
+}
+
+/* ---- Button --------------------------------------------------------------- */
+
+/* The pill is sized from its own label, so it stays in proportion to the text
+   it carries rather than to the window.
+
+   On hover the badge grows until it is the whole button: one shape expanding,
+   not a colour swapping. The pill's own bounds do the cutting, so nothing is
+   ever drawn out of round, and the arrow travels to the far end while the
+   label slides the other way — the button's width never changes. */
+
+.button {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  /* The badge is positioned, so it no longer gives the pill its height. This
+     is that height: the badge plus the padding around it. */
+  min-height: 3em;
+  padding: 0.25em;
+  font-size: var(--fs-ui);
+  background-color: var(--c-white);
+  border-radius: 2em;
+  overflow: hidden;
+}
+
+/* The flood. It starts as the badge and ends larger than the pill; the
+   overflow above is what keeps it inside the shape. */
+.button::before {
+  content: "";
+  position: absolute;
+  left: 0.25em;
+  top: 50%;
+  z-index: -1;
+  width: 2.5em;
+  height: 2.5em;
+  background-color: var(--c-blue);
+  border-radius: 50%;
+  translate: 0 -50%;
+  scale: 1;
+  transition: scale 0.55s cubic-bezier(0.62, 0, 0.3, 1);
+}
+
+.button--grey {
+  background-color: var(--c-grey);
+}
+
+/* Behind the label, so the arrow passes under the words rather than covering
+   them on its way across. Its disc drops away once the flood has taken over —
+   two blues on top of each other only make an edge. */
+.button_badge {
+  position: absolute;
+  left: 0.25em;
+  top: 50%;
+  z-index: -1;
+  display: grid;
+  place-items: center;
+  width: 2.5em;
+  height: 2.5em;
+  background-color: var(--c-blue);
+  border-radius: 50%;
+  translate: 0 -50%;
+  transition:
+    left 0.55s cubic-bezier(0.62, 0, 0.3, 1),
+    background-color 0.12s ease 0.12s;
+}
+
+.button_badge img {
+  width: 1.25em;
+  height: 1.25em;
+}
+
+.button_label {
+  padding-left: 3em; /* clears the badge */
+  padding-right: 1.25em;
+  font-weight: 500;
+  line-height: var(--lh-ui);
+  letter-spacing: var(--tracking-ui);
+  text-transform: none;
+  white-space: nowrap;
+  transition:
+    padding 0.55s cubic-bezier(0.62, 0, 0.3, 1),
+    color 0.1s ease 0.3s;
+}
+
+.button:hover::before,
+.button:focus-visible::before {
+  scale: 11;
+}
+
+.button:not(.button--icon):hover .button_badge,
+.button:not(.button--icon):focus-visible .button_badge {
+  left: calc(100% - 2.75em);
+  background-color: transparent;
+}
+
+.button:hover .button_label,
+.button:focus-visible .button_label {
+  transition:
+    padding 0.55s cubic-bezier(0.62, 0, 0.3, 1),
+    color 0.1s ease 0.16s;
+  padding-left: 1.25em;
+  padding-right: 3em;
+  color: var(--c-white);
+}
+
+/* On its own the badge is the whole control, so there is nothing to flood. */
+/* On its own the badge is the button, so it brings its own height back. */
+.button--icon {
+  min-height: 0;
+  padding: 0;
+  background: none;
+  border-radius: 50%;
+}
+
+.button--icon::before {
+  content: none;
+}
+
+/* On its own there is nothing for the arrow to travel across, so it turns to
+   point the way instead: the same promise, told in one move. */
+.button--icon .button_badge {
+  position: static;
+  translate: none;
+}
+
+.button--icon .button_badge img {
+  transition: rotate 0.4s cubic-bezier(0.62, 0, 0.3, 1);
+}
+
+.button--icon:hover .button_badge img,
+.button--icon:focus-visible .button_badge img {
+  rotate: 45deg;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button::before,
+  .button_badge,
+  .button_badge img,
+  .button_label {
+    transition: none;
+  }
+}
+
+/* ---- Blob ---------------------------------------------------------------- */
+
+.blob {
+  position: absolute;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   A held stage
+
+   A section that plays a gesture while the page scrolls past it needs two
+   things around it: a track, which is the length of scroll the gesture takes,
+   and a stage, which is the window it plays in. The section sits at the top of
+   the stage and stays there while the track runs under it.
+
+   Both only exist once the gesture is running — `is-tall` is added by the
+   module that animates it. Without it the section keeps its place in the flow
+   and the page reads exactly as it did.
+
+   A section held at the top of the window has to fit in it, and at the
+   proportion it was drawn at it is taller than most windows. So while it is
+   staged its width follows the height there is room for rather than the
+   window's: it holds the frame whole and gives back the difference at the
+   sides, where the page is the same white anyway.
+
+   What has to fit is the drawing, not the frame around it. A section with a
+   band of empty space at its head gives `--stage-ratio` against its content
+   instead and `--stage-lift` to pull that band up out of sight, so it keeps
+   its full width where it otherwise would have been shrunk to fit air. Each
+   section gives its own ratio and, if it wants one, its own `--track`.
+
+   The window is what cuts a piece mid-flight, not the frame it is landing in,
+   so the stage clips and the section does not.
+   ========================================================================== */
+
+.track {
+  --stage: 100svh;
+  --stage-pad: 4vh;
+}
+
+.track.is-tall {
+  height: var(--track, 220vh);
+}
+
+.is-tall .stage {
+  position: sticky;
+  top: 0;
+  height: var(--stage);
+  padding-top: var(--stage-pad);
+  overflow: hidden;
+}
+
+.is-tall .stage > .section {
+  overflow: visible;
+  margin-top: var(--stage-lift, 0);
+  width: min(
+    100%,
+    1920px,
+    calc((var(--stage) - var(--stage-pad) * 2) * var(--stage-ratio))
+  );
+}

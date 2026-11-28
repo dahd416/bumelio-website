@@ -1,0 +1,201 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Qr from "../components/Qr.astro";
+import { signup } from "../data/landing";
+import "../styles/atoms.css";
+import "../styles/sections/registro.css";
+
+const dots = [1, 1, 1, 0, 0, 0];
+---
+
+<BaseLayout title="Crea tu cuenta · Bumelio" description={signup.description}>
+  <main class="reg" data-signup>
+    <aside class="reg_side">
+      <div class="reg_arcs" aria-hidden="true"></div>
+
+      <a class="reg_logo" href="/" aria-label="Bumelio, volver al inicio">
+        <img src="/art/logo/logo-completo-lima.svg" alt="Bumelio" width="2168" height="876" />
+      </a>
+
+      <div class="reg_pitch">
+        <h1 class="reg_pitch_title">{signup.side.title}</h1>
+        <p class="reg_pitch_text">{signup.side.text}</p>
+      </div>
+
+      <div class="reg_cards" aria-hidden="true">
+        <div class="reg_card reg_card--a">
+          <img class="reg_card_photo" src="/art/biz/cafe1.jpg" alt="" />
+          <span class="reg_card_tx"><b>+$18.40 de cashback</b><small>Café Tostado</small></span>
+        </div>
+        <div class="reg_card reg_card--b">
+          <img class="reg_card_photo" src="/art/biz/barb1.jpg" alt="" />
+          <span class="reg_card_tx"><b>-20% con Pro</b><small>Barbería La Navaja</small></span>
+        </div>
+        <div class="reg_card reg_card--c">
+          <span class="reg_card_dots">{dots.map((d) => <i class:list={[d && "is-on"]} />)}</span>
+          <span class="reg_card_tx"><b>Sello 3 de 6</b><small>Bebida gratis</small></span>
+        </div>
+      </div>
+
+      <p class="reg_shield">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3zm-1.2 14.2-3.5-3.5 1.4-1.4 2.1 2.1 4.8-4.8 1.4 1.4-6.2 6.2z"/></svg>
+        {signup.side.safe}
+      </p>
+    </aside>
+
+    <section class="reg_main" aria-live="polite">
+      <header class="reg_top">
+        <button class="reg_back" type="button" data-back aria-label="Volver">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <span class="reg_count" data-count>Paso 1 de 5</span>
+        <span class="reg_demo">Demostración</span>
+      </header>
+      <div class="reg_progress" aria-hidden="true">
+        <i></i><i></i><i></i><i></i><i></i>
+      </div>
+
+      <form class="reg_form" novalidate>
+        <!-- 1 · celular -->
+        <div class="reg_step" data-step="1">
+          <h2 class="reg_h">¿Cuál es tu celular?</h2>
+          <p class="reg_lead">Lo usamos para entrar a tu cuenta y para enviarte un código de verificación.</p>
+          <div class="reg_phone">
+            <span class="reg_prefix">MX +52</span>
+            <input class="reg_input" id="r-phone" inputmode="tel" placeholder="55 1234 5678" autocomplete="tel-national" aria-label="Celular a 10 dígitos" />
+          </div>
+          <p class="reg_error" role="alert" hidden></p>
+          <button class="button reg_btn" type="button" data-next>
+            <span class="button_badge"><img src="/art/icon-arrow.svg" alt="" aria-hidden="true" /></span>
+            <span class="button_label">Enviarme el código</span>
+          </button>
+          <p class="reg_fine">Al continuar aceptas los Términos y el Aviso de privacidad.</p>
+        </div>
+
+        <!-- 2 · código -->
+        <div class="reg_step" data-step="2" hidden>
+          <h2 class="reg_h">Escribe el código</h2>
+          <p class="reg_lead">Lo enviamos por WhatsApp al <b data-phone>+52</b>. Llega en unos segundos.</p>
+          <input class="reg_input reg_otp" id="r-code" inputmode="numeric" maxlength="6" placeholder="······" autocomplete="one-time-code" aria-label="Código de 6 dígitos" />
+          <button class="reg_link" type="button" data-demo-code>Usar código de demostración</button>
+          <p class="reg_error" role="alert" hidden></p>
+          <button class="button reg_btn" type="button" data-next>
+            <span class="button_badge"><img src="/art/icon-arrow.svg" alt="" aria-hidden="true" /></span>
+            <span class="button_label">Verificar</span>
+          </button>
+          <p class="reg_fine">Avanza solo al escribir los 6 dígitos.</p>
+        </div>
+
+        <!-- 3 · acceso -->
+        <div class="reg_step" data-step="3" hidden>
+          <h2 class="reg_h">Crea tu acceso</h2>
+          <p class="reg_lead">Tu nombre y una contraseña para entrar a la app cuando quieras.</p>
+          <label class="reg_label" for="r-name">¿Cómo te llamas?</label>
+          <input class="reg_input" id="r-name" autocomplete="given-name" placeholder="Ana" />
+          <label class="reg_label" for="r-pw">Contraseña</label>
+          <div class="reg_pw">
+            <input class="reg_input" id="r-pw" type="password" autocomplete="new-password" placeholder="Crea tu contraseña" />
+            <button class="reg_eye" type="button" data-eye aria-label="Mostrar u ocultar contraseña">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            </button>
+          </div>
+          <div class="reg_meter" data-meter>
+            <span class="reg_meter_bar"><i></i><i></i><i></i><i></i></span>
+            <small data-meter-text>Mínimo 8 caracteres, con letras y un número</small>
+          </div>
+          <label class="reg_check"><input type="checkbox" id="r-terms" checked /> Acepto los Términos y el Aviso de privacidad</label>
+          <p class="reg_error" role="alert" hidden></p>
+          <button class="button reg_btn" type="button" data-next>
+            <span class="button_badge"><img src="/art/icon-arrow.svg" alt="" aria-hidden="true" /></span>
+            <span class="button_label">Continuar</span>
+          </button>
+        </div>
+
+        <!-- 4 · plan -->
+        <div class="reg_step" data-step="4" hidden>
+          <h2 class="reg_h">Elige tu cuenta</h2>
+          <p class="reg_lead">Puedes cambiar de plan cuando quieras.</p>
+          <div class="reg_plans" role="radiogroup" aria-label="Plan">
+            <button class="reg_plan reg_plan--pro" type="button" role="radio" data-plan="pro">
+              <span class="reg_plan_top"><b>Pro</b><span class="reg_plan_badge">Triple de beneficios</span></span>
+              <span class="reg_plan_price">$99 <small>MXN al mes</small></span>
+              <ul><li>El triple de beneficios</li><li>Hasta 12% de cashback</li><li>Cancela cuando quieras</li></ul>
+            </button>
+            <button class="reg_plan reg_plan--free" type="button" role="radio" data-plan="free">
+              <span class="reg_plan_top"><b>Gratis</b></span>
+              <span class="reg_plan_price">$0 <small>para siempre</small></span>
+              <ul><li>Beneficios en miles de negocios</li><li>Un solo código para todos</li></ul>
+            </button>
+          </div>
+          <button class="button reg_btn" type="button" data-next>
+            <span class="button_badge"><img src="/art/icon-arrow.svg" alt="" aria-hidden="true" /></span>
+            <span class="button_label" data-plan-label>Continuar al pago</span>
+          </button>
+        </div>
+
+        <!-- 5 · pago (solo Pro) -->
+        <div class="reg_step" data-step="5" hidden>
+          <h2 class="reg_h">Pago de tu plan Pro</h2>
+          <p class="reg_lead">$99.00 MXN al mes. Cancela cuando quieras desde tu perfil.</p>
+          <p class="reg_note">Pasarela de demostración. No se cobra nada.</p>
+          <label class="reg_label" for="r-card">Tarjeta</label>
+          <input class="reg_input" id="r-card" inputmode="numeric" value="4242 4242 4242 4242" />
+          <div class="reg_pair">
+            <div><label class="reg_label" for="r-exp">Vence</label><input class="reg_input" id="r-exp" value="12/29" /></div>
+            <div><label class="reg_label" for="r-cvv">CVV</label><input class="reg_input" id="r-cvv" value="123" /></div>
+          </div>
+          <button class="button reg_btn" type="button" data-next>
+            <span class="button_badge"><img src="/art/icon-arrow.svg" alt="" aria-hidden="true" /></span>
+            <span class="button_label">Pagar $99.00 MXN</span>
+          </button>
+        </div>
+
+        <!-- 6 · listo -->
+        <div class="reg_step reg_done" data-step="6" hidden>
+          <span class="reg_check_big" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="34" height="34"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          </span>
+          <h2 class="reg_h">¡Listo, <span data-name>amig@</span>!</h2>
+          <p class="reg_lead">Ya eres parte de Bumelio. Tu cuenta <b data-plan-name>gratis</b> quedó activa en <b data-time>1 s</b>.</p>
+          <div class="reg_first">
+            <span class="reg_first_icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7c-2.5 0-4.5-1-4.5-2.8C7.5 2.8 8.6 2 9.8 2 11 2 12 3.6 12 7zm0 0c2.5 0 4.5-1 4.5-2.8C16.5 2.8 15.4 2 14.2 2 13 2 12 3.6 12 7z"/></svg>
+            </span>
+            <span class="reg_first_tx"><small>Tu primer beneficio</small><b>8% de cashback en Café Tostado</b></span>
+            <span class="reg_first_when">Hoy</span>
+          </div>
+          <div class="reg_dl">
+            <b>Descarga la app y empieza a sumar</b>
+            <small>Entra con tu celular y la contraseña que creaste.</small>
+          </div>
+          <div class="reg_dl_qr">
+            <span class="reg_dl_code"><Qr seed={41} /></span>
+            <span><b>Escanea y descarga</b><small>Apunta la cámara de tu celular al código o elige tu tienda.</small></span>
+          </div>
+          <div class="reg_stores">
+            <button class="reg_store" type="button" data-store>
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="#fff"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
+              <span><small>Descárgala en</small><b>App Store</b></span>
+            </button>
+            <button class="reg_store" type="button" data-store>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00D7FE" d="M3.6 2.2 13.4 12 3.6 21.8c-.4-.2-.6-.6-.6-1.1V3.3c0-.5.2-.9.6-1.1z"/><path fill="#00F076" d="M13.4 12 16.6 8.8 5.2 2.3c-.5-.3-1-.3-1.6-.1z"/><path fill="#FF3A44" d="M13.4 12 3.6 21.8c.6.2 1.1.2 1.6-.1l11.4-6.5z"/><path fill="#FFD500" d="M16.6 8.8 13.4 12l3.2 3.2 3.4-1.9c.9-.5.9-1.9 0-2.4z"/></svg>
+              <span><small>Disponible en</small><b>Google Play</b></span>
+            </button>
+            <button class="reg_store" type="button" data-store>
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="#E8203C"><ellipse cx="12" cy="8.6" rx="1.7" ry="5.6" transform="rotate(-66 12 19)"/><ellipse cx="12" cy="8.6" rx="1.7" ry="5.6" transform="rotate(-44 12 19)"/><ellipse cx="12" cy="8.6" rx="1.7" ry="5.6" transform="rotate(-22 12 19)"/><ellipse cx="12" cy="8.6" rx="1.7" ry="5.6" transform="rotate(0 12 19)"/><ellipse cx="12" cy="8.6" rx="1.7" ry="5.6" transform="rotate(22 12 19)"/><ellipse cx="12" cy="8.6" rx="1.7" ry="5.6" transform="rotate(44 12 19)"/><ellipse cx="12" cy="8.6" rx="1.7" ry="5.6" transform="rotate(66 12 19)"/></svg>
+              <span><small>Explóralo en</small><b>AppGallery</b></span>
+            </button>
+          </div>
+          <p class="reg_error reg_store_note" role="status" hidden>Los enlaces a las tiendas se activarán cuando la app esté publicada.</p>
+          <a class="reg_link reg_home" href="/">Volver al inicio</a>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    import { startSignup } from "../lib/signup";
+    const root = document.querySelector<HTMLElement>("[data-signup]");
+    if (root) startSignup(root);
+  </script>
+</BaseLayout>

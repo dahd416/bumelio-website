@@ -1,0 +1,118 @@
+---
+import Button from "./Button.astro";
+import InlineArt from "./InlineArt.astro";
+import DisplayHeading from "./DisplayHeading.astro";
+import { hero, nav, site } from "../data/landing";
+import "../styles/atoms.css";
+import "../styles/sections/hero.css";
+
+/* Where each card sits lives in the data, but not in an inline style: the
+   entrance clears every inline style it staged when it is done, and a card
+   would lose its place with them. */
+const placement =
+  hero.cards
+    .map(
+      (c) =>
+        `.hero_card--${c.key}{left:${c.pos.x}%;top:${c.pos.y}%;width:${c.pos.w}%}` +
+        `.hero_card--${c.key} .hero_card_in{rotate:${c.pos.r}deg}`,
+    )
+    .join("") +
+  `@media (max-width:640px){` +
+  hero.cards
+    .filter((c) => "m" in c)
+    .map((c) => `.hero_card--${c.key}{left:${c.m!.x}%;top:${c.m!.y}%;width:${c.m!.w}%}`)
+    .join("") +
+  `}`;
+---
+
+<style is:inline set:html={placement}></style>
+
+<section id="hero" class="section section_hero">
+  <div class="hero_panel" aria-hidden="true"></div>
+
+  <div class="hero_notch">
+    <span class="hero_collar" aria-hidden="true"></span>
+    <span class="hero_tab" aria-hidden="true"></span>
+
+    <nav class="hero_nav" aria-label="Main">
+      <a class="hero_wordmark" href={nav.home}>
+        <img src="/art/logo/logo-completo-lima.svg" alt={site.name} width="2168" height="876" />
+      </a>
+      <ul class="hero_links">
+        {
+          nav.links.map((link) => (
+            <li>
+              <a class="hero_link" href={link.href}>
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+
+  <div class="hero_head">
+    <p class="hero_rating">
+      <span class="hero_stars">
+        <img src="/art/logo/isotipo-lima.svg" alt="" aria-hidden="true" width="40" height="48" />
+      </span>
+      <span>{hero.badge}</span>
+    </p>
+
+    <DisplayHeading text={hero.title} size="hero" align="center" as="h2" class="hero_title" />
+
+    <div class="hero_pitch">
+      <p class="hero_lead">{hero.lead}</p>
+      <div class="hero_cta">
+        <Button label={hero.cta.label} href={hero.cta.href} />
+        <p class="hero_note">{hero.note}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero_art" aria-hidden="true">
+    <div class="hero_frame">
+      <div class="hero_arcs">
+        <InlineArt round name="hero-arc-2" class="hero_arc hero_arc--top-wide" />
+        <InlineArt round name="hero-arc-3" class="hero_arc hero_arc--top-thin" />
+        <InlineArt round name="hero-arc-1" class="hero_arc hero_arc--bottom-wide" />
+        <InlineArt round name="hero-arc-4" class="hero_arc hero_arc--bottom-thin" />
+      </div>
+
+      <div class="hero_mockup">
+        <img class="hero_layer hero_layer--hand" src="/art/layer-hand.avif" alt="" />
+        <img class="hero_layer hero_layer--phone" src="/art/layer-phone.avif" alt="" />
+        <img class="hero_layer hero_layer--screen" src="/art/screen-brand.png" alt="" />
+        <img class="hero_layer hero_layer--thumb" src="/art/layer-thumb.avif" alt="" />
+      </div>
+      {
+        hero.cards.map((c) => (
+          <div
+            class:list={["hero_card", `hero_card--${c.key}`, c.pop && "hero_card--pop"]}
+            data-dy={c.drift.y}
+            data-dx={c.drift.x}
+            data-turn={c.drift.turn}
+          >
+            <div class="hero_card_in">
+              <img class="hero_card_ph" src={`/art/biz/${c.photo}.jpg`} alt="" width="220" height="220" />
+              <div class="hero_card_tx">
+                <small>{c.biz}</small>
+                <b>{c.benefit}</b>
+                <span>{c.note}</span>
+              </div>
+              {c.tag && <i class="hero_card_tag">{c.tag}</i>}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+  <img class="hero_band" src="/art/hero-band.avif" alt="" aria-hidden="true" />
+</section>
+
+<script>
+  import { playHeroIntro } from "../lib/hero-intro";
+  const hero = document.querySelector<HTMLElement>(".section_hero");
+  if (hero) playHeroIntro(hero);
+</script>

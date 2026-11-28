@@ -1,0 +1,28 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/Hero.astro";
+import Demo from "../components/Demo.astro";
+import Benefits from "../components/Benefits.astro";
+import Features from "../components/Features.astro";
+import Signs from "../components/Signs.astro";
+import Pricing from "../components/Pricing.astro";
+import Testimonials from "../components/Testimonials.astro";
+import Statement from "../components/Statement.astro";
+import Footer from "../components/Footer.astro";
+import { site } from "../data/landing";
+---
+
+<BaseLayout>
+  <h1 class="sr-only">{site.title}</h1>
+  <main>
+    <Hero />
+    <Demo />
+    <Benefits />
+    <Features />
+    <Signs />
+    <Pricing />
+    <Testimonials />
+  </main>
+  <Statement />
+  <Footer />
+</BaseLayout>

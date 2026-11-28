@@ -1,0 +1,227 @@
+/* ==========================================================================
+   Footer — a white card resting on the violet the statement's bubble leaves
+   behind. It carries the last call to action, which opens the sign-up at
+   /registro like every other one on the page.
+   ========================================================================== */
+
+.footer {
+  padding: var(--panel-inset);
+  background-color: var(--c-violet);
+}
+
+.footer--forest {
+  background-color: var(--c-forest);
+}
+
+.footer_card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-8, 3.5rem);
+  padding: 6vw 4vw 2.5vw;
+  border-radius: var(--r-panel);
+  background-color: var(--c-white);
+  color: var(--c-ink);
+}
+
+/* Without the invitation the card starts at its columns: no hairline over
+   nothing, and the padding of the heading it does not have. */
+.footer_card--plain {
+  padding-top: 3vw;
+}
+
+.footer_card--plain .footer_grid {
+  border-top: 0;
+  padding-top: 0;
+}
+
+/* ---- The last invitation ------------------------------------------------------ */
+
+.footer_cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s-6);
+  text-align: center;
+}
+
+.footer_mark {
+  width: clamp(3.6rem, 5.5vw, 5.2rem);
+  height: auto;
+}
+
+.footer_title {
+  max-width: 14em;
+}
+
+.footer_lead {
+  margin: 0;
+  max-width: 30em;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  letter-spacing: var(--tracking-body);
+  color: var(--c-ink-soft);
+}
+
+.footer_button {
+  font-size: 1.15rem;
+}
+
+.footer_button.button {
+  background-color: var(--c-lime);
+}
+
+.footer_button .button_label {
+  font-weight: 600;
+  color: var(--c-forest);
+}
+
+/* ---- Columns ------------------------------------------------------------------ */
+
+.footer_grid {
+  display: grid;
+  grid-template-columns: 2fr repeat(2, 1fr);
+  gap: var(--s-6);
+  align-items: start;
+  padding-block: var(--s-7);
+  border-top: 1px solid rgba(19, 19, 19, 0.12);
+  border-bottom: 1px solid rgba(19, 19, 19, 0.12);
+}
+
+.footer_brand {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+
+.footer_logo {
+  width: 9rem;
+  height: auto;
+}
+
+.footer_tagline {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-tagline);
+  line-height: 1.25;
+  letter-spacing: var(--tracking-tight);
+  max-width: 10em;
+}
+
+.footer_column {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s-4);
+  min-width: 0;
+}
+
+.footer_heading {
+  margin: 0;
+  font-size: var(--fs-ui);
+  font-weight: 600;
+  line-height: var(--lh-ui);
+  color: var(--c-ink);
+}
+
+.footer_link {
+  font-size: var(--fs-ui);
+  line-height: var(--lh-ui);
+  color: var(--c-ink-soft);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.footer_link:hover {
+  color: var(--c-violet);
+}
+
+/* ---- Base ---------------------------------------------------------------------- */
+
+.footer_base {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: var(--fs-ui);
+  color: var(--c-ink-soft);
+}
+
+.footer_base p {
+  margin: 0;
+}
+
+.footer_social {
+  display: flex;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Painted through a mask, so the one colour here is the icon's. No links yet:
+   the accounts do not exist, and a link that goes nowhere is worse than none. */
+.footer_social_icon {
+  display: block;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background-color: var(--c-violet);
+  position: relative;
+}
+
+.footer_social_icon::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--c-white);
+  mask: var(--icon) center / 1.05rem no-repeat;
+  -webkit-mask: var(--icon) center / 1.05rem no-repeat;
+}
+
+.footer_social_icon--facebook { --icon: url("/art/social-facebook.svg"); }
+.footer_social_icon--instagram { --icon: url("/art/social-instagram.svg"); }
+.footer_social_icon--linkedin { --icon: url("/art/social-linkedin.svg"); }
+.footer_social_icon--tiktok { --icon: url("/art/social-tiktok.svg"); }
+
+@media (max-width: 900px) {
+  .footer_card {
+    gap: 2.5rem;
+    padding: 3rem 1.5rem 1.5rem;
+    border-radius: 1.5rem;
+  }
+
+  .footer_grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .footer_brand {
+    align-items: center;
+    text-align: center;
+  }
+
+  /* Two columns, each against its own edge. */
+  .footer_column:last-of-type {
+    align-items: flex-end;
+    text-align: right;
+  }
+
+  .footer_brand {
+    grid-column: 1 / -1;
+  }
+
+  .footer_brand .footer_logo {
+    width: 13.05rem; /* 45% over the 9rem it has on desktop */
+  }
+
+  .footer_brand .footer_tagline {
+    max-width: none;
+    white-space: nowrap;
+  }
+
+  .footer_base {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1.25rem;
+  }
+}

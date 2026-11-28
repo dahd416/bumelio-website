@@ -1,0 +1,101 @@
+---
+import Arc from "./Arc.astro";
+import DisplayHeading from "./DisplayHeading.astro";
+import Eyebrow from "./Eyebrow.astro";
+import InlineArt from "./InlineArt.astro";
+import { features } from "../data/landing";
+import "../styles/atoms.css";
+import "../styles/sections/features.css";
+
+const [interfaceCard, security, automated, transactions] = features.cards;
+
+const orbitSlots = ["a", "b", "c", "d"];
+---
+
+<section id="features" class="section section_features">
+  <div class="features_stage" aria-hidden="true">
+    <img class="features_backdrop features_backdrop--outer" src="/art/arc-wide-outer.svg" alt="" />
+    <img class="features_backdrop features_backdrop--inner" src="/art/arc-wide-inner.svg" alt="" />
+  </div>
+
+  <div class="features_intro reveal-lines">
+    <Eyebrow>{features.eyebrow}</Eyebrow>
+    <DisplayHeading class="features_title" text={features.title} size="hero" align="center" />
+    <p class="features_lead">{features.lead}</p>
+  </div>
+
+  <div class="features_grid">
+    <article class:list={["features_card", "reveal-build", `tint--${interfaceCard.tint}`]} data-card="interface">
+      <InlineArt round name="arc-card1" class="features_deco" />
+      <div class="features_copy">
+        <DisplayHeading text={[{ text: interfaceCard.title }]} size="card-sm" as="h3" />
+        <p class="features_body">{interfaceCard.body}</p>
+      </div>
+      <div class="features_phone" aria-hidden="true">
+        <img class="features_phone_frame" src="/art/layer-phone.avif" alt="" />
+        <div class="features_phone_screen">
+          <img src="/art/demo-qr.png" alt="" width="889" height="1932" loading="lazy" />
+        </div>
+      </div>
+      {interfaceCard.orbit?.map((ph, i) => <img class={`features_orbit features_orbit--${orbitSlots[i]}`} src={`/art/biz/${ph}.jpg`} alt="" loading="lazy" />)}
+      <span class="features_badge">
+        <img src="/art/logo/isotipo-morado.svg" alt="" aria-hidden="true" />
+      </span>
+    </article>
+
+    <div class="features_column">
+      <article class:list={["features_card", "reveal-build", `tint--${security.tint}`]} data-card="security">
+        <Arc class="features_deco" />
+        <div class="features_copy">
+          <DisplayHeading text={[{ text: security.title }]} size="card-sm" as="h3" />
+          <p class="features_body">{security.body}</p>
+        </div>
+        <div class="features_art features_feed" aria-hidden="true">
+          <small><i></i>{security.art?.head}</small>
+          {
+            security.art?.items?.map((it) => (
+              <span class="features_feed_row">
+                <img src={`/art/biz/${it.photo}.jpg`} alt="" loading="lazy" />
+                <span class="features_feed_tx"><b>{it.biz}</b><em>{it.when}</em></span>
+                <span class="features_feed_tag">{it.tag}</span>
+              </span>
+            ))
+          }
+        </div>
+      </article>
+
+      <div class="features_row">
+        <article class:list={["features_card", "reveal-build", `tint--${automated.tint}`]} data-card="automated">
+          <InlineArt round name="arc-card3" class="features_deco" />
+          <div class="features_copy">
+            <DisplayHeading text={[{ text: automated.title }]} size="card-sm" as="h3" />
+            <p class="features_body">{automated.body}</p>
+          </div>
+          <div class="features_art features_people" aria-hidden="true">
+            {automated.art?.people?.map((l) => <span class="features_av">{l}</span>)}
+            <span class="features_av features_av--more">{automated.art?.more}</span>
+          </div>
+        </article>
+
+        <article class:list={["features_card", "reveal-build", `tint--${transactions.tint}`]} data-card="transactions">
+          <InlineArt round name="blob-spline" class="features_deco" />
+          <div class="features_copy">
+            <DisplayHeading text={[{ text: transactions.title }]} size="card-sm" as="h3" />
+            <p class="features_body">{transactions.body}</p>
+          </div>
+          <div class="features_art features_propose" aria-hidden="true">
+            <span class="features_sheet_head">
+              <img src="/art/logo/isotipo-morado.svg" alt="" />
+              <b>{transactions.art?.label}</b>
+              <em>{transactions.art?.title}</em>
+            </span>
+            <span class="features_sheet_row">
+              <span class="features_input">{transactions.art?.placeholder}</span>
+              <span class="features_send">↗</span>
+            </span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>

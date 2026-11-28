@@ -1,0 +1,100 @@
+---
+import Arc from "./Arc.astro";
+import Button from "./Button.astro";
+import DisplayHeading from "./DisplayHeading.astro";
+import Eyebrow from "./Eyebrow.astro";
+import { benefits, type Segment } from "../data/landing";
+import "../styles/atoms.css";
+import "../styles/sections/benefits.css";
+
+/* The user page and the business page both use this: five cards fanned out.
+   Without props it is the user page. */
+type Card = {
+  key: string;
+  tint: string;
+  title: string;
+  body: string;
+  photo?: string;
+  biz: string;
+  value?: string;
+  note?: string;
+  stamps?: { done: number; total: number };
+};
+interface Props {
+  data?: {
+    eyebrow: string;
+    title: Segment[];
+    lead: string;
+    pro?: { badge: string; text: string; note: string; href: string };
+    cta?: { label: string; href: string };
+    cards: Card[];
+  };
+  id?: string;
+}
+const { data = benefits, id = "benefits" } = Astro.props;
+---
+
+<div class="benefits_track track">
+  <div class="benefits_stage stage">
+    <section id={id} class="section section_benefits">
+      <div class="benefits_intro reveal-lines">
+        <Eyebrow>{data.eyebrow}</Eyebrow>
+        <DisplayHeading text={data.title} size="hero" />
+        <p class="benefits_lead">{data.lead}</p>
+        {
+          data.pro && (
+            <a class="benefits_pro" href={data.pro.href}>
+              <span class="benefits_pro_badge">{data.pro.badge}</span>
+              <span class="benefits_pro_tx">
+                <b>{data.pro.text}</b>
+                <small>{data.pro.note}</small>
+              </span>
+              <span class="benefits_pro_go" aria-hidden="true">↗</span>
+            </a>
+          )
+        }
+        {data.cta && <Button class="benefits_cta" label={data.cta.label} href={data.cta.href} />}
+      </div>
+
+      <div class="benefits_fan">
+        {
+          data.cards.map((card) => (
+            <article class:list={["benefits_card", `tint--${card.tint}`]} data-card={card.key}>
+              <Arc class="benefits_arc benefits_arc--a" />
+              <Arc class="benefits_arc benefits_arc--b" />
+              <div class="benefits_copy">
+                <DisplayHeading text={[{ text: card.title }]} size="card" as="h3" />
+                <p class="benefits_body">{card.body}</p>
+              </div>
+              <div class="benefits_ticket">
+                {card.photo ? (
+                  <img class="benefits_ticket_ph" src={`/art/biz/${card.photo}.jpg`} alt="" loading="lazy" />
+                ) : (
+                  <span class="benefits_ticket_ph benefits_ticket_ph--you" aria-hidden="true">+</span>
+                )}
+                <span class="benefits_ticket_tx">
+                  <b>{card.biz}</b>
+                  {card.stamps ? (
+                    <span class="benefits_stamps" aria-hidden="true">
+                      {Array.from({ length: card.stamps.total }, (_, i) => (
+                        <i class:list={[i < card.stamps!.done && "is-on"]} />
+                      ))}
+                    </span>
+                  ) : (
+                    <small>{card.note}</small>
+                  )}
+                </span>
+                <b class="benefits_value">{card.stamps ? `${card.stamps.done}/${card.stamps.total}` : card.value}</b>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+  </div>
+</div>
+
+<script>
+  import { startFan } from "../lib/fan";
+  document.querySelectorAll<HTMLElement>(".benefits_track").forEach((track) => startFan(track));
+</script>

@@ -1,0 +1,26 @@
+# build
+dist/
+.astro/
+# deps
+node_modules/
+# env
+.env
+.env.production
+.dev.vars
+# cloudflare
+.wrangler/
+# os
+.DS_Store
+# editors
+.vscode/*
+!.vscode/extensions.json
+.idea/
+# logs
+npm-debug.log*
+yarn-error.log*
+.tmp/
+credentials.json
+token.json
+__pycache__/
+*.pyc
+.claude/

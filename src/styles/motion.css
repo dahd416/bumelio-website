@@ -1,0 +1,47 @@
+/* ==========================================================================
+   Staging
+
+   A piece that has an entrance must not show before it starts. That is all
+   this file does, and it does it with `visibility` alone: starting values
+   (offsets, scales, opacity) belong to the timeline that animates them, so
+   the two never disagree about what the finished state is.
+
+   `[data-motion]` is set by a small script in the head, only when scripts run
+   and the reader has not asked for less movement. `.is-in` is added when an
+   entrance finishes, which hands the element back to the stylesheet for good.
+   ========================================================================== */
+
+[data-motion] .hero_nav:not(.is-in),
+[data-motion] .hero_rating:not(.is-in),
+[data-motion] .hero_pitch:not(.is-in),
+[data-motion] .hero_title:not(.is-in),
+[data-motion] .hero_arcs:not(.is-in),
+[data-motion] .hero_mockup:not(.is-in),
+[data-motion] .hero_card:not(.is-in),
+[data-motion] .hn_stage [data-in]:not(.is-in),
+[data-motion] .reveal-rise:not(.is-in),
+[data-motion] .reveal-lines:not(.is-in),
+[data-motion] .reveal-build:not(.is-in) {
+  visibility: hidden;
+}
+
+/* The two held stages only run on a page wide enough to hold one, and what
+   holds these back is the gesture that shows them again. Narrower, they are
+   laid out one under another and never staged. The width is the one in
+   `fan.ts` and `spread.ts`. */
+@media (min-width: 1024px) {
+  [data-motion] .benefits_fan:not(.is-in),
+  [data-motion] .testimonials_card:not(.is-in) {
+    visibility: hidden;
+  }
+}
+
+/* Dragging a quote should feel like picking a card up. */
+[data-motion] .testimonials_card {
+  cursor: grab;
+  user-select: none;
+}
+
+[data-motion] .testimonials_card:active {
+  cursor: grabbing;
+}

@@ -1,0 +1,164 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import BizSide from "../components/BizSide.astro";
+import BrandMoment from "../components/BrandMoment.astro";
+import TalkDialog from "../components/TalkDialog.astro";
+import { bizAuth, biz } from "../data/landing";
+import "../styles/atoms.css";
+import "../styles/sections/registro.css";
+import "../styles/sections/afiliar.css";
+
+const j = bizAuth.join;
+const eye = `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/></svg>`;
+const arrow = `<span class="button_badge"><img src="/art/icon-arrow.svg" alt="" aria-hidden="true" /></span>`;
+---
+
+<BaseLayout title={`${j.title} · Bumelio`} description={j.description}>
+  <main class="reg reg--biz" data-join data-price={j.price} data-templates={JSON.stringify(j.templates)} data-giros={JSON.stringify(j.giros)}>
+    <BizSide variant="join" />
+
+    <section class="reg_main" aria-live="polite">
+      <header class="reg_top">
+        <button class="reg_back" type="button" data-back aria-label="Volver">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <span class="reg_count" data-count>Paso 1 de 6</span>
+        <span class="reg_demo">Demostración</span>
+      </header>
+      <div class="reg_progress" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <p class="reg_offerbar" data-offerbar><b>Primer mes gratis.</b> Después, $99 MXN + IVA por sucursal. Cancelas cuando quieras.</p>
+
+      <form class="reg_form" novalidate>
+        <!-- 1 · cuenta -->
+        <div class="reg_step" data-step="1">
+          <h2 class="reg_h">Crea tu cuenta</h2>
+          <p class="reg_lead">Con ella entrarás al administrador web y a la app de tu caja.</p>
+          <label class="reg_label" for="o-name">Nombre completo</label>
+          <input class="reg_input" id="o-name" autocomplete="name" />
+          <label class="reg_label" for="o-phone">Celular</label>
+          <div class="reg_phone">
+            <span class="reg_prefix">MX +52</span>
+            <input class="reg_input" id="o-phone" inputmode="tel" placeholder="55 1234 5678" autocomplete="tel-national" />
+          </div>
+          <label class="reg_label" for="o-email">Correo</label>
+          <input class="reg_input" id="o-email" type="email" inputmode="email" autocomplete="email" placeholder="tu@negocio.mx" />
+          <label class="reg_label" for="o-pw">Contraseña</label>
+          <div class="reg_pw">
+            <input class="reg_input" id="o-pw" type="password" autocomplete="new-password" placeholder="Crea tu contraseña" />
+            <button class="reg_eye" type="button" data-eye aria-label="Mostrar u ocultar contraseña" set:html={eye} />
+          </div>
+          <div class="reg_meter" data-meter>
+            <span class="reg_meter_bar"><i></i><i></i><i></i><i></i></span>
+            <small data-meter-text>Mínimo 8 caracteres, con letras y un número</small>
+          </div>
+          <label class="reg_check"><input type="checkbox" id="o-terms" checked /> Acepto los Términos y el Aviso de privacidad</label>
+          <p class="reg_error" role="alert" hidden></p>
+          <button class="button reg_btn" type="button" data-next set:html={`${arrow}<span class="button_label">Continuar</span>`} />
+        </div>
+
+        <!-- 2 · corporativo -->
+        <div class="reg_step" data-step="2" hidden>
+          <h2 class="reg_h">Registra tu corporativo</h2>
+          <p class="reg_lead">Un corporativo agrupa tus marcas y tus sucursales, y es quien recibe la factura.</p>
+          <label class="reg_label" for="c-name">Nombre o razón social</label>
+          <input class="reg_input" id="c-name" autocomplete="organization" />
+          <label class="reg_label" for="c-rfc">RFC para tu factura CFDI</label>
+          <input class="reg_input" id="c-rfc" style="text-transform:uppercase" maxlength="13" />
+          <div class="reg_info"><span class="reg_info_ico">▦</span><span><b data-corp-name>Tu corporativo</b><small>Aquí vivirán tus marcas y sucursales</small></span></div>
+          <p class="reg_error" role="alert" hidden></p>
+          <button class="button reg_btn" type="button" data-next set:html={`${arrow}<span class="button_label">Continuar</span>`} />
+        </div>
+
+        <!-- 3 · marcas -->
+        <div class="reg_step" data-step="3" hidden>
+          <h2 class="reg_h">Tus marcas</h2>
+          <p class="reg_lead">Cada marca tiene su giro y su ciudad. Puedes registrar varias.</p>
+          <div class="reg_list" data-brands></div>
+          <button class="reg_add" type="button" data-add-brand>+ Agregar otra marca</button>
+          <p class="reg_error" role="alert" hidden></p>
+          <button class="button reg_btn" type="button" data-next set:html={`${arrow}<span class="button_label">Continuar</span>`} />
+        </div>
+
+        <!-- 4 · sucursales -->
+        <div class="reg_step" data-step="4" hidden>
+          <h2 class="reg_h">Tus sucursales</h2>
+          <p class="reg_lead">Dinos dónde están. El pin exacto del mapa y las fotos los pones después en el administrador.</p>
+          <div class="reg_list" data-branches></div>
+          <button class="reg_add" type="button" data-add-branch>+ Agregar sucursal</button>
+          <div class="reg_info"><span class="reg_info_ico">$</span><span><b data-branch-sum>1 sucursal × $99 MXN = $99 MXN al mes</b><small>+ IVA. Se factura al corporativo.</small></span></div>
+          <p class="reg_error" role="alert" hidden></p>
+          <button class="button reg_btn" type="button" data-next set:html={`${arrow}<span class="button_label">Continuar</span>`} />
+        </div>
+
+        <!-- 5 · campaña -->
+        <div class="reg_step" data-step="5" hidden>
+          <h2 class="reg_h">Elige tu primera campaña</h2>
+          <p class="reg_lead">Una plantilla con reglas razonables. La ajustas después, y Bummy te dirá qué activar.</p>
+          <div class="reg_plans" role="radiogroup" aria-label="Campaña" data-templates-list></div>
+          <div class="reg_offer"><small>Así lo verá el cliente</small><b data-offer>—</b><p data-offer-note></p></div>
+          <button class="button reg_btn" type="button" data-next set:html={`${arrow}<span class="button_label">Continuar</span>`} />
+        </div>
+
+        <!-- 6 · resumen y pago -->
+        <div class="reg_step" data-step="6" hidden>
+          <h2 class="reg_h">Resumen y activación</h2>
+          <p class="reg_lead">Hoy no pagas nada. Guardas tu tarjeta para cuando termine tu primer mes gratis, y cancelas cuando quieras.</p>
+          <ul class="reg_sum" data-sum></ul>
+          <label class="reg_label" for="p-code">¿Tienes un código de promoción?</label>
+          <div class="reg_promo">
+            <input class="reg_input" id="p-code" autocomplete="off" placeholder="Escríbelo aquí" />
+            <button type="button" data-apply>Aplicar</button>
+          </div>
+          <p class="reg_promo_ok" data-promo-ok hidden>Listo, guardamos tu código. Lo aplicamos al activar.</p>
+          <p class="reg_note">Pasarela de demostración. No se cobra nada hoy.</p>
+          <label class="reg_label" for="p-card">Tarjeta</label>
+          <input class="reg_input" id="p-card" inputmode="numeric" value="4242 4242 4242 4242" />
+          <div class="reg_pair">
+            <div><label class="reg_label" for="p-exp">Vence</label><input class="reg_input" id="p-exp" value="12/29" /></div>
+            <div><label class="reg_label" for="p-cvv">CVV</label><input class="reg_input" id="p-cvv" value="123" /></div>
+          </div>
+          <button class="button reg_btn" type="button" data-next set:html={`${arrow}<span class="button_label">Activar mi mes gratis</span>`} />
+          <p class="reg_fine">Desde el 2.º mes se factura con CFDI.</p>
+        </div>
+
+        <!-- 7 · listo -->
+        <div class="reg_step reg_done" data-step="7" hidden>
+          <div class="reg_hello"><BrandMoment kind="iso-lima" pose="hop" say="¡Bienvenido a la red!" seen /></div>
+          <span class="reg_check_big" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="34" height="34"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          </span>
+          <h2 class="reg_h"><span data-brand-name>Tu negocio</span> ya está en la red</h2>
+          <p class="reg_lead">Quedó listo en <b data-time>1 s</b>. Entra con <b data-email>tu correo</b> y la contraseña que creaste.</p>
+          <p class="reg_trial">Tu primer mes gratis dura hasta el <b data-trial-end>—</b>. Después, $99 MXN + IVA por sucursal. <span class="reg_ana">Ana ya está en Bumelio. Ahora tú también.</span></p>
+          <div class="reg_code">
+            <span>#</span>
+            <span><small>Tu código de caja</small><b data-pin>000 000</b><small>Te identifica cuando escaneas. Cada persona de tu equipo tendrá el suyo.</small></span>
+          </div>
+          <ol class="reg_steps">
+            <li>Instala la app de tu caja en el celular o tableta</li>
+            <li>Entra con tu usuario y teclea tu código de 6 dígitos</li>
+            <li>Escanea el código del primer cliente</li>
+            <li>Da de alta a tu equipo en el administrador web</li>
+          </ol>
+          <div class="reg_actions">
+            <a class="button reg_btn" href={biz.links.login}><span class="button_badge"><img src="/art/icon-arrow.svg" alt="" aria-hidden="true" /></span><span class="button_label">Entrar al administrador</span></a>
+            <button class="reg_ghost" type="button" data-talk>{biz.talk.label}</button>
+          </div>
+          <a class="reg_link reg_home" href="/negocios">Volver a negocios</a>
+        </div>
+      </form>
+
+      <p class="reg_help">
+        <button class="reg_link" type="button" data-talk>¿Dudas? {biz.talk.label}</button>
+      </p>
+    </section>
+  </main>
+
+  <TalkDialog />
+
+  <script>
+    import { startJoin } from "../lib/afiliar";
+    const root = document.querySelector<HTMLElement>("[data-join]");
+    if (root) startJoin(root);
+  </script>
+</BaseLayout>

@@ -1,0 +1,434 @@
+/* ==========================================================================
+   Demo — the journey of one benefit, pinned while the page scrolls.
+
+   The panel is a violet block inset from the page edge, like the hero. With
+   motion it is held by `position: sticky` inside a tall track, and the
+   scrubbed timeline in `lib/demo.ts` changes the screen. Without motion it is
+   just the first screen and the four captions one under another.
+   ========================================================================== */
+
+.demo_stage {
+  padding: var(--panel-inset);
+}
+
+.demo_panel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--s-7);
+  min-height: 46vw;
+  padding: var(--s-9) var(--pad-x);
+  border-radius: var(--r-panel);
+  color: var(--c-white);
+  background:
+    radial-gradient(60% 70% at 78% 40%, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 70%),
+    linear-gradient(160deg, #7d3df2 0%, #5a1fcc 55%, #3f139b 100%);
+}
+
+/* Two thin rings behind the phone — the same arc language as the hero. */
+.demo_arcs {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.demo_arcs::before,
+.demo_arcs::after {
+  content: "";
+  position: absolute;
+  left: 76%;
+  top: 50%;
+  translate: -50% -50%;
+  border-radius: 50%;
+  border: 1.2vw solid rgba(212, 245, 0, 0.14);
+}
+
+.demo_arcs::before {
+  width: 46vw;
+  height: 46vw;
+}
+
+.demo_arcs::after {
+  width: 64vw;
+  height: 64vw;
+  border-width: 0.5vw;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* ---- Copy ---------------------------------------------------------------- */
+
+.demo_copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s-7);
+  max-width: 34em;
+  justify-self: center;
+}
+
+.demo_eyebrow {
+  padding: 0.4em 0.9em;
+  border-radius: 5em;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.demo_title {
+  font-size: var(--fs-heading);
+}
+
+/* The panel opens as an introduction — a large title, the first step small
+   under it — and as the page is scrolled the title steps back and the steps
+   take the room. `--k` runs 0 → 1 with the scroll (set by `lib/demo.ts`), so
+   every size below is a blend of its two ends rather than a switch. */
+@media (min-width: 861px) {
+  [data-motion] .demo_panel {
+    --k: 0;
+    --title-big: clamp(2.4rem, 4.6vw, 4.4rem);
+    --cap-title-big: clamp(2.2rem, 3.7vw, 3.5rem);
+    --cap-body-big: clamp(1.15rem, 1.65vw, 1.55rem);
+  }
+
+  [data-motion] .demo_panel .demo_title {
+    font-size: calc(var(--title-big) * (1 - var(--k)) + 1.6rem * var(--k));
+    line-height: calc(1.02 * (1 - var(--k)) + 1.15 * var(--k));
+  }
+
+  [data-motion] .demo_panel .demo_cap_title {
+    font-size: calc(var(--fs-card) * (1 - var(--k)) + var(--cap-title-big) * var(--k));
+    line-height: 1.06;
+  }
+
+  [data-motion] .demo_panel .demo_cap_body {
+    font-size: calc(var(--fs-body) * (1 - var(--k)) + var(--cap-body-big) * var(--k));
+  }
+
+  [data-motion] .demo_panel .demo_num {
+    font-size: calc(var(--fs-eyebrow) * (1 - var(--k)) + 1rem * var(--k));
+  }
+
+  [data-motion] .demo_caps {
+    min-height: calc(min(18rem, 31svh) * (1 - var(--k)) + min(13rem, 24svh) * var(--k));
+  }
+}
+
+.demo_caps {
+  display: grid;
+  width: 100%;
+}
+
+.demo_cap {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6em;
+  min-height: 9.5em;
+}
+
+.demo_num {
+  align-self: flex-start;
+  padding: 0.15em 0.7em;
+  border-radius: 5em;
+  background: var(--c-lime);
+  color: var(--c-forest);
+  font-size: var(--fs-eyebrow);
+  font-weight: 700;
+  letter-spacing: var(--tracking-ui);
+}
+
+.demo_cap_title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--fs-card);
+  line-height: 1.1;
+  letter-spacing: var(--tracking-tight);
+}
+
+.demo_cap_body {
+  margin: 0;
+  max-width: 26em;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: rgba(255, 255, 255, 0.82);
+  text-wrap: pretty;
+}
+
+.demo_bars {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.demo_bar {
+  position: relative;
+  width: 3.25rem;
+  height: 0.3rem;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.25);
+  cursor: pointer;
+}
+
+/* A thin bar is a hard thing to hit: the button is taller than it looks. */
+.demo_bar::after {
+  content: "";
+  position: absolute;
+  inset: -0.7rem 0;
+}
+
+.demo_bar i {
+  position: absolute;
+  inset: 0;
+  background: var(--c-lime);
+  transform-origin: 0 50%;
+}
+
+[data-motion] .demo_bar i {
+  transform: scaleX(0);
+}
+
+/* Until the timeline has set the starting positions, only step one shows. */
+[data-motion] .demo_cap:not([data-step="0"]),
+[data-motion] .demo_chip:not([data-step="0"]),
+[data-motion] .demo_shot:not([data-step="0"]) {
+  visibility: hidden;
+}
+
+.demo_cta {
+  font-size: 1.15rem;
+}
+
+/* The primary call to action keeps its colours wherever it sits. */
+.demo_cta .button {
+  background-color: var(--c-lime);
+}
+
+.demo_cta .button_label {
+  font-weight: 600;
+  color: var(--c-forest);
+}
+
+/* ---- Phone --------------------------------------------------------------- */
+
+.demo_device {
+  display: flex;
+  justify-content: center;
+}
+
+.demo_phone {
+  position: relative;
+  height: min(78vh, 46vw, 760px);
+  aspect-ratio: 967 / 1997;
+  filter: drop-shadow(0 2.2vw 2.4vw rgba(10, 0, 40, 0.4));
+}
+
+.demo_frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* The screen is cut by the phone's own mask, so the corners and the island
+   of the frame stay on top. Its box is the screen's share of the frame. */
+.demo_screen {
+  position: absolute;
+  left: 3.944%;
+  top: 1.548%;
+  width: 92.08%;
+  height: 96.81%;
+  overflow: hidden;
+  background: var(--c-white);
+  mask-image: url("/art/layer-screen-mask.svg");
+  mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+  -webkit-mask-image: url("/art/layer-screen-mask.svg");
+  -webkit-mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+}
+
+.demo_shot {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Without motion only the first screen shows. */
+.demo_shot:not(:first-child) {
+  display: none;
+}
+
+.demo_chip {
+  position: absolute;
+  z-index: 2;
+  display: none;
+  align-items: center;
+  gap: 0.6em;
+  padding: 0.55em 1.1em 0.55em 0.55em;
+  border-radius: 5em;
+  background: var(--c-white);
+  color: var(--c-forest);
+  font-size: var(--fs-ui);
+  font-weight: 600;
+  letter-spacing: var(--tracking-ui);
+  white-space: nowrap;
+  box-shadow: 0 1.2vw 2.4vw rgba(10, 0, 40, 0.28);
+}
+
+.demo_chip_icon {
+  display: grid;
+  place-items: center;
+  width: 2.1em;
+  height: 2.1em;
+  border-radius: 50%;
+  background: var(--c-lime);
+}
+
+.demo_chip_icon svg {
+  width: 1.15em;
+  height: 1.15em;
+}
+
+/* ---- With motion ---------------------------------------------------------- */
+
+[data-motion] .demo_track {
+  height: 470svh;
+}
+
+[data-motion] .demo_stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+}
+
+[data-motion] .demo_panel {
+  height: 100%;
+  min-height: 0;
+  padding-block: var(--s-7);
+}
+
+[data-motion] .demo_shot:not(:first-child) {
+  display: block;
+}
+
+[data-motion] .demo_chip {
+  display: flex;
+}
+
+[data-motion] .demo_cap {
+  min-height: 0;
+}
+
+/* One place each, around the phone, so the eye follows the step. */
+.demo_chip[data-step="0"] {
+  left: -56%;
+  top: 22%;
+}
+.demo_chip[data-step="1"] {
+  right: -52%;
+  top: 34%;
+}
+.demo_chip[data-step="2"] {
+  left: -50%;
+  top: 56%;
+}
+.demo_chip[data-step="3"] {
+  right: -50%;
+  top: 24%;
+}
+
+/* Without motion the captions read as a list. */
+html:not([data-motion]) .demo_caps {
+  gap: var(--s-6);
+}
+html:not([data-motion]) .demo_cap {
+  grid-area: auto;
+}
+html:not([data-motion]) .demo_bars {
+  display: none;
+}
+
+/* ---- Narrow ---------------------------------------------------------------- */
+
+@media (max-width: 860px) {
+  .demo_panel {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    align-content: start;
+    gap: 1rem;
+    padding: 1.5rem 1.25rem 1rem;
+    border-radius: 1.5rem;
+  }
+
+  /* Stacked over the phone, the copy centres on it. */
+  .demo_copy {
+    gap: 0.9rem;
+    max-width: none;
+    justify-self: stretch;
+    align-items: center;
+    text-align: center;
+  }
+
+  .demo_cap {
+    align-items: center;
+  }
+
+  .demo_num {
+    align-self: center;
+  }
+
+  .demo_title {
+    font-size: 1.6rem;
+  }
+
+  [data-motion] .demo_title {
+    display: none;
+  }
+
+  .demo_cap {
+    gap: 0.35em;
+  }
+
+  .demo_cap_title {
+    font-size: 1.5rem;
+  }
+
+  .demo_cap_body {
+    font-size: 1rem;
+  }
+
+  [data-motion] .demo_caps {
+    min-height: 8.5rem;
+  }
+
+  .demo_cta {
+    order: 5;
+  }
+
+  .demo_phone {
+    height: min(55svh, 125vw);
+  }
+
+  .demo_chip {
+    display: none !important;
+  }
+
+  .demo_arcs::before {
+    width: 120vw;
+    height: 120vw;
+    left: 50%;
+    top: 72%;
+    border-width: 4vw;
+  }
+
+  .demo_arcs::after {
+    display: none;
+  }
+}

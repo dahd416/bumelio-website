@@ -1,0 +1,92 @@
+---
+/**
+ * The panel beside the owner's sign-in and sign-up. It speaks the way the
+ * affiliates' landing does (same words, same lilac, same customer cards, same
+ * Bummy) so that going from the page to the form feels like the same place.
+ */
+import { biz, bizAuth } from "../data/landing";
+
+interface Props {
+  variant: "login" | "join";
+}
+const { variant } = Astro.props;
+const side = bizAuth[variant].side;
+const lines = (Array.isArray(side.title[0]) ? side.title : (side.title as { text: string; tone?: string }[]).map((seg) => [seg])) as { text: string; tone?: string }[][];
+const people = biz.hero.scene.cols.filter((c) => !("yours" in c && c.yours)).slice(0, 3);
+const plan = biz.price.plan;
+---
+
+<aside class="reg_side">
+  <div class="reg_arcs" aria-hidden="true"></div>
+
+  <a class="reg_logo" href="/negocios" aria-label="Bumelio para negocios, volver">
+    <img src="/art/logo/logo-completo-lima.svg" alt="Bumelio" width="2168" height="876" />
+  </a>
+
+  <div class="reg_pitch">
+    <h1 class="reg_pitch_title">
+      {
+        lines.map((line) => (
+          <span class="reg_line">
+            {line.map((seg) => <span class:list={[seg.tone === "violet" && "reg_violet"]}>{seg.text}</span>)}
+          </span>
+        ))
+      }
+    </h1>
+    <p class="reg_pitch_text">{side.text}</p>
+  </div>
+
+  {
+    variant === "login" ? (
+      <div class="reg_cards" aria-hidden="true">
+        {people.map((p, i) => (
+          <div class:list={["reg_card", `reg_card--${"abc"[i]}`]}>
+            <img class="reg_card_photo" src={`/art/people/${p.img}.jpg`} alt="" width="80" height="80" />
+            <span class="reg_card_tx">
+              <b>{p.spent}</b>
+              <small>
+                {p.name} · {p.perk}
+              </small>
+            </span>
+          </div>
+        ))}
+        <div class="reg_chip2 reg_chip2--bummy">
+          <i>
+            <img src="/art/logo/isotipo-lima.svg" alt="" />
+          </i>
+          <span>
+            <b>Bummy: activa -15% los martes</b>
+            <small>+$1,860 estimados al mes</small>
+          </span>
+        </div>
+      </div>
+    ) : (
+      <div class="reg_dash_wrap" aria-hidden="true">
+        <div class="reg_dash">
+          <div class="reg_dash_head">
+            <div>
+              <small>{plan.first.note}</small>
+              <b>{plan.first.big}</b>
+            </div>
+            <span class="reg_dash_up">{plan.chip}</span>
+          </div>
+          <p class="reg_dash_then">{plan.then}</p>
+          <ul class="reg_dash_list">
+            {plan.features.slice(0, 4).map((f) => <li>{f}</li>)}
+          </ul>
+        </div>
+        <div class="reg_chip2 reg_chip2--a">
+          <i>
+            <img class="reg_chip2_face" src="/art/people/p1.jpg" alt="" />
+          </i>
+          <span>
+            <b>Ana ya está en Bumelio.</b>
+            <small>Falta tu negocio.</small>
+          </span>
+        </div>
+      </div>
+    )
+  }
+
+  {side.foot && <p class="reg_shield">{side.foot}</p>}
+</aside>

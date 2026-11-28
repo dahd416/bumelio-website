@@ -1,0 +1,37 @@
+---
+/**
+ * The name of the platform, passing through the page. Each one is the logo or
+ * the isotipo in one of its colours, with a bit of character: it waves, hops,
+ * nods, peeks in from an edge or turns as the page moves. They sit at the edges
+ * of the sections and never over copy.
+ */
+import "../styles/sections/brand.css";
+
+type Kind = "iso-lima" | "iso-morado" | "capsula-morada" | "capsula-verde" | "logotipo" | "logo";
+type Pose = "wave" | "hop" | "nod" | "peek" | "turn" | "still";
+
+interface Props {
+  kind: Kind;
+  pose?: Pose;
+  /** A few words in a bubble beside it. */
+  say?: string;
+  class?: string;
+  /** Already seen: its bubble is out from the start. */
+  seen?: boolean;
+}
+
+const { kind, pose = "wave", say, class: extra, seen = false } = Astro.props;
+const files: Record<Kind, string> = {
+  "iso-lima": "/art/logo/isotipo-lima.svg",
+  "iso-morado": "/art/logo/isotipo-morado.svg",
+  "capsula-morada": "/art/logo/capsula-morada.svg",
+  "capsula-verde": "/art/logo/capsula-verde.svg",
+  logotipo: "/art/logo/logotipo.svg",
+  logo: "/art/logo/logo-completo-lima.svg",
+};
+---
+
+<span class:list={["bm", `bm--${pose}`, `bm--${kind}`, seen && "is-seen", extra]} data-brand aria-hidden="true">
+  {say && <span class="bm_say">{say}</span>}
+  <span class="bm_body"><img class="bm_img" src={files[kind]} alt="" loading="lazy" decoding="async" /></span>
+</span>

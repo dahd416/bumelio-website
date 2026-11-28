@@ -1,0 +1,25 @@
+---
+/**
+ * The looping spline drawn behind a plan card, recoloured by its container.
+ */
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<svg
+  class:list={["blob", className]}
+  viewBox="0 0 305.226 306.544"
+  fill="none"
+  preserveAspectRatio="none"
+  aria-hidden="true"
+>
+  <path
+    d="M20.4425 230.858C19.8939 164.783 44.2548 30.3189 146.088 21.0683C273.379 9.50507 327.149 159.272 247.043 246.271C166.937 333.271 50.0708 265.544 92.3184 159.823C134.566 54.1018 247.043 159.823 154.318 208.282"
+    stroke="currentColor"
+    stroke-width="40.8671"
+    stroke-linecap="round"
+    stroke-linejoin="round"></path>
+</svg>

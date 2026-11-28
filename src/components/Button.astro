@@ -1,0 +1,37 @@
+---
+/**
+ * The pill: a round arrow badge and a label. `iconOnly` drops the pill and
+ * leaves the badge, which is how the plan cards use it.
+ */
+interface Props {
+  label?: string;
+  href?: string;
+  surface?: "white" | "grey";
+  iconOnly?: boolean;
+  class?: string;
+}
+
+const {
+  label,
+  href = "#",
+  surface = "white",
+  iconOnly = false,
+  class: className,
+} = Astro.props;
+---
+
+<a
+  class:list={[
+    "button",
+    `button--${surface}`,
+    iconOnly && "button--icon",
+    className,
+  ]}
+  href={href}
+  aria-label={iconOnly ? label : undefined}
+>
+  <span class="button_badge">
+    <img src="/art/icon-arrow.svg" alt="" aria-hidden="true" />
+  </span>
+  {!iconOnly && label && <span class="button_label">{label}</span>}
+</a>

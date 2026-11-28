@@ -1,0 +1,95 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import BizSide from "../../components/BizSide.astro";
+import BrandMoment from "../../components/BrandMoment.astro";
+import TalkDialog from "../../components/TalkDialog.astro";
+import { bizAuth, biz } from "../../data/landing";
+import "../../styles/atoms.css";
+import "../../styles/sections/registro.css";
+import "../../styles/sections/afiliar.css";
+
+const t = bizAuth.login;
+---
+
+<BaseLayout title="Iniciar sesión · Bumelio para negocios" description="Entra al administrador de tu negocio en Bumelio.">
+  <main class="reg reg--biz" data-login>
+    <BizSide variant="login" />
+
+    <section class="reg_main" aria-live="polite">
+      <header class="reg_top">
+        <a class="reg_back" href="/negocios" aria-label="Volver a negocios">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></svg>
+        </a>
+        <span class="reg_demo">Demostración</span>
+      </header>
+
+      <div class="reg_hello"><BrandMoment kind="iso-lima" pose="wave" say="¡Qué bueno verte!" seen /></div>
+
+      <form class="reg_step" novalidate>
+        <h2 class="reg_h">{t.title}</h2>
+        <p class="reg_lead">{t.text}</p>
+
+        <label class="reg_label" for="l-email">{t.email}</label>
+        <input class="reg_input" id="l-email" type="email" inputmode="email" autocomplete="email" placeholder={t.emailPlaceholder} />
+
+        <label class="reg_label" for="l-pw">{t.password}</label>
+        <div class="reg_pw">
+          <input class="reg_input" id="l-pw" type="password" autocomplete="current-password" placeholder={t.passwordPlaceholder} />
+          <button class="reg_eye" type="button" data-eye aria-label="Mostrar u ocultar contraseña">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+          </button>
+        </div>
+
+        <div class="reg_row">
+          <button class="reg_link" type="button" data-forgot>{t.forgot}</button>
+          <span class="reg_secure">Acceso seguro</span>
+        </div>
+
+        <p class="reg_error" role="alert" hidden></p>
+        <p class="reg_note" data-note hidden></p>
+
+        <button class="button reg_btn" type="submit">
+          <span class="button_badge"><img src="/art/icon-arrow.svg" alt="" aria-hidden="true" /></span>
+          <span class="button_label">{t.button}</span>
+        </button>
+
+        <div class="reg_join">
+          <span class="bz_chip reg_join_chip">Primer mes gratis</span>
+          <p><b>{t.noAccount}</b> Afíliate en menos de 3 minutos y cancela cuando quieras.</p>
+          <a class="button reg_btn" href={biz.links.join}><span class="button_badge"><img src="/art/icon-arrow.svg" alt="" aria-hidden="true" /></span><span class="button_label">Afíliate gratis</span></a>
+        </div>
+        <p class="reg_alt"><button type="button" data-talk>{biz.talk.label}</button></p>
+      </form>
+    </section>
+  </main>
+
+  <TalkDialog />
+
+  <script define:vars={{ forgotNote: t.forgotNote, demoNote: t.demoNote }}>
+    const root = document.querySelector("[data-login]");
+    const form = root.querySelector("form");
+    const email = root.querySelector("#l-email");
+    const pw = root.querySelector("#l-pw");
+    const error = root.querySelector(".reg_error");
+    const note = root.querySelector("[data-note]");
+
+    root.querySelector("[data-eye]").addEventListener("click", () => (pw.type = pw.type === "password" ? "text" : "password"));
+
+    root.querySelector("[data-forgot]").addEventListener("click", () => {
+      error.hidden = true;
+      note.textContent = forgotNote;
+      note.hidden = false;
+    });
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      note.hidden = true;
+      const fail = (m) => ((error.textContent = m), (error.hidden = false));
+      if (!/^\S+@\S+\.\S+$/.test(email.value.trim())) return fail("Escribe el correo con el que registraste tu negocio.");
+      if (pw.value.length < 1) return fail("Escribe tu contraseña.");
+      error.hidden = true;
+      note.textContent = demoNote;
+      note.hidden = false;
+    });
+  </script>
+</BaseLayout>

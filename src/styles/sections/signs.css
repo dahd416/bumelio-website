@@ -1,0 +1,541 @@
+/* ==========================================================================
+   Letreros — "Búscalo en tu negocio favorito".
+
+   A lilac panel, inset like the hero and the demo, with the copy centred over
+   three scenes of the same idea in three places: the sticker on a restaurant
+   window, a small totem by the till, a folded card standing on the counter.
+
+   The scenes are drawn, not photographed — blurred light, a wooden counter, a
+   door frame — so the signs on them (logo, lettering, code) stay sharp at any
+   size. Each card is a query container and everything inside is sized in
+   `cqw`, so a scene keeps its proportions as the window grows.
+   ========================================================================== */
+
+.signs_stage_wrap {
+  padding: var(--panel-inset);
+}
+
+.signs_panel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-8, 3.2vw);
+  padding: var(--s-9) var(--pad-x);
+  border-radius: var(--r-panel);
+  background:
+    radial-gradient(55% 60% at 50% 30%, rgba(255, 255, 255, 0.7) 0%, rgba(255, 255, 255, 0) 70%),
+    linear-gradient(160deg, #efe6ff 0%, #e2d3ff 100%);
+}
+
+/* ---- Copy ---------------------------------------------------------------- */
+
+.signs_panel > * {
+  min-width: 0;
+}
+
+.signs_head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s-6);
+  text-align: center;
+}
+
+.signs_titles {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s-5);
+}
+
+.signs_title {
+  font-size: clamp(2rem, 3.9vw, 3.6rem);
+}
+
+.signs_lead {
+  margin: 0;
+  max-width: 34em;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  letter-spacing: var(--tracking-body);
+  color: var(--c-ink-soft);
+}
+
+.signs_cta {
+  font-size: 1.15rem;
+}
+
+.signs_cta .button {
+  background-color: var(--c-lime);
+}
+
+.signs_cta .button_label {
+  font-weight: 600;
+  color: var(--c-forest);
+}
+
+/* ---- The three scenes ------------------------------------------------------ */
+
+.signs_row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.6vw;
+}
+
+.signs_card {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  aspect-ratio: 4 / 5;
+  border-radius: 1.8rem;
+  overflow: hidden;
+  box-shadow: 0 2cqw 4cqw rgba(48, 14, 110, 0.22);
+}
+
+.signs_bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.signs_bg i {
+  position: absolute;
+  display: block;
+}
+
+.signs_tag {
+  position: absolute;
+  top: 3.2cqw;
+  left: 3.2cqw;
+  z-index: 5;
+  padding: 0.45em 1em;
+  border-radius: 5em;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--c-forest);
+  font-size: max(12px, 3.1cqw);
+  font-weight: 600;
+  letter-spacing: var(--tracking-ui);
+  box-shadow: 0 0.8cqw 2cqw rgba(0, 0, 0, 0.18);
+}
+
+/* Lettering made to look like a sticker: a white outline all round and a
+   violet edge underneath. Text-shadow rather than a stroke, so it works
+   everywhere and does not eat the letters. */
+.signs_word {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: var(--font-display);
+  line-height: 0.98;
+  letter-spacing: var(--tracking-tight);
+  color: var(--c-forest);
+  text-align: center;
+  text-shadow:
+    0.7cqw 0 0 #fff, -0.7cqw 0 0 #fff, 0 0.7cqw 0 #fff, 0 -0.7cqw 0 #fff,
+    0.5cqw 0.5cqw 0 #fff, -0.5cqw 0.5cqw 0 #fff, 0.5cqw -0.5cqw 0 #fff, -0.5cqw -0.5cqw 0 #fff,
+    0 1.2cqw 0 #5b1fd1;
+}
+
+.signs_word .is-violet {
+  color: var(--c-violet);
+}
+
+.signs_logo {
+  display: block;
+  width: 62%;
+  height: auto;
+}
+
+.signs_caption {
+  margin: 0;
+  text-align: center;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #fff;
+  letter-spacing: var(--tracking-ui);
+}
+
+.signs_qr {
+  position: relative;
+  padding: 1.4cqw;
+  border-radius: 1.4cqw;
+  background: #fff;
+  overflow: hidden;
+}
+
+.signs_qr svg {
+  display: block;
+  width: 100%;
+  fill: var(--c-forest);
+}
+
+.signs_scan {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 8%;
+  height: 0.7cqw;
+  border-radius: 1cqw;
+  background: var(--c-lime);
+  box-shadow: 0 0 1.4cqw 0.3cqw rgba(212, 245, 0, 0.8);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .signs_scan {
+    animation: signs-scan 2.6s ease-in-out infinite;
+  }
+}
+
+@keyframes signs-scan {
+  0%, 100% { top: 8%; }
+  50% { top: calc(92% - 0.7cqw); }
+}
+
+/* -- 1. The window ------------------------------------------------------------ */
+
+.signs_card--window .signs_bg {
+  background: linear-gradient(180deg, #2c1f1a 0%, #4a3224 55%, #24170f 100%);
+}
+
+/* Pendant lamps and the warm light of a room seen through glass. */
+.signs_lamp {
+  width: 11cqw;
+  height: 11cqw;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff6d6 0%, #ffd27a 40%, rgba(255, 170, 60, 0) 72%);
+  filter: blur(0.5cqw);
+}
+
+.signs_lamp--a { left: 17%; top: 7%; }
+.signs_lamp--b { left: 46%; top: 3%; width: 14cqw; height: 14cqw; }
+.signs_lamp--c { left: 72%; top: 9%; }
+
+.signs_glow {
+  width: 40cqw;
+  height: 40cqw;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 150, 60, 0.5), rgba(255, 150, 60, 0) 70%);
+  filter: blur(1.2cqw);
+}
+
+.signs_glow--a { left: -6%; top: 28%; }
+.signs_glow--b { left: 52%; top: 36%; background: radial-gradient(circle, rgba(255, 200, 120, 0.42), rgba(255, 200, 120, 0) 70%); }
+.signs_glow--c { left: 22%; top: 62%; width: 50cqw; }
+
+.signs_table {
+  height: 10cqw;
+  border-radius: 2cqw;
+  background: linear-gradient(180deg, #96623a, #5a3820);
+  filter: blur(0.7cqw);
+  opacity: 0.85;
+}
+
+.signs_table--a { left: 8%; bottom: 14%; width: 38cqw; }
+.signs_table--b { left: 50%; bottom: 7%; width: 44cqw; }
+
+/* The door, either side of the glass. */
+.signs_frame {
+  top: 0;
+  bottom: 0;
+  width: 10cqw;
+  background: linear-gradient(90deg, #0d0a13, #261d33);
+  box-shadow: inset 0 0 0 0.3cqw rgba(255, 255, 255, 0.06);
+}
+
+.signs_frame--l { left: 0; }
+.signs_frame--r { right: 0; transform: scaleX(-1); }
+
+.signs_handle {
+  left: 10cqw;
+  top: 47%;
+  width: 1.8cqw;
+  height: 15cqw;
+  border-radius: 1cqw;
+  background: linear-gradient(90deg, #a98338, #f5dc92 45%, #8d6a2a);
+  box-shadow: 0.6cqw 0.8cqw 1.4cqw rgba(0, 0, 0, 0.4);
+}
+
+.signs_glass {
+  inset: 0;
+  background:
+    linear-gradient(115deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 30%),
+    linear-gradient(115deg, rgba(255, 255, 255, 0) 58%, rgba(255, 255, 255, 0.1) 70%, rgba(255, 255, 255, 0) 78%);
+}
+
+.signs_sticker_group {
+  position: absolute;
+  left: 50%;
+  top: 47%;
+  z-index: 2;
+  width: 66cqw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4.5cqw;
+  transform: translate(-50%, -50%) rotate(-3deg);
+}
+
+.signs_logo--outlined {
+  width: 66%;
+  filter:
+    drop-shadow(0.7cqw 0 0 #fff) drop-shadow(-0.7cqw 0 0 #fff)
+    drop-shadow(0 0.7cqw 0 #fff) drop-shadow(0 -0.7cqw 0 #fff)
+    drop-shadow(0 1.2cqw 1.4cqw rgba(0, 0, 0, 0.35));
+}
+
+.signs_card--window .signs_word {
+  font-size: 10.5cqw;
+}
+
+/* -- 2. The totem -------------------------------------------------------------- */
+
+.signs_card--totem .signs_bg {
+  background: linear-gradient(180deg, #f1e6d8 0%, #dcc8ae 60%, #c4a888 100%);
+}
+
+.signs_orb {
+  width: 30cqw;
+  height: 30cqw;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 252, 235, 0.95), rgba(255, 244, 200, 0) 70%);
+  filter: blur(0.8cqw);
+}
+
+.signs_orb--a { left: 6%; top: 8%; }
+.signs_orb--b { left: 40%; top: 2%; width: 22cqw; height: 22cqw; }
+.signs_orb--c { left: 66%; top: 12%; width: 34cqw; height: 34cqw; }
+.signs_orb--d { left: 20%; top: 36%; width: 24cqw; height: 24cqw; opacity: 0.7; }
+
+.signs_terminal {
+  right: 10%;
+  bottom: 36%;
+  width: 18cqw;
+  height: 26cqw;
+  border-radius: 2.2cqw;
+  background:
+    linear-gradient(180deg, rgba(180, 230, 255, 0.55), rgba(40, 40, 60, 0) 55%),
+    #2a2630;
+  transform: rotate(-7deg);
+  filter: blur(0.35cqw);
+  box-shadow: 0 2cqw 3cqw rgba(0, 0, 0, 0.3);
+}
+
+.signs_counter {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 32%;
+  background:
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.05) 0 2px, transparent 2px 9px),
+    linear-gradient(180deg, #9a6a40 0%, #6b4326 100%);
+  box-shadow: inset 0 0.5cqw 0 rgba(255, 255, 255, 0.28);
+}
+
+.signs_totem {
+  position: absolute;
+  left: 28%;
+  bottom: 27%;
+  z-index: 2;
+  width: 36cqw;
+  filter: drop-shadow(0 3cqw 3cqw rgba(0, 0, 0, 0.3));
+}
+
+.signs_totem_body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.6cqw;
+  padding: 3.4cqw 3cqw 3cqw;
+  border-radius: 3cqw 3cqw 1cqw 1cqw;
+  background:
+    radial-gradient(80% 40% at 30% 12%, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0) 70%),
+    linear-gradient(170deg, #7a35ec 0%, #5a1fcc 60%, #4616ac 100%);
+}
+
+.signs_totem .signs_logo {
+  width: 72%;
+}
+
+.signs_totem .signs_word {
+  font-size: 5.4cqw;
+}
+
+.signs_totem .signs_qr {
+  width: 52%;
+}
+
+.signs_totem .signs_caption {
+  font-size: max(9px, 2.3cqw);
+}
+
+/* The clear holder it stands in. */
+.signs_totem_base {
+  width: 118%;
+  margin-left: -9%;
+  height: 4.4cqw;
+  border-radius: 1cqw;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.3));
+  border: 0.3cqw solid rgba(255, 255, 255, 0.7);
+}
+
+/* -- 3. The folded card -------------------------------------------------------------- */
+
+.signs_card--tent .signs_bg {
+  background: linear-gradient(180deg, #dde6df 0%, #b3c4b8 62%, #98ad9d 100%);
+}
+
+.signs_card--tent .signs_orb {
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0) 70%);
+}
+
+.signs_plant {
+  left: -8%;
+  top: 4%;
+  width: 40cqw;
+  height: 52cqw;
+  background:
+    radial-gradient(ellipse at 40% 70%, #3f7a4f 0%, #2d5a3a 38%, rgba(45, 90, 58, 0) 70%),
+    radial-gradient(ellipse at 70% 40%, #5a9a68 0%, rgba(90, 154, 104, 0) 60%);
+  filter: blur(1.2cqw);
+}
+
+.signs_card--tent .signs_counter {
+  background:
+    repeating-linear-gradient(100deg, rgba(0, 0, 0, 0.035) 0 3px, transparent 3px 14px),
+    linear-gradient(180deg, #f5f0e9 0%, #d8cfc2 100%);
+  box-shadow: inset 0 0.5cqw 0 rgba(255, 255, 255, 0.8);
+}
+
+.signs_tent {
+  position: absolute;
+  left: 50%;
+  bottom: 26%;
+  z-index: 2;
+  display: flex;
+  width: 47cqw;
+  transform: translateX(-52%);
+  filter: drop-shadow(0 3cqw 3cqw rgba(0, 0, 0, 0.28));
+}
+
+.signs_tent_front {
+  flex: 0 0 90%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.4cqw;
+  padding: 5cqw 3cqw 4.6cqw;
+  clip-path: polygon(0 0, 100% 5%, 100% 95%, 0 100%);
+  background:
+    radial-gradient(80% 40% at 30% 12%, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0) 70%),
+    linear-gradient(170deg, #7a35ec 0%, #5a1fcc 60%, #4616ac 100%);
+}
+
+/* The back of the fold, seen from the side. */
+.signs_tent_back {
+  flex: 1;
+  margin-left: -1px;
+  clip-path: polygon(0 5%, 100% 17%, 100% 83%, 0 95%);
+  background: linear-gradient(90deg, #cfc3ea, #a99bd0);
+}
+
+.signs_tent .signs_logo {
+  width: 62%;
+}
+
+.signs_tent .signs_word {
+  font-size: 5.1cqw;
+}
+
+.signs_tent .signs_qr {
+  width: 38%;
+}
+
+.signs_tent .signs_caption {
+  font-size: max(9px, 2.2cqw);
+}
+
+/* ---- Businesses ------------------------------------------------------------ */
+
+.signs_biz {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1rem 1.2rem 1rem 1.6rem;
+  border: 2px dashed rgba(109, 40, 224, 0.35);
+  border-radius: 1.6rem;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.signs_biz_tx {
+  font-size: var(--fs-body);
+  line-height: 1.4;
+  letter-spacing: var(--tracking-body);
+  color: var(--c-ink-soft);
+}
+
+.signs_biz_tx b {
+  color: var(--c-forest);
+  font-weight: 600;
+}
+
+.signs_biz_link {
+  flex: none;
+  padding: 0.75em 1.4em;
+  border-radius: 5em;
+  background: var(--c-violet);
+  color: #fff;
+  font-weight: 600;
+  letter-spacing: var(--tracking-ui);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.signs_biz_link i {
+  font-style: normal;
+}
+
+/* ---- Narrow --------------------------------------------------------------- */
+
+@media (max-width: 860px) {
+  .signs_panel {
+    padding: 2.5rem 1.25rem 1.75rem;
+    border-radius: 1.5rem;
+    gap: 1.75rem;
+  }
+
+  .signs_title {
+    font-size: 2rem;
+  }
+
+  /* Three tall scenes one under another is a long way to scroll: they sit in a
+     row that is swiped sideways, one nearly whole at a time. */
+  .signs_row {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 78%;
+    gap: 1rem;
+    margin-inline: -1.25rem;
+    padding-inline: 1.25rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .signs_row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .signs_card {
+    scroll-snap-align: center;
+  }
+
+  .signs_biz {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+}

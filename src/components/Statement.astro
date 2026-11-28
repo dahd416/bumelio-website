@@ -1,0 +1,45 @@
+---
+/**
+ * The line that closes the page. It is written while the page is scrolled: the
+ * letters arrive scattered and settle, the isotipo trails the line, brakes in
+ * the middle of the screen, and opens as a bubble that becomes the ground the
+ * footer rests on.
+ */
+import { closing } from "../data/landing";
+import "../styles/sections/statement.css";
+
+const text = closing.words.map((w) => w.text).join(" ");
+---
+
+<section class="statement" data-statement>
+  <div class="statement_stage">
+    <div class="statement_line">
+      <p class="statement_text">
+        <span class="sr-only">{text}</span>
+        <span class="statement_chars" aria-hidden="true">
+          {
+            closing.words.map((word, i) => (
+              <>
+                {i > 0 && <span class="statement_char" data-space>{" "}</span>}
+                <span class:list={["statement_word", word.mark && "is-mark"]}>
+                  {[...word.text].map((char) => (
+                    <span class="statement_char">{char}</span>
+                  ))}
+                </span>
+              </>
+            ))
+          }
+        </span>
+      </p>
+      <img class="statement_dot" src="/art/logo/isotipo-lima.svg" alt="" aria-hidden="true" />
+    </div>
+    <span class="statement_fill" aria-hidden="true"></span>
+  </div>
+</section>
+
+<script>
+  import { startStatement } from "../lib/statement";
+
+  const section = document.querySelector<HTMLElement>("[data-statement]");
+  if (section) startStatement(section);
+</script>

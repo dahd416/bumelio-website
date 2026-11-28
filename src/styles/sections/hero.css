@@ -1,0 +1,705 @@
+/* ==========================================================================
+   Hero — a panel inset from the page edge with the nav bar seated in a notch
+   cut out of its top edge. Figma exports that panel as one shape, so the notch
+   comes for free.
+
+   The whole thing is a stage holding the proportion it was drawn at, so every
+   piece is placed as a share of it and the composition grows with the window.
+   Type is the exception and keeps the size the root gives it.
+   ========================================================================== */
+
+.section_hero {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1440 / 1437;
+  overflow: hidden;
+}
+
+/* ---- Panel and notch ------------------------------------------------------
+   The panel is a rounded rectangle inset from the page edge, with a notch cut
+   into its top edge for the nav to sit in. Both were Figma exports stretched
+   to fit, and a stretched export cannot do either of the two things this shape
+   has to do: keep its own corners round at any width, and change size when the
+   row inside it changes.
+
+   So the notch is drawn here instead, out of the row it holds. Its height, its
+   slopes and its radii are all `em` of the labels — the shape belongs to its
+   type — and its width is whatever the row measures, so one link fewer makes a
+   narrower notch with no numbers to revisit. The values are the frame's own,
+   divided by the 14px the labels were drawn at.
+
+   The collar is the cut itself: the panel is not pierced, the page colour is
+   painted back over it in the same shape, one `em` wider on each side and
+   dropped by the panel's own inset. That is what the frame draws — a white
+   edge around the black tab — and it keeps the panel a plain rectangle. */
+
+.hero_panel {
+  position: absolute;
+  inset: var(--panel-inset) var(--panel-inset) auto;
+  height: 65.136%;
+  border-radius: var(--r-panel);
+  background: linear-gradient(180deg, #e6dafc 0%, var(--c-white) 100%);
+}
+
+.hero_notch {
+  /* Where the slope leaves the top edge, where it meets the bottom, and the
+     two radii — the frame's numbers over the 14px of the labels. */
+  --tab-slope-top: 1.27em; /* 17.78 */
+  --tab-slope-bottom: 3.447em; /* 48.26 */
+  --tab-slope-drop: 0.563em; /* 7.88 from the top */
+  --tab-slope-rise: 0.75em; /* 10.5 from the bottom */
+  --tab-foot: 5.141em; /* 71.97 — slope and corner together */
+  /* Both turns are the same 47.8 degrees, so each radius is just its own
+     chord: the foot of the slope is the longer of the two.
+
+     The two ends of a slope are not the same corner and do not sweep the same
+     way. At the foot the slope meets the bottom edge and the turn cuts the
+     corner off, like any fillet. At the head it runs into the top edge
+     *tangentially* — the shape tapers to a point there and the curve is the
+     shoulder itself, so it sweeps the other way. Swept like a fillet instead,
+     the top corner grows a spur: a nub on the tab and a kink where the panel's
+     edge should sweep down. */
+  --tab-r-top: 1.714em; /* 24 */
+  --tab-r-bottom: 2.286em; /* 32 */
+
+  /* The collar's own, from the panel: a shallower slope and a rounder top. */
+  --collar-grow: 1em; /* 13.97 wider on each side */
+  --collar-slope-top: 2.223em; /* 31.12 */
+  --collar-slope-bottom: 3.507em; /* 49.10 */
+  --collar-slope-drop: 1.062em; /* 14.87 */
+  --collar-slope-rise: 1.062em;
+  --collar-foot: 5.73em; /* 80.22 */
+  --collar-r-top: 2.857em; /* 40 */
+  --collar-r-bottom: 2.857em; /* 40 */
+
+  position: absolute;
+  left: 50%;
+  top: 0;
+  z-index: 1;
+  translate: -50% 0;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+
+  /* Placed from its own centre, so what is left of the page beside `left: 50%`
+     would otherwise be its width and the row would be squeezed into half the
+     window. It measures its contents instead. */
+  width: max-content;
+
+  /* The row sits in the flat of the tab; the slopes take the rest. */
+  padding: 0.786em calc(var(--tab-foot) + 0.4em);
+
+  /* The labels are a share of the window down to the size they were drawn at,
+     and stop at one that can still be read. Everything else in the notch is
+     `em` of this, so the whole shape follows them. */
+  font-size: clamp(11px, 0.972vw, var(--fs-eyebrow));
+}
+
+.hero_collar,
+.hero_tab {
+  position: absolute;
+  height: 100%;
+}
+
+.hero_tab {
+  inset: 0;
+  z-index: 0;
+  background: #161616;
+  clip-path: polygon(0 0, 100% 0, calc(100% - var(--tab-foot)) 100%, var(--tab-foot) 100%);
+}
+
+.hero_collar {
+  left: calc(var(--collar-grow) * -1);
+  right: calc(var(--collar-grow) * -1);
+  top: var(--panel-inset);
+  z-index: -1;
+  background: var(--c-white);
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    calc(100% - var(--collar-foot)) 100%,
+    var(--collar-foot) 100%
+  );
+}
+
+/* Where `shape()` is understood the corners come back: the same trapezoid with
+   the frame's fillets on it. Without it the shape is still right, just crisp
+   at the four turns. */
+@supports (clip-path: shape(from 0 0, line to 1px 1px)) {
+  .hero_tab {
+    clip-path: shape(
+      from 0 0,
+      hline to 100%,
+      arc to calc(100% - var(--tab-slope-top)) var(--tab-slope-drop) of var(--tab-r-top) small ccw,
+      line to calc(100% - var(--tab-slope-bottom)) calc(100% - var(--tab-slope-rise)),
+      arc to calc(100% - var(--tab-foot)) 100% of var(--tab-r-bottom) small cw,
+      hline to var(--tab-foot),
+      arc to var(--tab-slope-bottom) calc(100% - var(--tab-slope-rise)) of var(--tab-r-bottom) small cw,
+      line to var(--tab-slope-top) var(--tab-slope-drop),
+      arc to 0 0 of var(--tab-r-top) small ccw,
+      close
+    );
+  }
+
+  .hero_collar {
+    clip-path: shape(
+      from 0 0,
+      hline to 100%,
+      arc to calc(100% - var(--collar-slope-top)) var(--collar-slope-drop) of var(--collar-r-top) small ccw,
+      line to calc(100% - var(--collar-slope-bottom)) calc(100% - var(--collar-slope-rise)),
+      arc to calc(100% - var(--collar-foot)) 100% of var(--collar-r-bottom) small cw,
+      hline to var(--collar-foot),
+      arc to var(--collar-slope-bottom) calc(100% - var(--collar-slope-rise)) of var(--collar-r-bottom) small cw,
+      line to var(--collar-slope-top) var(--collar-slope-drop),
+      arc to 0 0 of var(--collar-r-top) small ccw,
+      close
+    );
+  }
+}
+
+/* ---- Arcs ----------------------------------------------------------------
+   Grouped so the four can open outward together from the middle. */
+
+.hero_arcs {
+  position: absolute;
+  inset: 0;
+}
+
+.hero_arc {
+  position: absolute;
+  max-width: none;
+  width: 99.887%;
+  height: 50.048%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.hero_arc--top-wide,
+.hero_arc--top-thin {
+  transform: translate(-50%, -50%) rotate(180deg);
+}
+
+.hero_arc--top-wide {
+  left: 49.51%;
+  top: 25.025%;
+}
+
+.hero_arc--top-thin {
+  left: 49.518%;
+  top: 22.944%;
+  width: 91.587%;
+  height: 45.889%;
+}
+
+.hero_arc--bottom-wide {
+  left: 49.514%;
+  top: 74.976%;
+}
+
+.hero_arc--bottom-thin {
+  left: 49.51%;
+  top: 77.056%;
+  width: 91.587%;
+  height: 45.889%;
+}
+
+/* ---- Nav ----------------------------------------------------------------- */
+
+/* The row measures itself and the notch is cut to fit, so the two spacings
+   below are the whole of it: change one and the shape follows. */
+.hero_nav {
+  --nav-mark-gap: 3.286em; /* 46 — between the mark and the labels */
+  --nav-gap: 2.04em; /* between one label and the next */
+
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--nav-mark-gap);
+}
+
+/* The mark is drawn against the labels, not against the window: it is what
+   sets the height of the notch, so it stops growing where they do. */
+.hero_wordmark {
+  flex: none;
+  display: flex;
+}
+
+.hero_wordmark img {
+  height: 3em;
+  width: auto;
+}
+
+/* The links sit in the black tab cut out of the panel, which is why they are
+   white and why there are five of them and no more: see `nav` in the data. */
+.hero_links {
+  display: flex;
+  align-items: center;
+  gap: var(--nav-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  white-space: nowrap;
+  font-weight: 600;
+  line-height: 1.43;
+  letter-spacing: var(--tracking-tight);
+}
+
+.hero_link {
+  color: var(--c-white);
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.hero_link:hover,
+.hero_link:focus-visible {
+  color: var(--c-lime);
+}
+
+/* ---- Head ---------------------------------------------------------------- */
+
+.hero_head {
+  position: absolute;
+  left: 20%;
+  top: 8.4%;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s-5);
+  width: 60%;
+}
+
+/* The frame gives this row a width narrower than its contents, which is what
+   pulls it left of centre. */
+.hero_rating {
+  display: flex;
+  align-items: center;
+  gap: 0.571em;
+  justify-content: center;
+  font-size: var(--fs-eyebrow);
+  line-height: normal;
+  letter-spacing: var(--tracking-tight);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* The pill is as wide as the stars it holds and no narrower: as a flex item
+   it would otherwise give up its width to the line of type beside it, and the
+   stars would run out past their own background. The row keeps the width the
+   frame was drawn at and the type overhangs it, which is what the frame does. */
+.hero_stars {
+  display: flex;
+  flex: none;
+  align-items: center;
+  padding: 0.286em;
+  background-color: var(--c-white);
+  border-radius: 5em;
+}
+
+.hero_stars img {
+  width: 1.4em;
+  height: auto;
+}
+
+.hero_cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9em;
+  font-size: 1.15rem;
+}
+
+.hero_cta .button {
+  font-size: 1.2rem;
+  background-color: var(--c-lime);
+}
+
+.hero_cta .button_label {
+  font-weight: 600;
+  color: var(--c-forest);
+}
+
+.hero_note {
+  margin: 0;
+  font-size: var(--fs-eyebrow);
+  color: var(--c-ink-soft);
+  letter-spacing: var(--tracking-ui);
+}
+
+.hero_title {
+  width: 100%;
+}
+
+.hero_pitch {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s-7);
+  width: 78%;
+}
+
+.hero_lead {
+  text-wrap: balance;
+  color: var(--c-ink-soft);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  text-align: center;
+}
+
+/* ---- Artwork -------------------------------------------------------------
+   The hand and phone sit exactly on their layer box. The two floating cards
+   are cut to the card itself, so the shadow goes back on here. */
+
+/* The mockup is four layers rather than one flat export, so the hand, the
+   phone, its screen and the thumb can each move on their own. Each sits on the
+   box its layer has in the frame. */
+/* ---- The artwork --------------------------------------------------------
+   The mockup and the two cards it throws are placed as a share of the frame
+   they were drawn in. `hero_frame` is that frame: at the width the page was
+   drawn at it lies over the section exactly, so every placement below reads
+   the same box it always did. `hero_art` is what carries it, and only earns a
+   size of its own once the section stops holding its drawn proportion. */
+
+.hero_art {
+  position: absolute;
+  inset: 0;
+}
+
+.hero_frame {
+  position: absolute;
+  inset: 0;
+}
+
+.hero_mockup {
+  position: absolute;
+  inset: 0;
+}
+
+.hero_layer {
+  position: absolute;
+  max-width: none;
+}
+
+/* The band fades the wrist out into white. The hand has to end inside that
+   fade: the export ran a hair past it — and its last row was a full-width
+   strip the drawing does not have — so both were cut off the file and the
+   height follows. */
+.hero_layer--hand {
+  left: 48.778%;
+  top: 78.497%;
+  width: 25.111%;
+  height: 21.461%;
+}
+
+.hero_layer--phone {
+  left: 38.889%;
+  top: 36.402%;
+  width: 22.361%;
+  height: 46.305%;
+}
+
+/* The screen sits on top of the phone, which is a solid slab. Figma bakes the
+   page behind an export, so the rounded corners and the island would come back
+   as white; the frame's own mask cuts them out instead. */
+.hero_layer--screen {
+  left: 39.771%;
+  top: 37.119%;
+  width: 20.59%;
+  height: 44.829%;
+  mask-image: url("/art/layer-screen-mask.svg");
+  mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+  -webkit-mask-image: url("/art/layer-screen-mask.svg");
+  -webkit-mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+}
+
+.hero_layer--thumb {
+  left: 50.153%;
+  top: 76.541%;
+  width: 8.66%;
+  height: 8.873%;
+}
+
+.hero_frame {
+  container-type: inline-size;
+}
+
+/* Each card is placed as a share of the frame; its tilt lives on the inner
+   box so the scripts can move the outer one without fighting it. */
+.hero_card {
+  position: absolute;
+  max-width: none;
+  font-size: max(9px, 1.2cqw);
+}
+
+.hero_card_in {
+  position: relative;
+  display: grid;
+  grid-template-columns: 3.6em 1fr;
+  align-items: center;
+  gap: 0.8em;
+  padding: 0.8em;
+  border: 2px solid #e6e1f2;
+  border-radius: 1.5em;
+  background: var(--c-white);
+  color: var(--c-forest);
+  box-shadow:
+    0 1.4cqw 2.6cqw rgba(48, 14, 110, 0.16),
+    0 0.2cqw 0.6cqw rgba(48, 14, 110, 0.08);
+}
+
+.hero_card_ph {
+  width: 3.6em;
+  height: 3.6em;
+  border-radius: 1em;
+  object-fit: cover;
+}
+
+.hero_card_tx {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  letter-spacing: var(--tracking-ui);
+  line-height: 1.15;
+}
+
+.hero_card_tx small {
+  font-size: 0.82em;
+  font-weight: 500;
+  color: var(--c-ink-soft);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hero_card_tx b {
+  margin-top: 0.15em;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.45em;
+  line-height: 1.05;
+  letter-spacing: var(--tracking-tight);
+  color: var(--c-forest);
+}
+
+.hero_card_tx span {
+  margin-top: 0.2em;
+  font-size: 0.86em;
+  color: var(--c-ink-soft);
+}
+
+.hero_card_tag {
+  position: absolute;
+  top: -0.9em;
+  right: 0.9em;
+  padding: 0.28em 0.8em;
+  border-radius: 5em;
+  background: var(--c-violet);
+  color: var(--c-white);
+  font-style: normal;
+  font-size: 0.78em;
+  font-weight: 600;
+  letter-spacing: var(--tracking-ui);
+  white-space: nowrap;
+}
+
+/* On a phone the frame is 390 wide: the pops and the photos go, and the four
+   cards that remain are set in type that can be read. */
+@media (max-width: 640px) {
+  .hero_card {
+    font-size: max(9.5px, 2.65cqw);
+  }
+
+  .hero_card--pop,
+  .hero_card_ph,
+  .hero_card_tag {
+    display: none;
+  }
+
+  .hero_card_in {
+    grid-template-columns: 1fr;
+    padding: 0.75em 0.9em;
+    border-radius: 1.2em;
+  }
+}
+
+/* The small ones are pops: no tag, a rounder shape. */
+.hero_card--pop .hero_card_in {
+  grid-template-columns: 2.6em 1fr;
+  gap: 0.65em;
+  padding: 0.6em 0.9em 0.6em 0.6em;
+  border-radius: 5em;
+}
+
+.hero_card--pop .hero_card_ph {
+  width: 2.6em;
+  height: 2.6em;
+  border-radius: 50%;
+}
+
+.hero_card--pop .hero_card_tx b {
+  font-size: 1.3em;
+}
+
+.hero_card--pop .hero_card_tx small {
+  display: none;
+}
+
+.hero_band {
+  position: absolute;
+  left: 0;
+  top: 88.031%;
+  width: 100%;
+  height: 11.969%;
+}
+
+/* Narrower than the drawing, the reading type has stopped shrinking while the
+   block holding it has not, so the lead runs to three lines and pushes the
+   button into the phone. It takes the whole head instead. */
+@media (max-width: 1439px) {
+  .hero_pitch {
+    width: 100%;
+  }
+}
+
+/* ==========================================================================
+   Narrower than the page was drawn
+
+   Even with the lead across the whole head, the words need more room than
+   their share of the frame gives them: measured, the button reaches the phone
+   at 1024 and runs into it below. The section stops holding its proportion and takes the
+   height its content asks for; the artwork keeps its own and follows
+   underneath, cropped to the band it actually occupies.
+
+   Nothing inside the artwork is re-placed. `hero_frame` still has the
+   proportion everything in it was measured against — it is only the frame
+   that moves.
+   ========================================================================== */
+
+@media (max-width: 1023px) {
+  .section_hero {
+    aspect-ratio: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 4vw;
+  }
+
+  /* Relative, not static: the artwork is pulled up underneath the words now,
+     and `static` would drop the head's `z-index` and let the arcs paint over
+     it. `inset: auto` gives back the offsets the drawn placement used. */
+  .hero_head {
+    position: relative;
+    inset: auto;
+    width: min(88%, 40rem);
+    margin-inline: auto;
+    padding-top: 12vw;
+  }
+
+  .hero_pitch {
+    width: 100%;
+  }
+
+  /* The row keeps the width the frame was drawn at and lets the type overhang
+     it, which is what the frame does — but only while there is a page either
+     side of it to overhang into. */
+  .hero_rating {
+    width: 100%;
+    justify-content: center;
+    white-space: normal;
+    text-align: center;
+  }
+
+  /* The artwork band keeps the whole frame it was drawn in, arcs included:
+     cropping it cut the arcs off against an edge the design never had.
+
+     The frame carries 36.319% of its width above the phone, and that is the
+     head of the arcs — so left in flow the mockup lands most of a screen below
+     the button. It is pulled back up until the phone sits the same 3.4% under
+     the button that it does at full width, which puts the words over the top
+     of the arcs exactly as the drawing has them. */
+  .hero_art {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    margin-top: calc(3.4vw - 36.319vw - 4vw); /* the 4 is the section's gap */
+  }
+
+  .hero_frame {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    aspect-ratio: 1440 / 1437;
+  }
+
+  /* The panel is a frame around a page that is now taller than it was drawn,
+     so it follows the section rather than a share of it. */
+  .hero_panel {
+    height: calc(100% - 1.667%);
+  }
+}
+
+/* ==========================================================================
+   Phones
+
+   The tab narrows with the window and the labels stopped at 11px, so under
+   about 430 the row runs off both ends of the page. What is left to give is
+   the air inside the row: closed to this, the four labels and the mark hold
+   the notch down to 360.
+   ========================================================================== */
+
+@media (max-width: 640px) {
+  .hero_nav {
+    --nav-mark-gap: 1.1em;
+    --nav-gap: 0.75em;
+  }
+
+  /* The block was given the frame's spacing, which is a share of the window —
+     20px at the width it was drawn and five here. It answers to its own type
+     instead, and the page gives it more room above. */
+  /* The white around the tab is one thickness, and on a phone it is a fixed
+     one: at the sides it was an `em` of the labels and under the tab a share of
+     the window, which here is eleven pixels against three. Both are this. */
+  .hero_notch {
+    --collar-grow: 0.5rem;
+
+    /* The mark sat just inside the flat, which reads as a long way in when the
+       slope beside it is wider than the mark. It moves out over the slope, as
+       far as its lower corner goes before the black runs out from under it. */
+    padding-inline: calc(var(--tab-foot) - 0.6em);
+  }
+
+  .hero_collar {
+    height: calc(100% + 0.5rem - var(--panel-inset));
+  }
+
+  /* The padding runs from the top of the section, and the tab and its collar
+     take the first 3.4rem of it — so that is what the words have to clear
+     before the 3rem of air begins. */
+  .hero_head {
+    gap: 1.25rem;
+    padding-top: calc(3.4rem + 3rem);
+  }
+
+  /* 32 at the width the page was drawn, nine here. */
+  .hero_pitch {
+    gap: 1rem;
+  }
+
+  /* The same 3.4% of the window that holds the phone off the button at full
+     width is thirteen pixels here. */
+  .hero_art {
+    margin-top: calc(2.5rem - 36.319vw - 4vw);
+  }
+}
+
+/* The tab is the width of what it holds, so on a phone it holds fewer: the
+   first label steps out and the last three stay. Measured at 390, that is 310
+   of the page against 359 for the whole row — enough that the shape of the tab
+   still reads instead of running edge to edge. The footer carries them all. */
+@media (max-width: 480px) {
+  .hero_links li:first-child {
+    display: none;
+  }
+}

@@ -1,0 +1,320 @@
+/* ==========================================================================
+   Pricing — the lead sits opposite the eyebrow, then the title and the three
+   plans share a row aligned on their bottom edge.
+
+   Normal flow down the page, shares of the window across it.
+   ========================================================================== */
+
+/* Four pieces over two columns: the eyebrow and the lead across the top, the
+   title and its button down the left, the plans filling the right and sitting
+   on the same line the button does.
+
+   The rows are declared rather than gapped, because the two gaps differ — 64
+   under the lead, 32 between the title and its button — and one `row-gap`
+   cannot say both. The pieces are separate children rather than two blocks so
+   that narrower, where they read one under another, the lead can come between
+   the title and the button. */
+.section_pricing {
+  display: grid;
+  grid-template-columns: 302fr 883fr;
+  grid-template-rows: auto var(--s-9) auto var(--s-7) auto var(--s-6) auto;
+  column-gap: 11.302%; /* 151 */
+  row-gap: 0;
+  align-items: end;
+  padding: var(--pad-y) var(--pad-x);
+}
+
+.pricing_eyebrow {
+  grid-area: 1 / 1;
+  align-self: start;
+}
+
+.pricing_lead {
+  grid-area: 1 / 2;
+  align-self: start;
+  margin: 0;
+  /* The same face as the titles, so the line reads as part of the same voice. */
+  font-family: var(--font-display);
+  font-size: var(--fs-lead);
+  font-weight: 400;
+  line-height: 1.18;
+  letter-spacing: var(--tracking-tight);
+}
+
+/* The phrase worth stopping on gets a lime marker stroke behind it. */
+.pricing_mark {
+  padding: 0 0.15em;
+  margin-inline: -0.05em;
+  color: var(--c-forest);
+  background: linear-gradient(transparent 56%, var(--c-lime) 56% 94%, transparent 94%);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.pricing_title {
+  grid-area: 3 / 1;
+}
+
+.pricing_action {
+  grid-area: 5 / 1;
+  justify-self: start;
+  font-size: 1.1rem;
+}
+
+.pricing_action .button {
+  background-color: var(--c-lime);
+}
+
+.pricing_action .button_label {
+  font-weight: 600;
+  color: var(--c-forest);
+}
+
+/* ---- Plans --------------------------------------------------------------- */
+
+.pricing_plans {
+  grid-area: 3 / 2 / 6 / 3;
+  align-self: end;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.7%;
+}
+
+.pricing_biz {
+  grid-area: 7 / 2;
+  margin: 0;
+  font-size: var(--fs-body);
+  color: var(--c-ink-soft);
+}
+
+.pricing_biz a {
+  font-weight: 600;
+  color: var(--c-violet);
+  text-decoration: none;
+  border-bottom: 2px solid currentColor;
+  white-space: nowrap;
+}
+
+.pricing_plan {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2.2rem;
+  padding: 2.2rem 2.4rem 2.4rem;
+  border-radius: var(--r-block);
+  overflow: hidden;
+}
+
+/* The spline is centred on its own box, so the rotation cannot move it. */
+.pricing_blob {
+  left: 11.822%;
+  top: 1.19%;
+  width: 106.598%;
+  height: 94.032%;
+  transform: translate(-50%, -50%) rotate(105deg);
+}
+
+.pricing_plan[data-plan="free"] .pricing_blob { color: #b9d0ff; }
+.pricing_plan[data-plan="pro"] .pricing_blob { color: #8a50f5; }
+
+/* Pro is the one to look at: deep violet, white type, lime accents. */
+.pricing_plan.tint--violet {
+  background: linear-gradient(165deg, #7a35ec 0%, #4b17b8 100%);
+  color: var(--c-white);
+}
+
+.pricing_plan.tint--violet .pricing_note,
+.pricing_plan.tint--violet .pricing_period {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.pricing_plan.tint--violet .pricing_list li::before {
+  background: var(--c-lime);
+  color: var(--c-forest);
+}
+
+.pricing_top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.pricing_badge {
+  padding: 0.3em 0.9em;
+  border-radius: 5em;
+  background: var(--c-lime);
+  color: var(--c-forest);
+  font-size: var(--fs-eyebrow);
+  font-weight: 700;
+  letter-spacing: var(--tracking-ui);
+  white-space: nowrap;
+}
+
+.pricing_list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin: 0.4rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-body);
+  line-height: 1.3;
+  letter-spacing: var(--tracking-body);
+}
+
+.pricing_list li {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+}
+
+.pricing_list li::before {
+  content: "✓";
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 1.4em;
+  height: 1.4em;
+  border-radius: 50%;
+  background: var(--c-violet);
+  color: #fff;
+  font-size: 0.8em;
+  font-weight: 700;
+}
+
+.pricing_go {
+  align-self: flex-start;
+  position: relative;
+  font-size: 1.1rem;
+}
+
+.pricing_plan[data-plan="pro"] .pricing_go {
+  background-color: var(--c-lime);
+}
+
+.pricing_plan[data-plan="pro"] .pricing_go .button_label {
+  font-weight: 600;
+  color: var(--c-forest);
+}
+
+.pricing_plan[data-plan="free"] .pricing_go .button_label {
+  font-weight: 600;
+}
+
+.pricing_name {
+  font-size: var(--fs-eyebrow);
+  line-height: normal;
+  letter-spacing: var(--tracking-tight);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.pricing_terms {
+  display: flex;
+  flex-direction: column;
+  gap: 0.694vw; /* 10 */
+}
+
+.pricing_price {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.694vw;
+  white-space: nowrap;
+}
+
+.pricing_amount {
+  font-family: var(--font-display);
+  font-size: var(--fs-heading);
+  line-height: var(--lh-display);
+  letter-spacing: var(--tracking-tight);
+  text-transform: uppercase;
+}
+
+.pricing_period {
+  font-size: var(--fs-name);
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.pricing_note {
+  color: var(--c-ink-soft);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+}
+
+/* Every plan carries its own decoration, so the contents sit above it. */
+.pricing_top,
+.pricing_terms,
+.pricing_go {
+  position: relative;
+  z-index: 1;
+}
+
+/* ==========================================================================
+   Narrower than the page was drawn
+
+   Below 1024 the reading type has reached its floor while the frame keeps
+   shrinking, so the words no longer fit the share of the frame they were
+   given. The section stops holding its proportion and lays its pieces out one
+   under another instead.
+   ========================================================================== */
+
+@media (max-width: 1023px) {
+  /* One column, and the reading order the page wants: the tag, the title it
+     labels, the line that explains it, then the way in. */
+  .section_pricing {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2rem;
+    padding-inline: 6vw;
+  }
+
+  /* The head of the section centres; the plans below keep their own layout. */
+  .pricing_eyebrow { order: 1; align-self: center; }
+  .pricing_title { order: 2; text-align: center; }
+  .pricing_lead { order: 3; text-align: center; }
+  .pricing_action { order: 4; align-self: center; }
+  .pricing_plans { order: 5; }
+
+  /* Three plans across a tablet are three narrow columns of type. Two across
+     with the last one full width reads as a set without squeezing any of it. */
+  .pricing_plans {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .pricing_biz { order: 6; }
+
+  /* The plan stops holding the proportion it was drawn at, so its padding can
+     no longer be a share of its width — read off a card this wide it would set
+     the type further in than the drawing ever did. */
+  .pricing_plan[data-plan] {
+    aspect-ratio: auto;
+    min-height: 15rem;
+    padding: 2rem;
+  }
+
+  /* The spline was given a width off the card and a height off it as well, a
+     pair that only holds its shape while the card keeps its drawn proportion.
+     The width still comes from the card; the shape comes from the drawing. */
+  .pricing_plan[data-plan] .pricing_blob {
+    height: auto;
+  }
+
+}
+
+@media (max-width: 640px) {
+  .section_pricing {
+    gap: 1.5rem;
+  }
+
+  .pricing_plans {
+    grid-template-columns: 1fr;
+  }
+
+}

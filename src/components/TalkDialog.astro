@@ -1,0 +1,111 @@
+---
+/**
+ * "Hablar con alguien": anywhere on the business pages, a button marked
+ * `data-talk` opens this. With a WhatsApp number in the data the button goes
+ * straight to the chat; without one it opens a small form that, for now,
+ * sends nothing — it says so.
+ */
+import { biz } from "../data/landing";
+import "../styles/sections/talk.css";
+
+interface Props {
+  /** Also show a floating button on the page. */
+  fab?: boolean;
+}
+const { fab = false } = Astro.props;
+const { talk } = biz;
+const d = talk.dialog;
+---
+
+{
+  fab && (
+    <button class="talk_fab" type="button" data-talk>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" /></svg>
+      {talk.label}
+    </button>
+  )
+}
+
+<dialog class="talk" data-talk-dialog data-wa={talk.whatsapp}>
+  <form class="talk_form" method="dialog" novalidate>
+    <button class="talk_x" type="button" data-talk-close aria-label={d.close}>×</button>
+
+    <div class="talk_ask" data-talk-ask>
+      <span class="talk_mark"><img src="/art/logo/isotipo-lima.svg" alt="" width="48" height="58" /></span>
+      <h2 class="talk_title">{d.title}</h2>
+      <p class="talk_text">{d.text}</p>
+
+      <label class="talk_label" for="talk-name">{d.name}</label>
+      <input class="talk_input" id="talk-name" name="name" autocomplete="name" />
+
+      <label class="talk_label" for="talk-phone">{d.phone}</label>
+      <input class="talk_input" id="talk-phone" name="phone" inputmode="tel" autocomplete="tel-national" placeholder="55 1234 5678" />
+
+      <label class="talk_label" for="talk-doubt">{d.doubt}</label>
+      <textarea class="talk_input" id="talk-doubt" name="doubt" rows="3" placeholder={d.doubtPlaceholder}></textarea>
+
+      <p class="talk_error" role="alert" hidden></p>
+      <button class="talk_send" type="submit">{d.send}</button>
+      <span class="talk_demo">Demostración</span>
+    </div>
+
+    <div class="talk_done" data-talk-done hidden>
+      <span class="talk_check" aria-hidden="true">✓</span>
+      <h2 class="talk_title">{d.thanksTitle}</h2>
+      <p class="talk_text">{d.thanksText}</p>
+      <button class="talk_send" type="button" data-talk-close>{d.close}</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>("[data-talk-dialog]");
+  if (dialog) {
+    const wa = dialog.dataset.wa ?? "";
+    const ask = dialog.querySelector<HTMLElement>("[data-talk-ask]")!;
+    const done = dialog.querySelector<HTMLElement>("[data-talk-done]")!;
+    const form = dialog.querySelector<HTMLFormElement>("form")!;
+    const error = dialog.querySelector<HTMLElement>(".talk_error")!;
+
+    const open = () => {
+      ask.hidden = false;
+      done.hidden = true;
+      error.hidden = true;
+      dialog.showModal();
+    };
+
+    document.addEventListener("click", (e) => {
+      const trigger = (e.target as Element | null)?.closest("[data-talk]");
+      if (!trigger) return;
+      e.preventDefault();
+      if (wa) {
+        window.open(`https://wa.me/${wa.replace(/\D/g, "")}?text=${encodeURIComponent("Hola, quiero afiliar mi negocio a Bumelio y tengo una duda.")}`, "_blank", "noopener");
+      } else {
+        open();
+      }
+    });
+
+    dialog.querySelectorAll("[data-talk-close]").forEach((b) => b.addEventListener("click", () => dialog.close()));
+    dialog.addEventListener("click", (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = (form.elements.namedItem("name") as HTMLInputElement).value.trim();
+      const phone = (form.elements.namedItem("phone") as HTMLInputElement).value.replace(/\D/g, "");
+      if (name.length < 2) {
+        error.textContent = "Dinos cómo te llamas.";
+        error.hidden = false;
+        return;
+      }
+      if (phone.length < 10) {
+        error.textContent = "Escribe tu WhatsApp a 10 dígitos.";
+        error.hidden = false;
+        return;
+      }
+      ask.hidden = true;
+      done.hidden = false;
+    });
+  }
+</script>

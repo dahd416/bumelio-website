@@ -1,0 +1,34 @@
+---
+// A code the eye takes for a QR: three finder squares and a scatter of cells
+// that is the same on every build. Nothing here can be scanned, on purpose.
+interface Props {
+  seed?: number;
+  class?: string;
+}
+const { seed: start = 11, class: className } = Astro.props;
+const N = 21;
+const finder = (x: number, y: number) =>
+  (x < 7 && y < 7) || (x >= N - 7 && y < 7) || (x < 7 && y >= N - 7);
+const cells: [number, number][] = [];
+let seed = start;
+for (let y = 0; y < N; y++) {
+  for (let x = 0; x < N; x++) {
+    seed = (seed * 9301 + 49297) % 233280;
+    if (!finder(x, y) && seed / 233280 > 0.5) cells.push([x, y]);
+  }
+}
+const eyes = [[0, 0], [N - 7, 0], [0, N - 7]];
+---
+
+<svg class={className} viewBox={`0 0 ${N} ${N}`} shape-rendering="crispEdges" aria-hidden="true">
+  {cells.map(([x, y]) => <rect x={x} y={y} width="1" height="1" />)}
+  {
+    eyes.map(([x, y]) => (
+      <>
+        <rect x={x} y={y} width="7" height="7" />
+        <rect x={x + 1} y={y + 1} width="5" height="5" fill="#fff" />
+        <rect x={x + 2} y={y + 2} width="3" height="3" />
+      </>
+    ))
+  }
+</svg>

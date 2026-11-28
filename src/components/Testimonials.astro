@@ -1,0 +1,82 @@
+---
+import DisplayHeading from "./DisplayHeading.astro";
+import Eyebrow from "./Eyebrow.astro";
+import { testimonials } from "../data/landing";
+import "../styles/atoms.css";
+import "../styles/sections/testimonials.css";
+
+// Painted back to front: the two tilted cards, then the one facing the reader.
+const order = ["right", "left", "center"] as const;
+const cards = order.map((key) => testimonials.quotes.find((q) => q.key === key)!);
+---
+
+<div class="testimonials_track track">
+  <div class="testimonials_stage stage">
+    <section id="testimonials" class="section section_testimonials">
+      <div class="testimonials_intro reveal-lines">
+        <Eyebrow>{testimonials.eyebrow}</Eyebrow>
+        <DisplayHeading text={testimonials.title} size="hero" align="center" />
+      </div>
+
+      {
+        cards.map((card) => (
+          <figure class:list={["testimonials_card", `tint--${card.tint}`]} data-quote={card.key} data-card={card.key}>
+            <img class="testimonials_mark" src="/art/icon-quote.svg" alt="" aria-hidden="true" />
+            <blockquote class="testimonials_quote">{card.quote}</blockquote>
+            <figcaption class="testimonials_person">
+              <span class="testimonials_avatar" aria-hidden="true">{card.initials}</span>
+              <span class="testimonials_details">
+                <span class="testimonials_name">{card.name}</span>
+                <span class="testimonials_role">{card.role}</span>
+              </span>
+            </figcaption>
+          </figure>
+        ))
+      }
+
+      <div class="testimonials_dots" hidden>
+        {
+          testimonials.quotes.map((q, i) => (
+            <button
+              type="button"
+              class="testimonials_dot"
+              data-dot={q.key}
+              aria-label={`Ver testimonio ${i + 1} de ${testimonials.quotes.length}: ${q.name}`}
+              aria-current={q.key === "center" ? "true" : "false"}
+            />
+          ))
+        }
+      </div>
+    </section>
+  </div>
+</div>
+
+<script>
+  import { startCarousel } from "../lib/carousel";
+  import { startSpread } from "../lib/spread";
+
+  const track = document.querySelector<HTMLElement>(".testimonials_track");
+  const section = track?.querySelector<HTMLElement>(".section_testimonials");
+
+  if (track && section) {
+    // The dots only mean something once a script can act on them.
+    section.querySelector<HTMLElement>(".testimonials_dots")!.hidden = false;
+    const carousel = startCarousel(section);
+
+    // Dragging needs a pointer, and the plugins behind it are the heaviest
+    // part of the page, so they are fetched only where they can be used. The
+    // quotes arrive either way.
+    const draggable =
+      window.matchMedia("(pointer: fine)").matches &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const deck = draggable ? (await import("../lib/deck")).startDeck(track, carousel) : undefined;
+
+    // The quotes can only be shuffled once they have arrived: until then the
+    // scroll owns where they are and a drag or a turn would be fighting it.
+    startSpread(track, {
+      enable: () => (deck?.enable(), carousel.release()),
+      disable: () => (deck?.disable(), carousel.hold()),
+    });
+  }
+</script>
