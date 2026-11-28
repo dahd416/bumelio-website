@@ -19,7 +19,8 @@ interface Props {
 const {
   title = site.title,
   description = site.description,
-  ogImage = "/og-default.jpg",
+  // ?v= cambia cuando cambia la imagen: WhatsApp y Facebook guardan la vieja en caché.
+  ogImage = "/og-default.jpg?v=2",
   noindex = false,
   schema = [],
 } = Astro.props;

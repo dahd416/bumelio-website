@@ -17,7 +17,7 @@ export interface Segment {
 
 export const site = {
   name: "Bumelio",
-  title: "Bumelio · Cashback y descuentos en negocios de tu colonia",
+  title: "Bumelio · Cashback y descuentos en negocios cerca de ti",
   description:
     "Gratis y solo con tu celular: cashback, descuentos, sellos y productos gratis en cientos de negocios cerca de ti.",
 };
